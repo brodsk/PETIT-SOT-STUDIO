@@ -56,11 +56,18 @@ export function middleware(request: NextRequest) {
   }
   if (pathname.startsWith("/.well-known/")) return withRobots(NextResponse.next());
 
-  if (["/privacy-policy", "/image-licensing", "/return-policy"].includes(pathname)) {
+  if (["/privacy-policy", "/image-licensing"].includes(pathname)) {
     return withRobots(NextResponse.next());
   }
   if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
     return withRobots(NextResponse.next());
+  }
+
+  // The canonical English return-policy URL uses the shared locale layout.
+  if (pathname === "/return-policy") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/en/return-policy";
+    return withRobots(NextResponse.rewrite(url));
   }
 
   // Keep the established Slovak SEO landing pages working at their original URLs.

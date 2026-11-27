@@ -1,56 +1,97 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Ochrana osobných údajov | PETIT.SOT STUDIO",
-  description: "Informácie o spracúvaní osobných údajov pri návšteve webovej stránky PETIT.SOT STUDIO a pri kontaktovaní autorky.",
-  alternates: { canonical: "https://www.petitsot.com/sk/privacy-policy" },
-  robots: { index: true, follow: true },
-};
+const SITE_URL = "https://www.petitsot.com";
+const pages = {
+  en: {
+    title:"Privacy Policy", updated:"Last updated: 13 November 2026",
+    description:"How PETIT.SOT STUDIO handles personal data when you visit the website or contact the artist.",
+    sections:[
+      ["1. Who is responsible?",["The data controller for petitsot.com is Serhii Kapuza, operating the PETIT.SOT STUDIO project presenting artist Olga Trikhleb. Contact: manager@petitsot.com. Postal address: Kuzmanyho 725/15, 911 01 Trencin, Slovakia."]],
+      ["2. What data do we use and why?",[
+        "If you contact us through the form, we process your name, email address and message to reply to your enquiry. The form sends the message to our configured Telegram chat or chats, so the message may remain there until deleted. Please do not include sensitive information unless it is necessary.",
+        "When you browse the site, hosting and infrastructure providers may process technical information such as your IP address, browser details, requested pages or images, and security logs to deliver and protect the website. If an administrator uses the Pinterest publishing integration, it may process account authorisation details and publication records to publish the studio's artwork.",
+        "If you submit a custom painting request, we process your name, email address, country if provided, artwork description, preferred style and colours, requested dimensions, complexity selection, generated concept preview, quote and order history. We use these details to prepare an estimate, review and manage the commission, contact you, take payment and deliver the artwork. Please do not include sensitive personal information in an artwork description.",
+        "To create the optional visual concept, the artwork description and selected visual preferences are sent to a third-party AI image-generation service. The generated preview is stored with the commission record. AI previews are concepts for discussion, not photographs of a finished painting or a guarantee that the final hand-painted work will be identical.",
+        "PayPal processes deposit and balance payments. We receive payment status and transaction references, but payment card details are handled by PayPal and are not stored in our commission database. We may also use our configured email and Telegram services to notify the studio about a request and send order or payment updates.",
+        "We use this information to operate and secure the site, answer messages, manage requested licensing enquiries and commissions, and maintain the administrator's publishing tools. Depending on the purpose, the legal basis is taking steps at your request before entering into a contract, performing a contract, our legitimate interest in running and protecting the portfolio, or meeting a legal obligation, as applicable under the GDPR."
+      ]],
+      ["3. Cookies and external services",["The site uses a first-party NEXT_LOCALE cookie to remember whether you prefer English, Russian or Slovak. It may also use functional authentication cookies for authorised administration. We do not intentionally use advertising cookies or analytics pixels. If you follow a link to Etsy, Instagram, Pinterest or another external service, that service's own privacy policy applies."]],
+      ["4. Who may receive the data?",["Data is shared only as needed to run the website and its features. Service providers include Vercel for hosting and Supabase for database and image storage. Contact-form messages are delivered through Telegram and Resend. The AI image-generation provider processes the text and visual preferences needed to create a requested concept. PayPal processes commission payments. Pinterest may process information when the administrator uses its publishing integration. Artwork images are publicly accessible on the site, and a visitor's browser may request those images directly from the storage provider. Depending on provider infrastructure and settings, data may be processed outside the European Economic Area. We do not sell personal data."]],
+      ["5. How long is data kept?",["We keep messages for as long as reasonably needed to respond and handle follow-up, and longer only where necessary for legal obligations or claims. Copies delivered to Telegram may remain in chat history until deleted by a chat administrator and may also be subject to Telegram's own systems. Technical logs and publishing records are kept according to the relevant service settings for operation, security and troubleshooting. Commission details and generated previews are kept while needed to review, fulfil and document the order, and for longer where required for accounting, legal obligations or the establishment or defence of legal claims. Published artwork images and authenticity certificate records remain available while the portfolio and verification service need them."]],
+      ["6. Your rights",["Subject to applicable law, you may request access to your personal data, correction, deletion or restriction, object to processing based on legitimate interests, and request data portability where the legal conditions apply. To make a request, email manager@petitsot.com. You may also lodge a complaint with the Office for Personal Data Protection of the Slovak Republic at dataprotection.gov.sk."]],
+      ["7. Updates and contact",["We may update this notice when the website or its services change. The current version and update date will be published on this page. For privacy questions, contact manager@petitsot.com."]]
+    ]
+  },
+  ru: {
+    title:"Политика конфиденциальности", updated:"Последнее обновление: 13 ноября 2026 года",
+    description:"Как PETIT.SOT STUDIO обрабатывает персональные данные при посещении сайта и обращении к художнице.",
+    sections:[
+      ["1. Кто отвечает за обработку данных?",["Оператором персональных данных на сайте petitsot.com является Серги Капуза (Serhii Kapuza), управляющий проектом PETIT.SOT STUDIO, представляющим художницу Ольгу Трихлеб. Контакт: manager@petitsot.com. Почтовый адрес: Kuzmanyho 725/15, 911 01 Trenčín, Slovakia."]],
+      ["2. Какие данные мы используем и зачем?",[
+        "Если вы связываетесь с нами через форму, мы обрабатываем ваше имя, адрес электронной почты и сообщение, чтобы ответить на обращение. Форма отправляет сообщение в настроенный чат или чаты Telegram, где оно может храниться до удаления. Пожалуйста, не указывайте конфиденциальные сведения, если в этом нет необходимости.",
+        "При просмотре сайта провайдеры хостинга и инфраструктуры могут обрабатывать технические сведения, например IP-адрес, данные браузера, запрошенные страницы и изображения, а также журналы безопасности, необходимые для работы и защиты сайта. Если администратор использует интеграцию публикации Pinterest, сервис может обрабатывать данные авторизации аккаунта и записи публикаций.",
+        "Если вы отправляете запрос на создание картины на заказ, мы обрабатываем ваше имя, электронную почту, страну (если указана), описание картины, предпочтения по стилю и цветам, желаемые размеры, выбранную сложность, созданный эскиз-концепцию, предложение по цене и историю заказа. Эти сведения нужны для оценки стоимости, рассмотрения и ведения заказа, связи с вами, приёма оплаты и передачи готовой работы. Не включайте чувствительные персональные данные в описание картины.",
+        "Для создания необязательной визуальной концепции описание картины и выбранные визуальные предпочтения передаются стороннему сервису генерации изображений с использованием ИИ. Полученный предварительный вариант сохраняется вместе с записью заказа. Это концепция для обсуждения, а не фотография готовой картины и не гарантия полного совпадения с итоговой ручной работой.",
+        "Платежи аванса и остатка обрабатывает PayPal. Мы получаем статус платежа и идентификаторы транзакций, однако данные банковских карт обрабатывает PayPal, и они не сохраняются в нашей базе заказов. Для уведомлений студии о запросах и отправки обновлений по заказам или платежам мы также можем использовать настроенные почтовые сервисы и Telegram.",
+        "Мы используем эти сведения для работы и защиты сайта, ответа на сообщения, обработки запросов о лицензировании и заказов картин, а также поддержки инструментов публикации администратора. В зависимости от цели правовым основанием является выполнение действий по вашему запросу до заключения договора, исполнение договора, наш законный интерес в работе и защите портфолио либо соблюдение юридических обязательств в соответствии с GDPR."
+      ]],
+      ["3. Файлы cookie и внешние сервисы",["Сайт использует собственный cookie-файл NEXT_LOCALE, чтобы запоминать выбранный вами язык: английский, русский или словацкий. Также могут использоваться функциональные файлы cookie для авторизованного администрирования. Мы намеренно не используем рекламные cookie или аналитические пиксели. Если вы переходите по ссылке на Etsy, Instagram, Pinterest или другой внешний сервис, к вам применяется его собственная политика конфиденциальности."]],
+      ["4. Кому могут передаваться данные?",["Данные передаются только в объёме, необходимом для работы сайта и его функций. Среди поставщиков услуг — Vercel (хостинг), Supabase (база данных и хранение изображений), Telegram и Resend (доставка сообщений из контактной формы). Провайдер генерации изображений с помощью ИИ обрабатывает текст и визуальные предпочтения, необходимые для создания запрошенной концепции. PayPal обрабатывает платежи за заказы. Pinterest может обрабатывать информацию, когда администратор использует интеграцию публикации. Изображения произведений доступны публично на сайте, и браузер посетителя может запрашивать их непосредственно у провайдера хранилища. В зависимости от инфраструктуры и настроек поставщиков данные могут обрабатываться за пределами Европейской экономической зоны. Мы не продаём персональные данные."]],
+      ["5. Как долго хранятся данные?",["Мы храним сообщения столько, сколько разумно необходимо для ответа и дальнейшего общения, и дольше только при необходимости для выполнения юридических обязательств или защиты правовых требований. Копии сообщений, отправленные в Telegram, могут оставаться в истории чата до удаления администратором и также могут обрабатываться собственными системами Telegram. Технические журналы и записи публикаций хранятся в соответствии с настройками соответствующих сервисов для обеспечения работы, безопасности и устранения неполадок. Данные заказов и созданные эскизы хранятся на протяжении рассмотрения, выполнения и документирования заказа, а дольше — если этого требуют бухгалтерские или юридические обязательства либо защита правовых требований. Опубликованные изображения и записи сертификатов подлинности остаются доступными, пока они необходимы портфолио и сервису проверки."]],
+      ["6. Ваши права",["В соответствии с применимым законодательством вы можете запросить доступ к своим персональным данным, их исправление, удаление или ограничение обработки, возразить против обработки на основании законного интереса, а также запросить переносимость данных при соблюдении установленных законом условий. Для обращения напишите на manager@petitsot.com. Вы также можете подать жалобу в Управление по защите персональных данных Словацкой Республики: dataprotection.gov.sk."]],
+      ["7. Обновления и контакты",["Мы можем обновлять это уведомление при изменении сайта или используемых сервисов. Актуальная версия и дата обновления публикуются на этой странице. По вопросам конфиденциальности пишите на manager@petitsot.com."]]
+    ]
+  },
+  sk: {
+    title:"Ochrana osobných údajov", updated:"Aktualizované: 13. novembra 2026",
+    description:"Informácie o spracúvaní osobných údajov pri návšteve webovej stránky PETIT.SOT STUDIO a pri kontaktovaní autorky.",
+    sections:[
+      ["1. Kto zodpovedá za spracúvanie údajov?",["Prevádzkovateľom osobných údajov na stránke petitsot.com je Serhii Kapuza, ktorý prevádzkuje projekt PETIT.SOT STUDIO prezentujúci tvorbu výtvarníčky Olgy Trikhleb. Kontakt: manager@petitsot.com. Korešpondenčná adresa: Kuzmanyho 725/15, 911 01 Trenčín, Slovensko."]],
+      ["2. Aké údaje spracúvame a prečo?",[
+        "Ak nás kontaktujete prostredníctvom formulára, spracúvame vaše meno, e-mailovú adresu a správu, aby sme mohli odpovedať na vašu otázku. Správa sa odosiela do nakonfigurovaného chatu alebo chatov v službe Telegram a môže tam zostať uložená až do jej vymazania. Do správy, prosím, nevkladajte citlivé údaje, ak to nie je nevyhnutné.",
+        "Pri prehliadaní stránky môžu poskytovatelia hostingu a infraštruktúry spracúvať technické údaje, napríklad IP adresu, informácie o prehliadači, navštívené stránky a obrázky či bezpečnostné záznamy, aby mohli web doručovať a chrániť. Ak administrátor použije integráciu Pinterestu, môžu sa spracúvať autorizačné údaje účtu a záznamy o publikovaní obrázkov.",
+        "Ak odošlete žiadosť o obraz na objednávku, spracúvame vaše meno, e-mail, prípadne krajinu, opis obrazu, preferovaný štýl a farby, požadované rozmery, zvolenú náročnosť, vygenerovaný návrh, cenovú ponuku a históriu objednávky. Údaje používame na prípravu odhadu, posúdenie a správu objednávky, komunikáciu, prijatie platby a doručenie diela. Do opisu obrazu, prosím, nevkladajte citlivé osobné údaje.",
+        "Na vytvorenie voliteľného vizuálneho návrhu sa opis obrazu a vybrané vizuálne preferencie odošlú poskytovateľovi externej služby generovania obrázkov pomocou umelej inteligencie. Vygenerovaný návrh sa uloží k záznamu objednávky. Ide o koncept na diskusiu, nie o fotografiu hotového obrazu ani o záruku úplne totožného výsledku.",
+        "Platby záloh a doplatkov spracúva PayPal. Dostávame informáciu o stave platby a referenčné čísla transakcií, údaje o platobnej karte však spracúva PayPal a neukladáme ich v databáze objednávok. Na informovanie štúdia a zasielanie aktualizácií môžeme používať nakonfigurované e-mailové a telegramové služby.",
+        "Údaje používame na prevádzku a zabezpečenie stránky, odpovedanie na správy, vybavovanie licenčných otázok a objednávok a správu publikačných nástrojov. Právnym základom je podľa okolností vykonanie opatrení pred uzavretím zmluvy na vašu žiadosť, plnenie zmluvy, oprávnený záujem na prevádzke a ochrane portfólia alebo plnenie zákonnej povinnosti podľa GDPR."
+      ]],
+      ["3. Súbory cookie a externé služby",["Stránka používa vlastný súbor cookie NEXT_LOCALE, ktorý si pamätá, či uprednostňujete angličtinu, ruštinu alebo slovenčinu. Môžu sa používať aj funkčné autentifikačné súbory cookie potrebné na autorizovanú správu stránky. Zámerne nepoužívame reklamné súbory cookie ani analytické pixely. Ak otvoríte odkaz na Etsy, Instagram, Pinterest alebo inú externú službu, uplatňuje sa jej vlastné vyhlásenie o ochrane súkromia."]],
+      ["4. Komu môžu byť údaje sprístupnené?",["Údaje poskytujeme iba v rozsahu potrebnom na prevádzku stránky a jej funkcií. Medzi poskytovateľov patria Vercel (hosting) a Supabase (databáza a úložisko obrázkov). Správy z formulára sa doručujú prostredníctvom služieb Telegram a Resend. Poskytovateľ AI spracúva text a vizuálne preferencie potrebné na vytvorenie požadovaného návrhu. Platby za objednávky spracúva PayPal. Pinterest môže spracúvať údaje pri použití publikačnej integrácie administrátorom. Obrázky diel sú verejne dostupné na stránke a prehliadač návštevníka ich môže načítavať priamo od poskytovateľa úložiska. V závislosti od infraštruktúry a nastavení poskytovateľov môže dochádzať k spracúvaniu údajov mimo Európskeho hospodárskeho priestoru. Osobné údaje nepredávame."]],
+      ["5. Ako dlho údaje uchovávame?",["Správy uchovávame počas primeraného času potrebného na odpoveď a následnú komunikáciu; dlhšie iba vtedy, ak je to potrebné na splnenie zákonnej povinnosti alebo uplatnenie právnych nárokov. Kópie doručené do Telegramu môžu zostať v histórii chatu až do vymazania správcom a môžu podliehať aj vlastným systémom Telegramu. Technické záznamy a publikačné údaje uchovávame podľa nastavení príslušnej služby na účely prevádzky, bezpečnosti a riešenia problémov. Údaje o objednávkach a vygenerované návrhy uchovávame počas vybavovania a dokumentovania objednávky a dlhšie, ak to vyžaduje účtovníctvo, zákon alebo ochrana právnych nárokov. Zverejnené obrázky diel a záznamy o certifikátoch pravosti zostávajú dostupné, kým ich portfólio a overovacia služba potrebujú."]],
+      ["6. Vaše práva",["V súlade s platnými právnymi predpismi môžete požiadať o prístup k svojim osobným údajom, ich opravu, vymazanie alebo obmedzenie spracúvania, namietať proti spracúvaniu založenému na oprávnenom záujme a za splnenia zákonných podmienok požiadať o prenos údajov. Žiadosť pošlite na manager@petitsot.com. Sťažnosť môžete podať aj na Úrade na ochranu osobných údajov Slovenskej republiky na stránke dataprotection.gov.sk."]],
+      ["7. Aktualizácie a kontakt",["Toto vyhlásenie môžeme aktualizovať pri zmenách webovej stránky alebo používaných služieb. Aktuálna verzia a dátum aktualizácie budú zverejnené na tejto stránke. V prípade otázok o ochrane súkromia nás kontaktujte na manager@petitsot.com."]]
+    ]
+  }
+} as const;
+type Locale = keyof typeof pages;
 
-export default async function SlovakPrivacyPolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== "sk") redirect("/privacy-policy");
-  return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16 text-neutral-900" lang="sk">
-      <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">PETIT.SOT STUDIO</p>
-      <h1 className="mb-4 text-4xl tracking-tight">Ochrana osobných údajov</h1>
-      <p className="mb-10 text-sm text-neutral-500">Aktualizované: 13. novembra 2026</p>
-      <div className="space-y-8 leading-7">
-        <section>
-          <h2 className="mb-2 text-xl">1. Kto zodpovedá za spracúvanie údajov?</h2>
-          <p>Prevádzkovateľom osobných údajov na stránke petitsot.com je Serhii Kapuza, ktorý prevádzkuje projekt PETIT.SOT STUDIO prezentujúci tvorbu výtvarníčky Olgy Trikhleb. Kontakt: <a className="underline underline-offset-4" href="mailto:manager@petitsot.com">manager@petitsot.com</a>. Korešpondenčná adresa: Kuzmanyho 725/15, 911 01 Trenčín, Slovensko.</p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-xl">2. Aké údaje spracúvame a prečo?</h2>
-          <p>Ak nás kontaktujete prostredníctvom formulára, spracúvame vaše meno, e-mailovú adresu a správu, aby sme mohli odpovedať na vašu otázku. Správa sa odosiela do nakonfigurovaného chatu alebo chatov v službe Telegram a môže tam zostať uložená až do jej vymazania. Do správy, prosím, nevkladajte citlivé údaje, ak to nie je nevyhnutné.</p>
-          <p className="mt-2">Pri prehliadaní stránky môžu poskytovatelia hostingu a infraštruktúry spracúvať technické údaje, napríklad IP adresu, informácie o prehliadači, navštívené stránky a obrázky či bezpečnostné záznamy, aby mohli web doručovať a chrániť. Ak administrátor použije integráciu Pinterestu, môžu sa spracúvať autorizačné údaje účtu a záznamy o publikovaní obrázkov.</p>
-          <p className="mt-2">Ak odošlete žiadosť o obraz na objednávku, spracúvame vaše meno, e-mail, prípadne krajinu, opis obrazu, preferovaný štýl a farby, požadované rozmery, zvolenú náročnosť, vygenerovaný návrh, cenovú ponuku a históriu objednávky. Údaje používame na prípravu odhadu, posúdenie a správu objednávky, komunikáciu, prijatie platby a doručenie diela. Do opisu obrazu, prosím, nevkladajte citlivé osobné údaje.</p>
-          <p className="mt-2">Na vytvorenie voliteľného vizuálneho návrhu sa opis obrazu a vybrané vizuálne preferencie odošlú poskytovateľovi externej služby generovania obrázkov pomocou umelej inteligencie. Vygenerovaný návrh sa uloží k záznamu objednávky. Ide o koncept na diskusiu, nie o fotografiu hotového obrazu ani o záruku úplne totožného výsledku.</p>
-          <p className="mt-2">Platby záloh a doplatkov spracúva PayPal. Dostávame informáciu o stave platby a referenčné čísla transakcií, údaje o platobnej karte však spracúva PayPal a neukladáme ich v databáze objednávok. Na informovanie štúdia a zasielanie aktualizácií môžeme používať nakonfigurované e-mailové a telegramové služby.</p>
-          <p className="mt-2">Údaje používame na prevádzku a zabezpečenie stránky, odpovedanie na správy, vybavovanie licenčných otázok a objednávok a správu publikačných nástrojov. Právnym základom je podľa okolností vykonanie opatrení pred uzavretím zmluvy na vašu žiadosť, plnenie zmluvy, oprávnený záujem na prevádzke a ochrane portfólia alebo plnenie zákonnej povinnosti podľa GDPR.</p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-xl">3. Súbory cookie a externé služby</h2>
-          <p>Stránka používa vlastný súbor cookie <code>NEXT_LOCALE</code>, ktorý si pamätá, či uprednostňujete angličtinu, ruštinu alebo slovenčinu. Môžu sa používať aj funkčné autentifikačné súbory cookie potrebné na autorizovanú správu stránky. Zámerne nepoužívame reklamné súbory cookie ani analytické pixely. Ak otvoríte odkaz na Etsy, Instagram, Pinterest alebo inú externú službu, uplatňuje sa jej vlastné vyhlásenie o ochrane súkromia.</p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-xl">4. Komu môžu byť údaje sprístupnené?</h2>
-          <p>Údaje poskytujeme iba v rozsahu potrebnom na prevádzku stránky a jej funkcií. Medzi poskytovateľov patria Vercel (hosting) a Supabase (databáza a úložisko obrázkov). Správy z formulára sa doručujú prostredníctvom služieb Telegram a Resend. Poskytovateľ AI spracúva text a vizuálne preferencie potrebné na vytvorenie požadovaného návrhu. Platby za objednávky spracúva PayPal. Pinterest môže spracúvať údaje pri použití publikačnej integrácie administrátorom. Obrázky diel sú verejne dostupné na stránke a prehliadač návštevníka ich môže načítavať priamo od poskytovateľa úložiska. V závislosti od infraštruktúry a nastavení poskytovateľov môže dochádzať k spracúvaniu údajov mimo Európskeho hospodárskeho priestoru. Osobné údaje nepredávame.</p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-xl">5. Ako dlho údaje uchovávame?</h2>
-          <p>Správy uchovávame počas primeraného času potrebného na odpoveď a následnú komunikáciu; dlhšie iba vtedy, ak je to potrebné na splnenie zákonnej povinnosti alebo uplatnenie právnych nárokov. Kópie doručené do Telegramu môžu zostať v histórii chatu až do vymazania správcom a môžu podliehať aj vlastným systémom Telegramu. Technické záznamy a publikačné údaje uchovávame podľa nastavení príslušnej služby na účely prevádzky, bezpečnosti a riešenia problémov. Údaje o objednávkach a vygenerované návrhy uchovávame počas vybavovania a dokumentovania objednávky a dlhšie, ak to vyžaduje účtovníctvo, zákon alebo ochrana právnych nárokov. Zverejnené obrázky diel a záznamy o certifikátoch pravosti zostávajú dostupné, kým ich portfólio a overovacia služba potrebujú.</p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-xl">6. Vaše práva</h2>
-          <p>V súlade s platnými právnymi predpismi môžete požiadať o prístup k svojim osobným údajom, ich opravu, vymazanie alebo obmedzenie spracúvania, namietať proti spracúvaniu založenému na oprávnenom záujme a za splnenia zákonných podmienok požiadať o prenos údajov. Žiadosť pošlite na <a className="underline underline-offset-4" href="mailto:manager@petitsot.com">manager@petitsot.com</a>. Sťažnosť môžete podať aj na Úrade na ochranu osobných údajov Slovenskej republiky na stránke <a className="underline underline-offset-4" href="https://dataprotection.gov.sk/" target="_blank" rel="noreferrer">dataprotection.gov.sk</a>.</p>
-        </section>
-        <section>
-          <h2 className="mb-2 text-xl">7. Aktualizácie a kontakt</h2>
-          <p>Toto vyhlásenie môžeme aktualizovať pri zmenách webovej stránky alebo používaných služieb. Aktuálna verzia a dátum aktualizácie budú zverejnené na tejto stránke. V prípade otázok o ochrane súkromia nás kontaktujte na <a className="underline underline-offset-4" href="mailto:manager@petitsot.com">manager@petitsot.com</a>.</p>
-        </section>
-      </div>
-    </main>
-  );
+  if (!(locale in pages)) return {};
+  const lang = locale as Locale;
+  const canonical = lang === "en" ? `${SITE_URL}/privacy-policy` : `${SITE_URL}/${lang}/privacy-policy`;
+  return { title:`${pages[lang].title} | PETIT.SOT STUDIO`, description:pages[lang].description,
+    alternates:{ canonical, languages:{ en:`${SITE_URL}/privacy-policy`, ru:`${SITE_URL}/ru/privacy-policy`, sk:`${SITE_URL}/sk/privacy-policy` } },
+    robots:{ index:true, follow:true } };
+}
+
+export default async function PrivacyPolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!(locale in pages)) notFound();
+  const lang = locale as Locale;
+  const page = pages[lang];
+  return <main lang={lang} style={{ width:"100%", maxWidth:"800px", boxSizing:"border-box", margin:"0 auto", padding:"clamp(36px, 6vw, 64px) clamp(18px, 4.5vw, 32px) 80px", color:"#171717" }}>
+    <p style={{ margin:"0 0 12px", fontSize:"11px", letterSpacing:"0.16em", textTransform:"uppercase", color:"#777" }}>PETIT.SOT STUDIO</p>
+    <h1 style={{ margin:"0 0 20px", fontFamily:'Georgia, "Times New Roman", serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(32px, 7.5vw, 58px)", lineHeight:1.06, letterSpacing:"-0.04em", overflowWrap:"break-word" }}>{page.title}</h1>
+    <p style={{ margin:"0 0 42px", fontSize:"13px", lineHeight:1.5, color:"#777" }}>{page.updated}</p>
+    <div style={{ display:"grid", gap:"30px", fontSize:"15px", lineHeight:1.75 }}>
+      {page.sections.map(([heading, ...paragraphs]) => <section key={heading} style={{ minWidth:0 }}>
+        <h2 style={{ margin:"0 0 12px", fontFamily:'Georgia, "Times New Roman", serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(22px, 5vw, 30px)", lineHeight:1.2, letterSpacing:"-0.025em" }}>{heading}</h2>
+        <div style={{ display:"grid", gap:"14px" }}>{paragraphs.map((paragraph, index) => <p key={index} style={{ margin:0, textAlign:"justify", textAlignLast:"left", overflowWrap:"break-word", hyphens:"auto" }}>
+          {paragraph.map ? paragraph : paragraph}
+        </p>)}</div>
+      </section>)}
+    </div>
+  </main>;
 }

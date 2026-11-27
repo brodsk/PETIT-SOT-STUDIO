@@ -169,7 +169,8 @@ export default async function ReturnPolicyPage({ params }: { params: Promise<{ l
                   key={index}
                   style={{
                     margin: 0,
-                    textAlign: "left",
+                    textAlign: "justify",
+                    textAlignLast: "left",
                     overflowWrap: "break-word",
                     hyphens: "auto",
                   }}

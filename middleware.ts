@@ -56,17 +56,14 @@ export function middleware(request: NextRequest) {
   }
   if (pathname.startsWith("/.well-known/")) return withRobots(NextResponse.next());
 
-  if (pathname === "/privacy-policy") {
-    return withRobots(NextResponse.next());
-  }
   if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
     return withRobots(NextResponse.next());
   }
 
   // Canonical English legal pages use the shared locale layout.
-  if (pathname === "/return-policy" || pathname === "/image-licensing") {
+  if (pathname === "/return-policy" || pathname === "/image-licensing" || pathname === "/privacy-policy") {
     const url = request.nextUrl.clone();
-    url.pathname = pathname === "/return-policy" ? "/en/return-policy" : "/en/image-licensing";
+    url.pathname = pathname === "/return-policy" ? "/en/return-policy" : pathname === "/image-licensing" ? "/en/image-licensing" : "/en/privacy-policy";
     return withRobots(NextResponse.rewrite(url));
   }
 

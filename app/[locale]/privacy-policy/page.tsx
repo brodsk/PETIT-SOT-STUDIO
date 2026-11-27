@@ -105,6 +105,14 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
             </> : <>
               V súlade s platnými právnymi predpismi môžete požiadať o prístup k svojim osobným údajom, ich opravu, vymazanie alebo obmedzenie spracúvania, namietať proti spracúvaniu založenému na oprávnenom záujme a za splnenia zákonných podmienok požiadať o prenos údajov. Žiadosť pošlite na <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>. Sťažnosť môžete podať aj na Úrade na ochranu osobných údajov Slovenskej republiky na stránke <a href="https://dataprotection.gov.sk/" target="_blank" rel="noopener noreferrer" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>dataprotection.gov.sk</a>.
             </>
+          ) : heading.startsWith("7.") ? (
+            lang === "en" ? <>
+              We may update this notice when the website or its services change. The current version and update date will be published on this page. For privacy questions, contact <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>.
+            </> : lang === "ru" ? <>
+              Мы можем обновлять это уведомление при изменении сайта или используемых сервисов. Актуальная версия и дата обновления публикуются на этой странице. По вопросам конфиденциальности пишите на <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>.
+            </> : <>
+              Toto vyhlásenie môžeme aktualizovať pri zmenách webovej stránky alebo používaných služieb. Aktuálna verzia a dátum aktualizácie budú zverejnené na tejto stránke. V prípade otázok o ochrane súkromia nás kontaktujte na <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>.
+            </>
           ) : paragraph}
         </p>)}</div>
       </section>)}

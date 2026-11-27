@@ -116,26 +116,71 @@ export default async function ReturnPolicyPage({ params }: { params: Promise<{ l
   const page = content[lang];
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16 text-neutral-900" lang={lang}>
-      <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">PETIT.SOT STUDIO</p>
-      <h1 className="mb-4 text-4xl tracking-tight">{page.title}</h1>
-      <p className="mb-10 text-sm text-neutral-500">{page.updated}</p>
-      <div className="space-y-8 leading-7">
+    <main
+      lang={lang}
+      style={{
+        width: "100%",
+        maxWidth: "800px",
+        boxSizing: "border-box",
+        margin: "0 auto",
+        padding: "clamp(36px, 6vw, 64px) clamp(18px, 4.5vw, 32px) 80px",
+        color: "#171717",
+      }}
+    >
+      <p style={{ margin: "0 0 12px", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: "#777" }}>
+        PETIT.SOT STUDIO
+      </p>
+      <h1
+        style={{
+          margin: "0 0 20px",
+          fontFamily: 'Georgia, "Times New Roman", serif',
+          fontStyle: "italic",
+          fontWeight: 400,
+          fontSize: "clamp(32px, 7.5vw, 58px)",
+          lineHeight: 1.06,
+          letterSpacing: "-0.04em",
+          overflowWrap: "break-word",
+        }}
+      >
+        {page.title}
+      </h1>
+      <p style={{ margin: "0 0 42px", fontSize: "13px", lineHeight: 1.5, color: "#777" }}>
+        {page.updated}
+      </p>
+      <div style={{ display: "grid", gap: "30px", fontSize: "15px", lineHeight: 1.75 }}>
         {page.sections.map((section) => (
-          <section key={section.title}>
-            <h2 className="mb-2 text-xl">{section.title}</h2>
-            {section.paragraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className={index > 0 ? "mt-2 text-justify" : "text-justify"}
-                style={{ textAlign: "justify", hyphens: "auto" }}
-              >
-                {paragraph}
-                {section.title.startsWith("5.") && index === 0 && (
-                  <> <a className="underline underline-offset-4" href={`mailto:${page.contact}`}>{page.contact}</a>.</>
-                )}
-              </p>
-            ))}
+          <section key={section.title} style={{ minWidth: 0 }}>
+            <h2
+              style={{
+                margin: "0 0 12px",
+                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontStyle: "italic",
+                fontWeight: 400,
+                fontSize: "clamp(22px, 5vw, 30px)",
+                lineHeight: 1.2,
+                letterSpacing: "-0.025em",
+              }}
+            >
+              {section.title}
+            </h2>
+            <div style={{ display: "grid", gap: "14px" }}>
+              {section.paragraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  style={{
+                    margin: 0,
+                    textAlign: "left",
+                    overflowWrap: "break-word",
+                    hyphens: "auto",
+                  }}
+                >
+                  {paragraph}
+                  {section.title.startsWith("5.") && index === 0 && (
+                    <> <a style={{ textDecoration: "underline", textUnderlineOffset: "3px" }} href={`mailto:${page.contact}`}>{page.contact}</a>.</>
+                  )}
+                </p>
+              ))}
+            </div>
           </section>
         ))}
       </div>

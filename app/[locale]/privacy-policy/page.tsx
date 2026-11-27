@@ -89,7 +89,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
       {page.sections.map(([heading, ...paragraphs]) => <section key={heading} style={{ minWidth:0 }}>
         <h2 style={{ margin:"0 0 12px", fontFamily:'Georgia, "Times New Roman", serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(22px, 5vw, 30px)", lineHeight:1.2, letterSpacing:"-0.025em" }}>{heading}</h2>
         <div style={{ display:"grid", gap:"14px" }}>{paragraphs.map((paragraph, index) => <p key={index} style={{ margin:0, textAlign:"justify", textAlignLast:"left", overflowWrap:"break-word", hyphens:"auto" }}>
-          {paragraph.map ? paragraph : paragraph}
+          {paragraph}
         </p>)}</div>
       </section>)}
     </div>

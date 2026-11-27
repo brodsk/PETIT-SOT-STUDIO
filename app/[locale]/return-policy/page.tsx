@@ -26,7 +26,7 @@ const content = {
         "For returns because an item is faulty, damaged or incorrectly supplied, return costs and remedies will be handled according to applicable consumer law and the marketplace's process."
       ]},
       { title: "5. Contact", paragraphs: [
-        "For help with a return, contact the seller through the marketplace where you placed the order, or email us at. Include the marketplace and order reference, but do not send payment-card details."
+        "For help with a return, contact the seller through the marketplace where you placed the order, or email us at Include the marketplace and order reference, but do not send payment-card details."
       ]}
     ],
     contact: "manager@petitsot.com"
@@ -53,7 +53,7 @@ const content = {
         "Если возврат связан с дефектом, повреждением или ошибочной комплектацией заказа, расходы на обратную отправку и способы урегулирования вопроса определяются применимым законодательством о защите потребителей и правилами торговой площадки."
       ]},
       { title: "5. Контакты", paragraphs: [
-        "Если вам нужна помощь с возвратом, свяжитесь с продавцом через торговую площадку, на которой был оформлен заказ, или напишите нам на. Укажите название торговой площадки и номер заказа. Не отправляйте данные банковских карт."
+        "Если вам нужна помощь с возвратом, свяжитесь с продавцом через торговую площадку, на которой был оформлен заказ, или напишите нам на Укажите название торговой площадки и номер заказа. Не отправляйте данные банковских карт."
       ]},
     ],
     contact: "manager@petitsot.com"
@@ -80,7 +80,7 @@ const content = {
         "Pri vrátení z dôvodu vady, poškodenia alebo nesprávne dodaného tovaru sa náklady na vrátenie a spôsob nápravy riešia podľa príslušných právnych predpisov na ochranu spotrebiteľa a postupu trhoviska."
       ]},
       { title: "5. Kontakt", paragraphs: [
-        "Ak potrebujete pomoc s vrátením tovaru, kontaktujte predávajúceho prostredníctvom trhoviska, na ktorom ste objednávku uskutočnili, alebo napíšte na. Uveďte názov trhoviska a referenčné číslo objednávky. Neposielajte údaje o platobnej karte."
+        "Ak potrebujete pomoc s vrátením tovaru, kontaktujte predávajúceho prostredníctvom trhoviska, na ktorom ste objednávku uskutočnili, alebo napíšte na Uveďte názov trhoviska a referenčné číslo objednávky. Neposielajte údaje o platobnej karte."
       ]}
     ],
     contact: "manager@petitsot.com"

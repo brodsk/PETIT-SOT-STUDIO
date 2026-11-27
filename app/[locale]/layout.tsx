@@ -59,7 +59,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <nav aria-label={t.legal} className="footer-legal-links" style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
           <Link href={locale === "sk" ? "/sk/image-licensing" : "/image-licensing"}>{t.licensing}</Link>
           <Link href={locale === "sk" ? "/sk/privacy-policy" : "/privacy-policy"}>{t.privacy}</Link>
-          <Link href={locale === "sk" ? "/sk/return-policy" : "/return-policy"}>{t.returns}</Link>
+          <Link href={locale === "en" ? "/return-policy" : `/${locale}/return-policy`}>{t.returns}</Link>
         </nav>
       </footer>
     </div>

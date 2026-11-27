@@ -89,7 +89,15 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
       {page.sections.map(([heading, ...paragraphs]) => <section key={heading} style={{ minWidth:0 }}>
         <h2 style={{ margin:"0 0 12px", fontFamily:'Georgia, "Times New Roman", serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(22px, 5vw, 30px)", lineHeight:1.2, letterSpacing:"-0.025em" }}>{heading}</h2>
         <div style={{ display:"grid", gap:"14px" }}>{paragraphs.map((paragraph, index) => <p key={index} style={{ margin:0, textAlign:"justify", textAlignLast:"left", overflowWrap:"break-word", hyphens:"auto" }}>
-          {paragraph}
+          {heading.startsWith("6.") ? (
+            lang === "en" ? <>
+              Subject to applicable law, you may request access to your personal data, correction, deletion or restriction, object to processing based on legitimate interests, and request data portability where the legal conditions apply. To make a request, email <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>. You may also lodge a complaint with the Office for Personal Data Protection of the Slovak Republic at <a href="https://dataprotection.gov.sk/" target="_blank" rel="noopener noreferrer" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>dataprotection.gov.sk</a>.
+            </> : lang === "ru" ? <>
+              В соответствии с применимым законодательством вы можете запросить доступ к своим персональным данным, их исправление, удаление или ограничение обработки, возразить против обработки на основании законного интереса, а также запросить переносимость данных при соблюдении установленных законом условий. Для обращения напишите на <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>. Вы также можете подать жалобу в Управление по защите персональных данных Словацкой Республики: <a href="https://dataprotection.gov.sk/" target="_blank" rel="noopener noreferrer" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>dataprotection.gov.sk</a>.
+            </> : <>
+              V súlade s platnými právnymi predpismi môžete požiadať o prístup k svojim osobným údajom, ich opravu, vymazanie alebo obmedzenie spracúvania, namietať proti spracúvaniu založenému na oprávnenom záujme a za splnenia zákonných podmienok požiadať o prenos údajov. Žiadosť pošlite na <a href="mailto:manager@petitsot.com" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>manager@petitsot.com</a>. Sťažnosť môžete podať aj na Úrade na ochranu osobných údajov Slovenskej republiky na stránke <a href="https://dataprotection.gov.sk/" target="_blank" rel="noopener noreferrer" style={{ color:"inherit", textDecoration:"underline", textUnderlineOffset:"3px" }}>dataprotection.gov.sk</a>.
+            </>
+          ) : paragraph}
         </p>)}</div>
       </section>)}
     </div>

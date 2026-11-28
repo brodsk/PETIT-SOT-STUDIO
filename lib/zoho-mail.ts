@@ -6,6 +6,7 @@ import { createAdminClient } from "./supabase/admin";
 const CONNECTION_ID = 1;
 const SCOPES = [
   "ZohoMail.accounts.READ",
+  "ZohoMail.accounts.UPDATE",
   "ZohoMail.folders.READ",
   "ZohoMail.messages.READ",
   "ZohoMail.messages.CREATE",

@@ -40,6 +40,19 @@ export async function POST(request:Request) {
     if(!content)return NextResponse.json({error:"Текст письма пуст."},{status:400});
     const {accountId,accountEmail}=await getZohoAccountContext();
     const sender=String(body.from||accountEmail||"").trim();
+    if(sender.toLowerCase()==="manager@petitsot.com") {
+      await zohoRequest("/api/accounts/"+encodeURIComponent(accountId),{
+        method:"PUT",
+        body:JSON.stringify({
+          mode:"addsendmaildetails",
+          sendMailDetails:[{
+            fromAddress:sender,
+            displayName:"PETIT.SOT STUDIO | Artist Management",
+            mode:"extmailbox",
+          }],
+        }),
+      });
+    }
     const result=await zohoRequest("/api/accounts/"+encodeURIComponent(accountId)+"/messages",{
       method:"POST",
       body:JSON.stringify({

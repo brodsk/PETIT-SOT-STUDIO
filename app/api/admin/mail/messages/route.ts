@@ -44,12 +44,9 @@ export async function POST(request:Request) {
       await zohoRequest("/api/accounts/"+encodeURIComponent(accountId),{
         method:"PUT",
         body:JSON.stringify({
-          mode:"addsendmaildetails",
-          sendMailDetails:[{
-            fromAddress:sender,
-            displayName:"PETIT.SOT STUDIO | Artist Management",
-            mode:"extmailbox",
-          }],
+          mode:"displaynameemailupdate",
+          emailAddress:sender,
+          displayName:"PETIT.SOT STUDIO | Artist Management",
         }),
       });
     }

@@ -106,22 +106,24 @@ function shell(locale: OrderLocale, title: string, body: string): string {
   return `<!doctype html>
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f5f4f1;color:#171717;font-family:Arial,Helvetica,sans-serif;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f4f1;padding:28px 10px;"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;background:#ffffff;">
-<tr><td align="center" style="padding:28px 24px 22px;border-bottom:1px solid #eceae6;">
-<div style="font-size:18px;letter-spacing:2.4px;font-weight:600;">PETIT.SOT <span style="color:#aaa;">|</span> STUDIO</div>
-<div style="padding-top:7px;color:#999;font-size:9px;letter-spacing:2px;">CONTEMPORARY ART &amp; ORIGINAL PAINTINGS</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(title)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f4f1;padding:32px 12px;"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;">
+<tr><td align="center" style="padding:30px 34px 25px;text-align:center;border-bottom:1px solid #eceae6;">
+<img src="https://www.petitsot.com/favicon.png" width="42" height="42" alt="PETIT.SOT STUDIO" style="display:block;margin:0 auto 12px;border:0;">
+<div style="font-family:Arial,sans-serif;font-size:17px;letter-spacing:2.6px;color:#171717;font-weight:600;">PETIT.SOT <span style="color:#aaa;">|</span> STUDIO</div>
+<div style="margin-top:7px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#999;">CONTEMPORARY ART &amp; ORIGINAL PAINTINGS</div>
 </td></tr>
-<tr><td style="padding:30px 26px 34px;">
-<h1 style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.3;font-weight:400;">${escapeHtml(title)}</h1>
+<tr><td style="padding:36px 34px 38px;">
+<h1 style="margin:0 0 20px;color:#171717;font-family:Georgia,serif;font-size:27px;line-height:1.25;font-weight:400;">${escapeHtml(title)}</h1>
 ${body}
 </td></tr>
-<tr><td style="padding:20px 24px;background:#171717;text-align:center;color:#aaa;font-size:11px;line-height:1.7;">
-<div style="color:#fff;letter-spacing:2px;">PETIT.SOT STUDIO</div>
-<div>Olga Trikhleb · Original paintings</div>
-<a href="https://www.petitsot.com" style="color:#ddd;text-decoration:none;">www.petitsot.com</a>
-</td></tr>
-</table></td></tr></table></body></html>`;
+<tr><td style="padding:22px 30px;background:#171717;text-align:center;">
+<div style="color:#fff;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;">PETIT.SOT STUDIO</div>
+<div style="margin-top:8px;color:#aaa;font-family:Arial,sans-serif;font-size:11px;">Olga Trikhleb · Original paintings</div>
+<div style="margin-top:9px;color:#aaa;font-family:Arial,sans-serif;font-size:11px;"><a href="https://www.petitsot.com" style="color:#ddd;text-decoration:none;">www.petitsot.com</a></div>
+</td></tr></table>
+</td></tr></table></body></html>`;
 }
 
 function detailRow(label: string, value: string): string {

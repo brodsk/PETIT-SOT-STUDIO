@@ -4292,3 +4292,57 @@ div[data-locale] > .site-header nav .language-dropdown > div[role="group"] {
     white-space: nowrap;
   }
 }
+
+
+/* Readability pass — November 2026. Keep the editorial layout, improve reading comfort. */
+body{
+  font-size:16px;
+  line-height:1.55;
+}
+.text-columns p,
+.work-description,
+.work-info .work-description,
+.journal-content p,
+.journal-content li,
+.policy-content p,
+.policy-content li,
+.about-content p,
+.contact-note,
+.page-intro>p:last-child{
+  font-size:17px;
+  line-height:1.75;
+}
+.work-info dl dd,
+.work-info dl dt,
+.work-meta,
+.archive-card-meta,
+.archive-row p,
+.archive-row>span{
+  font-size:13px;
+}
+.site-header nav a{
+  font-size:14px;
+}
+footer{
+  font-size:12px;
+  line-height:1.6;
+}
+@media(max-width:700px){
+  body{font-size:16px;line-height:1.6}
+  .text-columns p,
+  .work-description,
+  .work-info .work-description,
+  .journal-content p,
+  .journal-content li,
+  .policy-content p,
+  .policy-content li,
+  .about-content p,
+  .contact-note,
+  .page-intro>p:last-child{
+    font-size:17px;
+    line-height:1.75;
+  }
+  .site-header nav a{font-size:12px}
+  .archive-row p{font-size:10px}
+  .archive-row h2{font-size:16px}
+}

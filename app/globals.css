@@ -4361,3 +4361,49 @@ footer{
     line-height: 1.75 !important;
   }
 }
+
+
+/* Stable header navigation: fixed columns prevent links shifting between locales. */
+.site-header > nav {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 10px 14px !important;
+  width: 100%;
+  min-width: 0;
+}
+.site-header > nav > a {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(11px, 1vw, 13px) !important;
+  line-height: 1.25;
+}
+.site-header-top {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .site-header > nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 10px !important;
+  }
+}
+@media (max-width: 700px) {
+  .site-header > nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 8px !important;
+    row-gap: 10px !important;
+    justify-content: stretch;
+  }
+  .site-header > nav > a {
+    width: 100%;
+    font-size: 10px !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+}

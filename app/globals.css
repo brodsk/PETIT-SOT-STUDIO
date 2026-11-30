@@ -4407,3 +4407,49 @@ footer{
     text-align: center;
   }
 }
+
+
+/* Header navigation: restore the original single-row layout at every width. */
+.site-header > nav {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: clamp(5px, 1.35vw, 22px) !important;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+.site-header > nav > a {
+  flex: 0 1 auto !important;
+  min-width: 0;
+  width: auto !important;
+  max-width: none;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  text-align: center;
+  font-size: clamp(9px, .95vw, 13px) !important;
+  line-height: 1.2;
+}
+@media (max-width: 700px) {
+  .site-header > nav {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    gap: clamp(3px, 1.2vw, 8px) !important;
+  }
+  .site-header > nav > a {
+    flex: 0 1 auto !important;
+    font-size: clamp(7px, 2.15vw, 10px) !important;
+    letter-spacing: -.025em;
+  }
+}
+@media (max-width: 380px) {
+  .site-header > nav {
+    gap: 3px !important;
+  }
+  .site-header > nav > a {
+    font-size: 7px !important;
+    letter-spacing: -.04em;
+  }
+}

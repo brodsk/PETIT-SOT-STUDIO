@@ -4346,3 +4346,18 @@ footer{
   .archive-row p{font-size:10px}
   .archive-row h2{font-size:16px}
 }
+
+
+/* Artwork descriptions — larger reading size in every language. */
+[data-locale] .work-info .work-description,
+[data-locale] .work-info .work-description p {
+  font-size: 18px !important;
+  line-height: 1.75 !important;
+}
+@media (max-width: 700px) {
+  [data-locale] .work-info .work-description,
+  [data-locale] .work-info .work-description p {
+    font-size: 17px !important;
+    line-height: 1.75 !important;
+  }
+}

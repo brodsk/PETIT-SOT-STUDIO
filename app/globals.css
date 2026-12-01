@@ -4482,3 +4482,19 @@ footer {
     font-size: 12px !important;
   }
 }
+
+
+/* Increase the PETIT.SOT header wordmark one more step. */
+.site-header-top .wordmark {
+  font-size: 18px !important;
+}
+@media (max-width: 700px) {
+  .site-header-top .wordmark {
+    font-size: 16px !important;
+  }
+}
+@media (max-width: 380px) {
+  .site-header-top .wordmark {
+    font-size: 14px !important;
+  }
+}

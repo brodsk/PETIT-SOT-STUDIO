@@ -4453,3 +4453,16 @@ footer{
     letter-spacing: -.04em;
   }
 }
+
+
+/* Restore the original compact footer typography. */
+footer {
+  font-size: 10px !important;
+  line-height: normal !important;
+}
+@media (max-width: 700px) {
+  footer {
+    font-size: 8px !important;
+    line-height: normal !important;
+  }
+}

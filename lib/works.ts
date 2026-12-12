@@ -5,6 +5,23 @@ export type PublicWork={slug:string;title:string;titleRu:string;titleEn:string;t
 
 export const fallbackWorks:PublicWork[]=[];
 
+const RU_TITLES: Record<string,string> = {
+  "storm-light": "Грозовой свет",
+  "pink-anthuriums": "Розовые антуриумы",
+  "mountain-road": "Горная дорога",
+  "coastal-sunset": "Закат на побережье",
+  "meadow": "Луг",
+  "evening": "Вечер",
+  "sunset": "Закат в деревне",
+  "sunset-in-the-village": "Закат в деревне",
+  "fog": "Туман",
+  "nice": "Ницца",
+  "angel": "Ангел",
+  "rain": "Дождь в городе",
+  "rain-in-the-city": "Дождь в городе",
+  "road": "Дорога",
+};
+
 const SASHE_LISTINGS: Record<string,string> = {
   "meadow": "https://www.sashe.sk/petitsot/detail/originalny-olejomalovany-obraz-meadow-horska-luka-s-ovcami",
   "sunset": "https://www.sashe.sk/petitsot/detail/originalny-olejomalovany-obraz-sunset-in-the-village-zapad-slnka-na-dedine",
@@ -26,8 +43,9 @@ function mapWork(w:any,supabase:any,extraImages:string[]=[],extraThumbnails:stri
  const sasheListingUrl=SASHE_LISTINGS[slug] || SASHE_LISTINGS[slug.replace(/_/g,"-")] || null;
  const titleEn=String(w.title_en||w.title||"").trim().replaceAll("Olya Trikhleb","Olga Trikhleb").replaceAll("Olga Trihleb","Olga Trikhleb");
  const titleSk=String(w.title_sk||"").trim()||titleEn;
+ const titleRu=String(w.title_ru||"").trim()||RU_TITLES[slug]||String(w.title||"");
  const shortTitle=(value:string)=>value.trim().replace(/\s*\\|\s*PETIT\.SOT\s*$/i,"").replace(/\s+[—–-]\s+(?:Original|картина|акриловая|оригинальная|originálny|originálne).*$/i,"").trim();
- const shortEn=shortTitle(titleEn), shortRu=shortTitle(String(w.title_ru||w.title||"")), shortSk=shortTitle(titleSk);
+ const shortEn=shortTitle(titleEn), shortRu=shortTitle(titleRu), shortSk=shortTitle(titleSk);
  const year=String(w.year??"—");
  const imageAlts={
   en:[`${shortEn}, ${localizeMedium(w.medium,"en")}, ${year}, by Olga Trikhleb`,...extraAlts.map((item:any,index:number)=>String(item.alt_en||"").trim()||`${shortEn} — photo ${index+2}`)],
@@ -36,7 +54,7 @@ function mapWork(w:any,supabase:any,extraImages:string[]=[],extraThumbnails:stri
  };
  const descriptionEn=String(w.description_en||w.ai_description||w.description||"").replaceAll("Olya Trikhleb","Olga Trikhleb").replaceAll("Olga Trihleb","Olga Trikhleb");
  const descriptionSk=String(w.description_sk||"").trim();
- return {id:w.id,slug,title:w.title,titleRu:w.title,titleEn,titleSk,year,medium:w.medium||"—",size:size?size+" cm":"—",widthCm:w.width_cm!=null?Number(w.width_cm):undefined,heightCm:w.height_cm!=null?Number(w.height_cm):undefined,depthCm:w.depth_cm!=null?Number(w.depth_cm):undefined,description:w.description||w.ai_description||"",descriptionRu:w.description||"",descriptionEn,descriptionSk,price:Number(w.price_eur||0),currency:"EUR",status:String(w.status||"archived"),available:w.status==="available",sold:w.status==="sold",imageUrl,thumbnailUrl,images:imageUrl?[imageUrl,...extraImages]:extraImages,thumbnailImages:thumbnailUrl?[thumbnailUrl,...(extraThumbnails.length?extraThumbnails:extraImages)]:extraThumbnails,imageAlts,etsyListingUrl:w.etsy_listing_url||null,sasheListingUrl};
+ return {id:w.id,slug,title:w.title,titleRu,titleEn,titleSk,year,medium:w.medium||"—",size:size?size+" cm":"—",widthCm:w.width_cm!=null?Number(w.width_cm):undefined,heightCm:w.height_cm!=null?Number(w.height_cm):undefined,depthCm:w.depth_cm!=null?Number(w.depth_cm):undefined,description:w.description||w.ai_description||"",descriptionRu:String(w.description_ru||"").trim()||w.description||"",descriptionEn,descriptionSk,price:Number(w.price_eur||0),currency:"EUR",status:String(w.status||"archived"),available:w.status==="available",sold:w.status==="sold",imageUrl,thumbnailUrl,images:imageUrl?[imageUrl,...extraImages]:extraImages,thumbnailImages:thumbnailUrl?[thumbnailUrl,...(extraThumbnails.length?extraThumbnails:extraImages)]:extraThumbnails,imageAlts,etsyListingUrl:w.etsy_listing_url||null,sasheListingUrl};
 }
 
 export async function getWorks():Promise<PublicWork[]>{

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "../../../../lib/supabase/server";
+import { checkRateLimit, clientIp } from "../../../../lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -29,6 +30,10 @@ async function getPayPalAccessToken() {
 }
 
 export async function POST(request: Request) {
+  // 20 order creations per 10 minutes per IP (process-local; see lib/rate-limit).
+  if (!checkRateLimit(`paypal-create-order:${clientIp(request)}`, 20, 10 * 60 * 1000)) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  }
   try {
     const body = await request.json().catch(() => null);
     const slug = typeof body?.slug === "string" ? body.slug.trim() : "";

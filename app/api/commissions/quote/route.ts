@@ -1,9 +1,10 @@
 import {NextResponse} from "next/server";
 import {randomUUID} from "node:crypto";
 import {createAdminClient} from "../../../../lib/supabase/admin";
+import {checkRateLimit, clientIp} from "../../../../lib/rate-limit";
 export const runtime="nodejs";
 function validEmail(v:string){return v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
-async function verify(token:string,ip:string){const secret=process.env.TURNSTILE_SECRET_KEY,site=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;if(!secret&&!site)return true;if(!secret||!site||!token)return false;const body=new URLSearchParams({secret,response:token});if(ip!=="unknown")body.set("remoteip",ip);const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body,cache:"no-store"});if(!r.ok)return false;const d=await r.json();return d.success===true&&["petitsot.com","www.petitsot.com"].includes(String(d.hostname||""));}
+async function verify(token:string,ip:string){const secret=process.env.TURNSTILE_SECRET_KEY,site=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;if(!secret&&!site)return{ok:true,configured:false};if(!secret||!site||!token)return{ok:false,configured:true};const body=new URLSearchParams({secret,response:token});if(ip!=="unknown")body.set("remoteip",ip);const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body,cache:"no-store"});if(!r.ok)return{ok:false,configured:true};const d=await r.json();return{ok:d.success===true&&["petitsot.com","www.petitsot.com"].includes(String(d.hostname||"")),configured:true};}
 const COMMISSION_PRICE_POINTS=[{area:12*24,price:180},{area:30*40,price:350},{area:40*50,price:500},{area:50*70,price:750},{area:60*80,price:1000},{area:100*120,price:2200}];
 function estimateCommissionPrice(w:number,h:number){const area=w*h;if(!Number.isFinite(area)||area<=0)return Number.NaN;const points=COMMISSION_PRICE_POINTS;if(area<=points[0].area)return points[0].price;for(let i=1;i<points.length;i++){const previous=points[i-1],next=points[i];if(area<=next.area){const ratio=(area-previous.area)/(next.area-previous.area);return Math.ceil((previous.price+(next.price-previous.price)*ratio)/10)*10;}}const previous=points[points.length-2],last=points[points.length-1],slope=(last.price-previous.price)/(last.area-previous.area);return Math.ceil((last.price+(area-last.area)*slope)/10)*10;}
 function calculate(w:number,h:number){const area=w*h;const price=estimateCommissionPrice(w,h);const days=Math.round(28+(area/1000)*3);return{price,daysMin:days,daysMax:days+7};}
@@ -20,9 +21,15 @@ async function notify(reference:string,name:string,email:string,country:string,d
  await Promise.allSettled(jobs);
 }
 export async function POST(request:Request){let uploadedPath:string|null=null;try{
- const form=await request.formData(),body=(key:string)=>String(form.get(key)||""),ip=(request.headers.get("x-forwarded-for")?.split(",")[0]||request.headers.get("x-real-ip")||"unknown").trim();
+ const ip=clientIp(request);
+ // 5 commission requests per hour per IP: this endpoint accepts an 8 MB
+ // upload and triggers notifications (process-local; see lib/rate-limit).
+ if(!checkRateLimit(`commission-quote:${ip}`,5,60*60*1000))return NextResponse.json({error:"Too many requests. Please try again later."},{status:429});
+ const form=await request.formData(),body=(key:string)=>String(form.get(key)||"");
  if(body("website").trim())return NextResponse.json({ok:true,hidden:true});
- if(!await verify(body("turnstileToken"),ip))return NextResponse.json({error:"Please complete the security check."},{status:400});
+ const captcha=await verify(body("turnstileToken"),ip);
+ if(!captcha.configured&&process.env.NODE_ENV==="production"){console.error("Commission form CAPTCHA is not configured in production; add TURNSTILE_SECRET_KEY and NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel.");return NextResponse.json({error:"Security check is temporarily unavailable. Please email manager@petitsot.com."},{status:503});}
+ if(!captcha.ok)return NextResponse.json({error:"Please complete the security check."},{status:400});
  const customerLocale=body("locale")==="ru"?"ru":"en",name=body("name").trim().slice(0,80),email=body("email").trim().toLowerCase(),country=body("country").trim().slice(0,80),description=body("description").trim(),palette=body("palette").trim().slice(0,180),width=Number(body("width")),height=Number(body("height")),style=body("style").trim().slice(0,100),image=form.get("referenceImage");
  if(!name||!validEmail(email)||description.length<20||description.length>1800||!Number.isFinite(width)||!Number.isFinite(height)||![[12,24],[30,40],[40,50],[50,70],[60,80],[100,120]].some(([w,h])=>width===w&&height===h))return NextResponse.json({error:"Please check your details, description and canvas dimensions."},{status:400});
  if(image!==null&&!(image instanceof File))return NextResponse.json({error:"Invalid reference image."},{status:400});
@@ -33,4 +40,4 @@ export async function POST(request:Request){let uploadedPath:string|null=null;tr
  if(error)throw error;
  await notify(reference,name,email,country,description,style,palette,width,height,quote.price,Boolean(uploadedPath),customerLocale);
  return NextResponse.json({ok:true,commission:row});
- }catch(e:any){if(uploadedPath){try{const db=createAdminClient();await db.storage.from("commission-references").remove([uploadedPath]);}catch{}}console.error("Commission request failed",e);return NextResponse.json({error:e?.message||"Could not submit your commission request."},{status:500});}}
+ }catch(e:any){if(uploadedPath){try{const db=createAdminClient();await db.storage.from("commission-references").remove([uploadedPath]);}catch{}}console.error("Commission request failed",e);return NextResponse.json({error:"Could not submit your commission request."},{status:500});}}

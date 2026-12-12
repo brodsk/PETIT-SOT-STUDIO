@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { safeJsonLd } from "../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -58,7 +59,7 @@ export default async function TrencinArtStudio({ params }: { params: Promise<{ l
 
   return (
     <main className="text-page about-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <section className="about-hero">
         <p className="eyebrow">PETIT.SOT STUDIO · TRENČÍN, SLOVAKIA</p>
         <h1>Original art<br /><i>from Trenčín.</i></h1>

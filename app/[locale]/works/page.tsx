@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getWorks, localizeMedium } from "../../../lib/works";
+import { safeJsonLd } from "../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -93,7 +94,7 @@ export default async function Works({
   ] as const;
   return (
     <main className="archive gallery-archive">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
       <div className="archive-mast">
         <span className="eyebrow">PETIT.SOT / {ru ? "КОЛЛЕКЦИЯ" : sk ? "KOLEKCIA" : "COLLECTION"}</span>
         <h1>{ru ? "Оригинальные картины" : sk ? "Originálne obrazy" : "Original paintings"}</h1>

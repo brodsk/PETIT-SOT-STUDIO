@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getWorks } from "../../../../lib/works";
 import { notFound } from "next/navigation";
+import { safeJsonLd } from "../../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 const PUBLISHED = "2026-11-09";
@@ -324,8 +325,8 @@ export default async function JournalArticlePage({ params }: { params: Promise<{
   };
   return (
     <main className="text-page journal-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumb) }} />
       <article>
         <section className="journal-hero journal-article-hero">
           <p className="eyebrow">PETIT.SOT STUDIO · {ru ? "ГИД ПО ИСКУССТВУ" : sk ? "SPRIEVODCA UMENÍM" : "ART GUIDE"}</p>

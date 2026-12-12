@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "../../../../lib/supabase/admin";
 import { sendOrderEmails } from "../../../../lib/email/orders";
@@ -8,8 +9,9 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   const secret = process.env.EMAIL_RETRY_SECRET?.trim();
   if (!secret) return NextResponse.json({ error: "Email retry is not configured" }, { status: 503 });
-  const authorization = request.headers.get("authorization") || "";
-  if (authorization !== `Bearer ${secret}`) {
+  const authorization = Buffer.from(request.headers.get("authorization") || "");
+  const expected = Buffer.from(`Bearer ${secret}`);
+  if (authorization.length !== expected.length || !timingSafeEqual(authorization, expected)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

@@ -7,6 +7,7 @@ import PayPalCheckoutButton from "./PayPalCheckoutButton";
 import ContactForm from "../../contact/ContactForm";
 import FineArtPrintCheckout from "./FineArtPrintCheckout";
 import { createClient } from "../../../../lib/supabase/server";
+import { safeJsonLd } from "../../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 const IMAGE_LICENSE_URL = `${SITE_URL}/image-licensing`;
@@ -268,19 +269,19 @@ export default async function WorkPage({
     <main className="work-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(artworkSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(artworkSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
       />
       <Link href={sk ? "/sk/obrazy" : ru ? "/ru/works" : "/works"} className="back">← {ru ? "Архив" : sk ? "Galéria" : "Archive"}</Link>
       <ArtworkViewer images={w.images.length ? w.images : w.imageUrl ? [w.imageUrl] : []} thumbnailImages={w.thumbnailImages} imageAlts={w.imageAlts[sk ? "sk" : ru ? "ru" : "en"]} alt={`${displayTitle}, ${localizeMedium(w.medium, sk ? "sk" : ru ? "ru" : "en")}, ${w.year}, ${ru ? "автор Ольга Трихлеб" : sk ? "autorka Olga Trikhleb" : "by Olga Trikhleb"}`} slug={w.slug}/>

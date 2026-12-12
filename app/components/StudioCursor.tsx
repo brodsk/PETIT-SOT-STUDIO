@@ -3,7 +3,8 @@ import {useEffect} from "react";
 
 export default function StudioCursor(){
  useEffect(()=>{
-  if(!window.matchMedia("(pointer:fine)").matches)return;
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const count=7;
   const dots=Array.from({length:count},()=>{
    const el=document.createElement("span");

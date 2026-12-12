@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getWorks } from "../../../lib/works";
 import { createClient } from "../../../lib/supabase/server";
+import { safeJsonLd } from "../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -67,7 +68,7 @@ export default async function PrintsPage({ params }: { params: Promise<{ locale:
 
   return (
     <main className="prints-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <header className="prints-intro">
         <p className="eyebrow">PETIT.SOT / {ru ? "КОЛЛЕКЦИЯ ПРИНТОВ" : sk ? "KOLEKCIA REPRODUKCIÍ" : "PRINT COLLECTION"}</p>
         <h1>{ru ? <>Художественные <i>принты</i></> : sk ? <>Umelecké <i>reprodukcie</i></> : <>Fine Art <i>Prints</i></>}</h1>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { safeJsonLd } from "../../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 const PAGE_URL = `${SITE_URL}/sk/trencin-art-studio`;
@@ -92,7 +93,7 @@ export default function SlovakTrencinArtStudio() {
 
   return (
     <main className="text-page about-page" lang="sk">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <section className="about-hero">
         <p className="eyebrow">PETIT.SOT STUDIO · TRENČÍN, SLOVENSKO</p>
         <h1>Maliarka<br /><i>z Trenčína.</i></h1>

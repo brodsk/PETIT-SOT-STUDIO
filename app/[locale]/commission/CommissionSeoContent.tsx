@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./commission-seo.module.css";
+import { safeJsonLd } from "../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -72,7 +73,7 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
 
   return (
     <section className={styles.content} aria-labelledby="commission-guide-title">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>{ru ? "ИНДИВИДУАЛЬНАЯ ЖИВОПИСЬ · PETIT.SOT" : sk ? "ORIGINÁLNA TVORBA NA MIERU · PETIT.SOT STUDIO" : "PERSONALISED ARTWORK · PETIT.SOT STUDIO"}</p>
         <h2 id="commission-guide-title">{ru ? "Авторская картина, созданная по вашей идее." : sk ? "Jedinečný obraz vytvorený podľa vašej predstavy." : "A one-of-a-kind painting, created from your idea."}</h2>

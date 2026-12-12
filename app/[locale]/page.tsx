@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getWorks, localizeMedium } from "../../lib/works";
+import { safeJsonLd } from "../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -134,7 +135,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <main className="gallery-home">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <section className="hero-gallery">
         <div className="hero-top"><span>OLGA TRIKHLEB</span><span className="hero-artist">{ru ? "Художница" : sk ? "Výtvarníčka" : "Artist"} / {new Date().getFullYear()}</span></div>
         <div className="hero-title-wrap">

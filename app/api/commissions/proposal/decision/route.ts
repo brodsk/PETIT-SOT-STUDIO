@@ -11,7 +11,7 @@ export async function GET(request:Request){try{
  if(error)throw error;
  if(!c)return NextResponse.json({error:"This proposal link is invalid, expired or has already been used."},{status:404});
  return NextResponse.json({proposal:c});
- }catch(e:any){console.error("Proposal details lookup failed",e);return NextResponse.json({error:e?.message||"Could not load proposal."},{status:500});}}
+ }catch(e:any){console.error("Proposal details lookup failed",e);return NextResponse.json({error:"Could not load proposal."},{status:500});}}
 
 export async function POST(request:Request){try{
  const body=await request.json(),ref=String(body.reference||""),token=String(body.token||""),decision=body.decision==="approve"?"approve":body.decision==="decline"?"decline":"";
@@ -49,4 +49,4 @@ export async function POST(request:Request){try{
   details:[{label:ru?"Решение":"Decision",value:ru?(decision==="approve"?"Подтверждено":"Отклонено"):decision},{label:ru?"Номер заказа":"Reference",value:ref}]
  });
  return NextResponse.json({ok:true,decision,status:saved.status});
- }catch(e:any){console.error("Customer proposal decision failed",e);return NextResponse.json({error:e?.message||"Could not process your decision."},{status:500});}}
+ }catch(e:any){console.error("Customer proposal decision failed",e);return NextResponse.json({error:"Could not process your decision."},{status:500});}}

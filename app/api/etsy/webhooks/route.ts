@@ -1,6 +1,6 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "../../../../lib/supabase/admin";
+import { verifyEtsySignature } from "../../../../lib/etsy-webhook";
 import {
   getArtworkForEtsyListing,
   markArtworkSold,
@@ -12,37 +12,18 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function verifySignature(rawBody: string, id: string, timestamp: string, signatureHeader: string, secret: string) {
-  const seconds = Number(timestamp);
-  if (!Number.isFinite(seconds) || Math.abs(Date.now() / 1000 - seconds) > 12 * 60 * 60) return false;
-  const encodedSecret = secret.startsWith("whsec_") ? secret.slice(6) : secret;
-  let key: Buffer;
-  try {
-    key = Buffer.from(encodedSecret, "base64");
-  } catch {
-    return false;
-  }
-  if (!key.length) return false;
-  const signedContent = id + "." + timestamp + "." + rawBody;
-  const expected = createHmac("sha256", key).update(signedContent).digest("base64");
-  return signatureHeader.split(" ").some((entry) => {
-    const parts = entry.split(",");
-    if (parts.length !== 2 || parts[0] !== "v1") return false;
-    const supplied = Buffer.from(parts[1]);
-    const calculated = Buffer.from(expected);
-    return supplied.length === calculated.length && timingSafeEqual(supplied, calculated);
-  });
-}
-
 export async function POST(request: Request) {
   const rawBody = await request.text();
+  if (Buffer.byteLength(rawBody, "utf8") > 1024 * 1024) {
+    return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+  }
   const secret = process.env.ETSY_WEBHOOK_SIGNING_SECRET?.trim();
   const eventId = request.headers.get("webhook-id") || "";
   const timestamp = request.headers.get("webhook-timestamp") || "";
   const signature = request.headers.get("webhook-signature") || "";
 
   if (!secret) return NextResponse.json({ error: "Etsy webhook secret is not configured." }, { status: 503 });
-  if (!eventId || !timestamp || !signature || !verifySignature(rawBody, eventId, timestamp, signature, secret)) {
+  if (!eventId || !timestamp || !signature || !verifyEtsySignature(rawBody, eventId, timestamp, signature, secret)) {
     return NextResponse.json({ error: "Invalid Etsy webhook signature." }, { status: 401 });
   }
 

@@ -62,5 +62,5 @@ export async function POST(request:Request){
    })
   ]);
   return NextResponse.json({status:"COMPLETED",reference,type});
- }catch(error:any){console.error("Commission capture failed",error);return NextResponse.json({error:error?.message||"Could not confirm payment."},{status:503});}
+ }catch(error:any){console.error("Commission capture failed",error);return NextResponse.json({error:"Could not confirm payment."},{status:503});}
 }

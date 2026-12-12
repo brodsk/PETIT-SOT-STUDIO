@@ -35,7 +35,7 @@ async function getEbayPublicKey(keyId: string) {
   return payload.key;
 }
 
-async function verifyEbayNotification(payload: any, signatureHeader: string | null) {
+async function verifyEbayNotification(rawBody: string, signatureHeader: string | null) {
   if (!signatureHeader) return false;
   let header: any;
   try {
@@ -50,7 +50,7 @@ async function verifyEbayNotification(payload: any, signatureHeader: string | nu
   try {
     return verifySignature(
       "sha1",
-      Buffer.from(JSON.stringify(payload), "utf8"),
+      Buffer.from(rawBody, "utf8"),
       createPublicKey(pem),
       Buffer.from(signature, "base64"),
     );
@@ -73,6 +73,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   const rawBody = await request.text();
+  if (Buffer.byteLength(rawBody, "utf8") > 1024 * 1024) {
+    return json({ error: "Payload too large." }, 413);
+  }
   let payload: any;
   try {
     payload = JSON.parse(rawBody);
@@ -81,7 +84,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const valid = await verifyEbayNotification(payload, request.headers.get("x-ebay-signature"));
+    const valid = await verifyEbayNotification(rawBody, request.headers.get("x-ebay-signature"));
     if (!valid) return json({ error: "Invalid eBay notification signature." }, 412);
 
     const topic = String(payload?.metadata?.topic || "");

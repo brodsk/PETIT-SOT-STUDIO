@@ -1,27 +1,7 @@
 import {NextResponse} from "next/server";
+import {checkRateLimit, clientIp} from "../../../lib/rate-limit";
 
 export const runtime = "nodejs";
-
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_REQUESTS = 5;
-const recentRequests = new Map<string, number[]>();
-
-function allowRequest(ip: string, now = Date.now()) {
-  const recent = (recentRequests.get(ip) || []).filter((time) => now - time < WINDOW_MS);
-  if (recent.length >= MAX_REQUESTS) {
-    recentRequests.set(ip, recent);
-    return false;
-  }
-  recent.push(now);
-  recentRequests.set(ip, recent);
-  // Keep this process-local map bounded. Turnstile remains the primary bot defense.
-  if (recentRequests.size > 1000) {
-    for (const [key, times] of recentRequests) {
-      if (!times.some((time) => now - time < WINDOW_MS)) recentRequests.delete(key);
-    }
-  }
-  return true;
-}
 
 function validEmail(email: string) {
   if (email.length > 254 || /[\s<>(),;:\\[\]]/.test(email)) return false;
@@ -67,9 +47,9 @@ export async function POST(request: Request) {
       return NextResponse.json({error: "Request too large"}, {status: 413});
     }
 
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    const ip = (forwardedFor?.split(",")[0] || request.headers.get("x-real-ip") || "unknown").trim();
-    if (!allowRequest(ip)) {
+    const ip = clientIp(request);
+    // 5 requests per 10 minutes per IP (process-local; see lib/rate-limit).
+    if (!checkRateLimit(`contact:${ip}`, 5, 10 * 60 * 1000)) {
       return NextResponse.json({error: "Too many requests. Please try again later."}, {status: 429});
     }
 
@@ -88,6 +68,11 @@ export async function POST(request: Request) {
     }
 
     const captcha = await verifyTurnstile(turnstileToken, ip);
+    if (!captcha.configured && process.env.NODE_ENV === "production") {
+      // Fail closed in production: never accept submissions without a captcha.
+      console.error("Contact form CAPTCHA is not configured in production; add TURNSTILE_SECRET_KEY and NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel.");
+      return NextResponse.json({error: "Security check is temporarily unavailable. Please email manager@petitsot.com."}, {status: 503});
+    }
     if (!captcha.ok) {
       return NextResponse.json({error: "Please complete the security check and try again."}, {status: 400});
     }

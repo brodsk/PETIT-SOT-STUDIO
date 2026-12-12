@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { safeJsonLd } from "../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -45,7 +46,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
   };
   return (
     <main className="text-page about-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artistSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(artistSchema) }} />
       <section className="about-hero">
         <p className="eyebrow">{ru ? "Художница · Авторская живопись" : sk ? "Výtvarníčka · Originálna maľba" : "Artist · Original paintings"}</p>
         <h1>{ru ? <>Ольга<br /><i>Трихлеб.</i></> : <>Olga<br /><i>Trikhleb.</i></>}</h1>

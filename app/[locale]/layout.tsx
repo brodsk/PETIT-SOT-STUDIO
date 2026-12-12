@@ -31,6 +31,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!(locale in copy)) notFound();
   const lang = locale as keyof typeof copy;
   const t = copy[lang];
+  const p = locale === "en" ? "" : `/${locale}`;
   return (
     <div data-locale={locale} lang={locale}>
       <header className="site-header">
@@ -41,12 +42,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <LanguageSwitcher locale={locale} />
         </div>
         <nav>
-          <Link href={locale === "sk" ? "/sk/obrazy" : "/works"}>{t.works}</Link>
-          <Link href="/prints">{t.prints}</Link>
-          <Link href={locale === "sk" ? "/sk/malba-na-objednavku" : "/commission"}>{t.commission}</Link>
-          <Link href="/journal">{t.journal}</Link>
-          <Link href="/about">{t.about}</Link>
-          <Link href="/contact">{t.contact}</Link>
+          <Link href={locale === "sk" ? "/sk/obrazy" : `${p}/works`}>{t.works}</Link>
+          <Link href={`${p}/prints`}>{t.prints}</Link>
+          <Link href={locale === "sk" ? "/sk/malba-na-objednavku" : `${p}/commission`}>{t.commission}</Link>
+          <Link href={`${p}/journal`}>{t.journal}</Link>
+          <Link href={`${p}/about`}>{t.about}</Link>
+          <Link href={`${p}/contact`}>{t.contact}</Link>
         </nav>
       </header>
       {children}
@@ -54,7 +55,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <BackToTop />
       <footer>
         <span>© {new Date().getFullYear()} PETIT.SOT STUDIO</span>
-        <Link href="/about">{t.artist}</Link>
+        <Link href={`${p}/about`}>{t.artist}</Link>
         <a href="https://www.instagram.com/petit.sot.art" target="_blank" rel="noreferrer">Instagram ↗</a>
         <a href="mailto:manager@petitsot.com" style={{ textTransform: "none" }}>manager@petitsot.com</a>
         <nav aria-label={t.legal} className="footer-legal-links" style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>

@@ -43,7 +43,10 @@ function mapWork(w:any,supabase:any,extraImages:string[]=[],extraThumbnails:stri
  const sasheListingUrl=SASHE_LISTINGS[slug] || SASHE_LISTINGS[slug.replace(/_/g,"-")] || null;
  const titleEn=String(w.title_en||w.title||"").trim().replaceAll("Olya Trikhleb","Olga Trikhleb").replaceAll("Olga Trihleb","Olga Trikhleb");
  const titleSk=String(w.title_sk||"").trim()||titleEn;
- const titleRu=String(w.title_ru||"").trim()||RU_TITLES[slug]||String(w.title||"");
+ const titleRuRaw=String(w.title_ru||"").trim();
+ // Some rows carry the English SEO title in title_ru; a Russian title
+ // without any Cyrillic is not a translation, so prefer the dictionary.
+ const titleRu=(titleRuRaw&&/[Ѐ-ӿ]/.test(titleRuRaw)?titleRuRaw:"")||RU_TITLES[slug]||titleRuRaw||String(w.title||"");
  const shortTitle=(value:string)=>value.trim().replace(/\s*\\|\s*PETIT\.SOT\s*$/i,"").replace(/\s+[—–-]\s+(?:Original|картина|акриловая|оригинальная|originálny|originálne).*$/i,"").trim();
  const shortEn=shortTitle(titleEn), shortRu=shortTitle(titleRu), shortSk=shortTitle(titleSk);
  const year=String(w.year??"—");

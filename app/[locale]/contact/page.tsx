@@ -43,6 +43,11 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
         <p className={styles.intro}>{ru ? "По вопросам о картинах, покупке или сотрудничестве оставьте сообщение." : sk ? "Ak máte otázky o obrazoch, kúpe diel alebo spolupráci, napíšte nám." : "For artwork enquiries, purchases or collaborations, leave us a message."}</p>
         <ContactForm ru={ru} sk={sk} />
         <nav className={styles.socialLinks} aria-label={ru ? "Социальные сети и магазины" : sk ? "Sociálne siete a obchody" : "Social media and shops"}>
+          <a href="mailto:manager@petitsot.com">
+            <span>{ru ? "ПОЧТА" : sk ? "E-MAIL" : "EMAIL"}</span>
+            <strong>manager@petitsot.com</strong>
+            <i aria-hidden="true">↗</i>
+          </a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             <span>INSTAGRAM</span>
             <strong>@petit.sot.art</strong>

@@ -74,7 +74,8 @@ export default async function PrintsPage({ params }: { params: Promise<{ locale:
         <p className="prints-intro-copy">
           {ru
             ? "Избранные работы Ольги Трихлеб в виде художественных репродукций на матовой бумаге. Каждая работа печатается под заказ — без массового тиража и складских остатков."
-            : "Vybrané obrazy Olgy Trikhleb ako umelecké reprodukcie na kvalitnom matnom papieri. Každá reprodukcia sa vyrába na objednávku, bez masovej výroby a zbytočných skladových zásob."}
+            : sk ? "Vybrané obrazy Olgy Trikhleb ako umelecké reprodukcie na kvalitnom matnom papieri. Každá reprodukcia sa vyrába na objednávku, bez masovej výroby a zbytočných skladových zásob."
+            : "Selected paintings by Olga Trikhleb as fine art reproductions on premium matte paper. Each print is produced to order — no mass production and no warehouse stock."}
         </p>
       </header>
 
@@ -112,7 +113,8 @@ export default async function PrintsPage({ params }: { params: Promise<{ locale:
           <p>
             {ru
               ? "Мы подбираем подходящие форматы и проверяем качество печати, чтобы каждая репродукция точно передавала оригинальную работу."
-              : "Vyberáme vhodné formáty a kontrolujeme kvalitu tlače, aby každá reprodukcia verne zachovala charakter originálneho diela."}
+              : sk ? "Vyberáme vhodné formáty a kontrolujeme kvalitu tlače, aby každá reprodukcia verne zachovala charakter originálneho diela."
+              : "We are selecting the right formats and checking print quality so that every reproduction faithfully preserves the character of the original work."}
           </p>
           <Link className="arrow-link" href="/works">{ru ? "Смотреть оригинальные работы" : sk ? "Pozrieť originálne obrazy" : "Explore original paintings"} <span>↗</span></Link>
         </section>

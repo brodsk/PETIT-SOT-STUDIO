@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "../../../../../lib/admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,10 @@ function htmlPage(title: string, body: string, status = 200) {
 }
 
 export async function GET(request: NextRequest) {
+  // The refresh token is shown once for manual copying into Vercel env, so
+  // this page must only ever render for a signed-in admin.
+  await requireAdmin();
+
   const params = request.nextUrl.searchParams;
   const code = params.get("code");
   const returnedState = params.get("state");

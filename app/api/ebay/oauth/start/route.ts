@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "../../../../../lib/admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +17,8 @@ const SCOPES = [
 ];
 
 export async function GET(request: NextRequest) {
+  await requireAdmin();
+
   const clientId = process.env.EBAY_CLIENT_ID;
   const ruName = process.env.EBAY_RUNAME;
 

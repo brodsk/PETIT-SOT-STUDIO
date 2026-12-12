@@ -58,7 +58,11 @@ export async function getWorks():Promise<PublicWork[]>{
     const thumbList=thumbnailsByArtwork.get(item.artwork_id)||[]; thumbList.push(thumb); thumbnailsByArtwork.set(item.artwork_id,thumbList);
     const altList=altsByArtwork.get(item.artwork_id)||[]; altList.push(item); altsByArtwork.set(item.artwork_id,altList);
    }
-   return data.map(w=>mapWork(w,supabase,byArtwork.get(w.id)||[],thumbnailsByArtwork.get(w.id)||[],altsByArtwork.get(w.id)||[]));
+   const works=data.map(w=>mapWork(w,supabase,byArtwork.get(w.id)||[],thumbnailsByArtwork.get(w.id)||[],altsByArtwork.get(w.id)||[]));
+   // Available works first, then sold, then archive. Array.sort is stable,
+   // so the created_at order is preserved within each group.
+   const rank=(w:PublicWork)=>w.available?0:w.sold?1:2;
+   return works.sort((a,b)=>rank(a)-rank(b));
  }catch{return fallbackWorks;}
 }
 

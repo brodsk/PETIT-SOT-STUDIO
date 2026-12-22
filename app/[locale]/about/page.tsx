@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { safeJsonLd } from "../../../lib/json-ld";
+import styles from "./about.module.css";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -45,7 +46,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
     },
   };
   return (
-    <main className="text-page about-page">
+    <main className={`text-page about-page ${styles.presentation}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(artistSchema) }} />
       <section className="about-hero">
         <p className="eyebrow">{ru ? "Художница · Авторская живопись" : sk ? "Výtvarníčka · Originálna maľba" : "Artist · Original paintings"}</p>
@@ -58,6 +59,12 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
 
+      <nav className={styles.chapters} aria-label="Chapters">
+        <a href="#artist"><b>01</b>{ru ? "Мой путь" : sk ? "Moja cesta" : "The artist"}</a>
+        <a href="#education"><b>02</b>{ru ? "Образование" : sk ? "Vzdelanie" : "Education"}</a>
+        <a href="#practice"><b>03</b>{ru ? "Практика" : sk ? "Tvorba" : "The practice"}</a>
+        <a href="#studio"><b>04</b>{ru ? "Студия" : sk ? "Ateliér" : "The studio"}</a>
+      </nav>
       <section className="about-portrait" aria-label={ru ? "О художнице" : sk ? "Portrét výtvarníčky" : "Portrait of the artist"}>
         <div className="about-portrait-image">
           <Image src="/IMG_20261025_113638_516.jpg" alt={ru ? "Ольга Трихлеб на пленэре с кистью и альбомом" : sk ? "Olga Trikhleb v prírode so štetcom a skicárom" : "Olga Trikhleb outdoors with a paintbrush and sketchbook"} fill priority sizes="(max-width: 700px) 100vw, 58vw" />
@@ -68,7 +75,12 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
 
-      <section className="about-section">
+      <div className={styles.timeline}>
+        <div><strong>{ru ? "Северодонецк" : sk ? "Severodoneck" : "Sievierodonetsk"}</strong><span>{ru ? "Художественная школа" : sk ? "Umelecká škola" : "Art school"}</span></div>
+        <div><strong>2023</strong><span>{ru ? "Бакалавр архитектуры и строительства" : sk ? "Bakalár architektúry a stavebníctva" : "Bachelor of Architecture and Construction"}</span></div>
+        <div><strong>Trenčín</strong><span>PETIT.SOT STUDIO · Slovensko</span></div>
+      </div>
+      <section id="artist" className={`about-section ${styles.slide}`}>
         <div className="about-section-label"><span>01</span><span>{ru ? "Мой путь" : sk ? "Moja cesta" : "The artist"}</span></div>
         <div className="about-section-copy">
           <h2>{ru ? "Живопись как способ смотреть внимательнее." : sk ? "Maľba ako spôsob vnímať svet pozornejšie." : "A way of looking closer."}</h2>
@@ -84,7 +96,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
 
-      <section className="about-section about-section-education">
+      <section id="education" className={`about-section about-section-education ${styles.slide}`}>
         <div className="about-section-label"><span>02</span><span>{ru ? "Образование" : sk ? "Vzdelanie" : "Education"}</span></div>
         <div className="about-section-copy">
           <h2>{ru ? "Фундамент для творческого взгляда." : sk ? "Základy tvorivého pohľadu." : "A foundation for a creative perspective."}</h2>
@@ -97,7 +109,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
 
-      <section className="about-section about-section-practice">
+      <section id="practice" className={`about-section about-section-practice ${styles.slide}`}>
         <div className="about-section-label"><span>03</span><span>{ru ? "Практика" : sk ? "Tvorba" : "The practice"}</span></div>
         <div className="about-section-copy">
           <h2>{ru ? "Сюжеты, цвет, фактура." : sk ? "Motívy, farby, textúra." : "Subjects, colour, texture."}</h2>
@@ -111,7 +123,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       </section>
 
 
-      <section className="about-section">
+      <section id="studio" className={`about-section ${styles.slide}`}>
         <div className="about-section-label"><span>04</span><span>{ru ? "Место" : sk ? "Ateliér" : "The studio"}</span></div>
         <div className="about-section-copy">
           <h2>{ru ? "PETIT.SOT STUDIO в Тренчине." : sk ? "Nezávislé štúdio PETIT.SOT v Trenčíne." : "An independent studio in Trenčín."}</h2>
@@ -124,6 +136,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
           <p><a href="https://www.trencin2026.eu/en/home/" target="_blank" rel="noreferrer">{ru ? "Официальный сайт Trenčín 2026 ↗" : sk ? "Oficiálna stránka Trenčín 2026 ↗" : "Official Trenčín 2026 website ↗"}</a></p>
         </div>
       </section>
+      <p className={styles.quote}>{ru ? <>Настроение, цвет и <i>тихая выразительность</i> повседневных моментов.</> : sk ? <>Atmosféra, farby a <i>tichá poézia</i> každodenných okamihov.</> : <>Atmosphere, colour and the <i>quiet poetry</i> of everyday moments.</>}</p>
       <section className="about-originals">
         <p className="eyebrow">{ru ? "PETIT.SOT · Оригинальные работы" : sk ? "PETIT.SOT · Originálne diela" : "PETIT.SOT · Original works"}</p>
         <p className="about-originals-statement">{ru

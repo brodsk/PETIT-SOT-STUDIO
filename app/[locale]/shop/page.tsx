@@ -76,7 +76,7 @@ export default async function TelegramShop({ params }: { params: Promise<{ local
 
         {works.length === 0 && (
           <div style={{ borderTop: "1px solid #aaa59d", padding: "42px 0 70px" }}>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: 30, margin: "0 0 14px" }}>
+            <p style={{ fontFamily: "var(--font-serif),Georgia,serif", fontSize: 30, margin: "0 0 14px" }}>
               {ru ? "Новые работы скоро появятся." : sk ? "Čoskoro pribudnú nové diela." : "New works coming soon."}
             </p>
             <p style={{ maxWidth: 360, fontSize: 12, lineHeight: 1.6 }}>

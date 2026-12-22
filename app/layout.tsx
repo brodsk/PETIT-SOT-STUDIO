@@ -1,5 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Arimo, PT_Serif } from "next/font/google";
+
+// One embedded family per role for every locale: Arimo (Arial-metric) and
+// PT Serif both cover Latin, Slovak diacritics (latin-ext)
+// and Cyrillic, so ru/sk/en no longer fall back to different system fonts.
+const sans = Arimo({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-sans",
+  display: "swap",
+});
+const serif = PT_Serif({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
 import Effects from "./[locale]/effects";
 import StudioCursor from "./components/StudioCursor";
 
@@ -52,7 +71,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         {children}
         <Effects />

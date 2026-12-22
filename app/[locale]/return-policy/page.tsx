@@ -133,7 +133,7 @@ export default async function ReturnPolicyPage({ params }: { params: Promise<{ l
       <h1
         style={{
           margin: "0 0 20px",
-          fontFamily: 'Georgia, "Times New Roman", serif',
+          fontFamily: 'var(--font-serif),Georgia,serif',
           fontStyle: "italic",
           fontWeight: 400,
           fontSize: "clamp(32px, 7.5vw, 58px)",
@@ -153,7 +153,7 @@ export default async function ReturnPolicyPage({ params }: { params: Promise<{ l
             <h2
               style={{
                 margin: "0 0 12px",
-                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontFamily: 'var(--font-serif),Georgia,serif',
                 fontStyle: "italic",
                 fontWeight: 400,
                 fontSize: "clamp(22px, 5vw, 30px)",

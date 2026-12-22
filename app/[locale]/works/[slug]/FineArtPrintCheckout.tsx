@@ -96,7 +96,7 @@ export default function FineArtPrintCheckout({ variants, locale }: {
   const active = variants.find(v => v.id === selected);
   return <section className="fine-art-print-checkout" style={{ marginTop: 28, paddingTop: 24, borderTop: "1px solid var(--line, #ddd)" }}>
     <p className="purchase-label">{ru ? "ХУДОЖЕСТВЕННЫЕ ПРИНТЫ" : sk ? "UMELECKÉ REPRODUKCIE" : "FINE ART PRINTS"}</p>
-    <h2 style={{ fontFamily: "Georgia,serif", fontWeight: 400, fontSize: 25, margin: "8px 0 14px" }}>
+    <h2 style={{ fontFamily: "var(--font-serif),Georgia,serif", fontWeight: 400, fontSize: 25, margin: "8px 0 14px" }}>
       {t("Order a Fine Art Print","Заказать художественный принт","Objednať umeleckú reprodukciu")}
     </h2>
     <label style={{ display: "block", fontSize: 13, marginBottom: 6 }}>{t("Print size","Размер","Veľkosť reprodukcie")}</label>

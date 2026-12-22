@@ -73,7 +73,7 @@ export default function PrintsAdmin({ artworks, initialVariants, initialOrders }
     <a href="/admin" style={{ color: "inherit", opacity: .65, textDecoration: "none" }}>← Админка</a>
     <header style={{ margin: "24px 0 32px" }}>
       <p style={{ letterSpacing: ".16em", fontSize: 11, opacity: .6 }}>PETIT.SOT / ADMIN</p>
-      <h1 style={{ fontFamily: "Georgia, serif", fontWeight: 400, fontSize: 34, margin: "8px 0" }}>Fine Art Prints</h1>
+      <h1 style={{ fontFamily: "var(--font-serif),Georgia,serif", fontWeight: 400, fontSize: 34, margin: "8px 0" }}>Fine Art Prints</h1>
       <p style={{ opacity: .7, maxWidth: 680 }}>Добавление форматов из каталога Prodigi. Каждый размер проверяется по пропорциям оригинальной картины. Новые варианты сохраняются выключенными и не публикуются автоматически.</p>
     </header>
     <section style={{ border: "1px solid #ddd", padding: 22, borderRadius: 12, marginBottom: 30 }}>

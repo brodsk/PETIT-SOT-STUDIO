@@ -83,11 +83,11 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const page = pages[lang];
   return <main lang={lang} style={{ width:"100%", maxWidth:"800px", boxSizing:"border-box", margin:"0 auto", padding:"clamp(36px, 6vw, 64px) clamp(18px, 4.5vw, 32px) 80px", color:"#171717" }}>
     <p style={{ margin:"0 0 12px", fontSize:"11px", letterSpacing:"0.16em", textTransform:"uppercase", color:"#777" }}>PETIT.SOT STUDIO</p>
-    <h1 style={{ margin:"0 0 20px", fontFamily:'Georgia, "Times New Roman", serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(32px, 7.5vw, 58px)", lineHeight:1.06, letterSpacing:"-0.04em", overflowWrap:"break-word" }}>{page.title}</h1>
+    <h1 style={{ margin:"0 0 20px", fontFamily:'var(--font-serif),Georgia,serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(32px, 7.5vw, 58px)", lineHeight:1.06, letterSpacing:"-0.04em", overflowWrap:"break-word" }}>{page.title}</h1>
     <p style={{ margin:"0 0 42px", fontSize:"13px", lineHeight:1.5, color:"#777" }}>{page.updated}</p>
     <div style={{ display:"grid", gap:"30px", fontSize:"15px", lineHeight:1.75 }}>
       {page.sections.map(([heading, ...paragraphs]) => <section key={heading} style={{ minWidth:0 }}>
-        <h2 style={{ margin:"0 0 12px", fontFamily:'Georgia, "Times New Roman", serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(22px, 5vw, 30px)", lineHeight:1.2, letterSpacing:"-0.025em" }}>{heading}</h2>
+        <h2 style={{ margin:"0 0 12px", fontFamily:'var(--font-serif),Georgia,serif', fontStyle:"italic", fontWeight:400, fontSize:"clamp(22px, 5vw, 30px)", lineHeight:1.2, letterSpacing:"-0.025em" }}>{heading}</h2>
         <div style={{ display:"grid", gap:"14px" }}>{paragraphs.map((paragraph, index) => <p key={index} style={{ margin:0, textAlign:"justify", textAlignLast:"left", overflowWrap:"break-word", hyphens:"auto" }}>
           {heading.startsWith("1.") ? (
             lang === "en" ? <>

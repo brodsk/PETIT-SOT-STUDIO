@@ -7,7 +7,7 @@
 .inner { width: 100%; max-width: 1040px; margin: 0 auto; }
 .eyebrow { display:block; margin:0 0 42px; font-size:10px; line-height:1; letter-spacing:.15em; text-transform:uppercase; opacity:.55; }
 .title { margin:0 0 52px !important; max-width:980px; font-size:clamp(64px,10vw,150px) !important; line-height:.82 !important; letter-spacing:-.07em !important; font-weight:400 !important; }
-.title em { font-family:Georgia,serif; font-style:italic; font-weight:400; }
+.title em { font-family:var(--font-serif),Georgia,serif; font-style:italic; font-weight:400; }
 .intro { max-width:390px; margin:0 0 48px; font-size:13px; line-height:1.5; }
 
 .page :global(.contact-form) { width:min(620px,100%); margin:0; padding-top:4px; }
@@ -100,7 +100,7 @@
 /* Contact headline: keep both lines in the same editorial italic face. */
 .title,
 .title em {
-  font-family: Georgia, "Times New Roman", serif !important;
+  font-family: var(--font-serif),Georgia,serif !important;
   font-style: italic !important;
   font-weight: 400 !important;
 }

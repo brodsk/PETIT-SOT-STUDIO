@@ -7,7 +7,10 @@
 .chapters b{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;margin-right:7px;color:var(--accent)}
 .slide{min-height:72vh;scroll-margin-top:150px;display:flex;flex-direction:column;justify-content:center;animation:rise .8s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4vh 0 10vh}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4vh 0 10vh}
+.certificate{margin:42px 0 0;max-width:660px}
+.certificate img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.certificate figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:14px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;opacity:.72}
 .timeline div{padding:26px 22px 30px;border-left:1px solid var(--line)}
 .timeline div:first-child{border-left:0;padding-left:0}
 .timeline strong{display:block;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(28px,4vw,52px);line-height:1;margin-bottom:14px}

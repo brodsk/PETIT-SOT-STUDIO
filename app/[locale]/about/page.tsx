@@ -78,6 +78,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       <div className={styles.timeline}>
         <div><strong>{ru ? "Северодонецк" : sk ? "Severodoneck" : "Sievierodonetsk"}</strong><span>{ru ? "Художественная школа" : sk ? "Umelecká škola" : "Art school"}</span></div>
         <div><strong>2023</strong><span>{ru ? "Бакалавр архитектуры и строительства" : sk ? "Bakalár architektúry a stavebníctva" : "Bachelor of Architecture and Construction"}</span></div>
+        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University</span></div>
         <div><strong>Trenčín</strong><span>PETIT.SOT STUDIO · Slovensko</span></div>
       </div>
       <section id="artist" className={`about-section ${styles.slide}`}>
@@ -106,6 +107,17 @@ export default async function About({ params }: { params: Promise<{ locale: stri
           <p>{ru
             ? "В 2023 году я получила степень бакалавра по направлению «Архитектура и строительство» в Харьковском национальном университете городского хозяйства имени А. Н. Бекетова. Моя образовательная программа — «Архитектура и градостроительство»."
             : sk ? "V roku 2023 som získala bakalársky titul v odbore architektúra a stavebníctvo na Charkovskej národnej univerzite mestského hospodárstva O. M. Beketova. Študijný program bol zameraný na architektúru a urbanizmus." : "In 2023, I earned a Bachelor's degree in Architecture and Construction from O. M. Beketov National University of Urban Economy in Kharkiv, completing the programme in Architecture and Town Planning."}</p>
+          <p>{ru
+            ? "В декабре 2026 года я завершила программу истории искусства Art Explora Academy и получила сертификат, валидированный Сорбонной (Sorbonne University). Программа объединяет одиннадцать курсов — от искусства Древнего Египта, Греции и Рима до Ренессанса, модернизма и современного искусства."
+            : sk ? "V decembri 2026 som absolvovala program dejín umenia Art Explora Academy a získala certifikát validovaný Sorbonnou (Sorbonne University). Program tvorí jedenásť kurzov — od umenia starovekého Egypta, Grécka a Ríma cez renesanciu a modernizmus až po súčasné umenie." : "In December 2026, I completed the Art Explora Academy art history programme and was awarded a certificate validated by Sorbonne University. The programme brings together eleven courses, from the art of ancient Egypt, Greece and Rome to the Renaissance, modernism and contemporary art."}</p>
+          <figure className={styles.certificate}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/olga-trikhleb-art-explora-certificate.svg" alt={ru ? "Сертификат Ольги Трихлеб Art Explora Academy, валидированный Сорбонной, 25 декабря 2026 года" : sk ? "Certifikát Olgy Trikhleb z Art Explora Academy validovaný Sorbonnou, 25. decembra 2026" : "Olga Trikhleb's Art Explora Academy certificate validated by Sorbonne University, 25 December 2026"} width={921} height={624} loading="lazy" />
+            <figcaption>
+              <span>Art Explora Academy · Sorbonne University</span>
+              <span>{ru ? "Сертификат · 25 декабря 2026" : sk ? "Certifikát · 25. decembra 2026" : "Certificate · 25 December 2026"}</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

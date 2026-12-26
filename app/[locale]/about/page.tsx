@@ -78,7 +78,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       <div className={styles.timeline}>
         <div><strong>{ru ? "Северодонецк" : sk ? "Severodoneck" : "Sievierodonetsk"}</strong><span>{ru ? "Художественная школа" : sk ? "Umelecká škola" : "Art school"}</span></div>
         <div><strong>2023</strong><span>{ru ? "Бакалавр архитектуры и строительства" : sk ? "Bakalár architektúry a stavebníctva" : "Bachelor of Architecture and Construction"}</span></div>
-        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University</span></div>
+        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University · UNESCO</span></div>
         <div><strong>Trenčín</strong><span>PETIT.SOT STUDIO · Slovensko</span></div>
       </div>
       <section id="artist" className={`about-section ${styles.slide}`}>
@@ -116,6 +116,17 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             <figcaption>
               <span>Art Explora Academy · Sorbonne University</span>
               <span>{ru ? "Сертификат · 25 декабря 2026" : sk ? "Certifikát · 25. decembra 2026" : "Certificate · 25 December 2026"}</span>
+            </figcaption>
+          </figure>
+          <p style={{ marginTop: 42 }}>{ru
+            ? "В декабре 2026 года я также завершила курс UNESCO Open Learning «Preventing Illicit Trafficking of Cultural Property» о предотвращении незаконного оборота культурных ценностей и получила именной сертификат UNESCO от 26 декабря 2026 года, завершив курс с результатом 98%."
+            : sk ? "V decembri 2026 som tiež absolvovala kurz UNESCO Open Learning „Preventing Illicit Trafficking of Cultural Property“ o prevencii nezákonného obchodovania s kultúrnymi hodnotami a získala certifikát UNESCO na svoje meno z 26. decembra 2026, pričom kurz som ukončila s výsledkom 98 %." : "In December 2026, I also completed the UNESCO Open Learning course “Preventing Illicit Trafficking of Cultural Property” and was awarded a UNESCO certificate in my name on 26 December 2026, finishing the course with a grade of 98%."}</p>
+          <figure className={styles.certificate}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/olga-trikhleb-unesco-certificate.svg" alt={ru ? "Сертификат Ольги Трихлеб UNESCO Open Learning о предотвращении незаконного оборота культурных ценностей, 26 декабря 2026 года" : sk ? "Certifikát Olgy Trikhleb z UNESCO Open Learning o prevencii nezákonného obchodovania s kultúrnymi hodnotami, 26. decembra 2026" : "Olga Trikhleb's UNESCO Open Learning certificate in Preventing Illicit Trafficking of Cultural Property, 26 December 2026"} width={1400} height={982} loading="lazy" />
+            <figcaption>
+              <span>UNESCO · Preventing Illicit Trafficking of Cultural Property</span>
+              <span>{ru ? "Сертификат · 26 декабря 2026" : sk ? "Certifikát · 26. decembra 2026" : "Certificate · 26 December 2026"}</span>
             </figcaption>
           </figure>
         </div>

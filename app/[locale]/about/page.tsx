@@ -78,7 +78,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       <div className={styles.timeline}>
         <div><strong>2013–2017</strong><span>{ru ? "Художественная школа · Северодонецк" : sk ? "Umelecká škola · Severodoneck" : "Art school · Sievierodonetsk"}</span></div>
         <div><strong>2023</strong><span>{ru ? "Бакалавр архитектуры и строительства" : sk ? "Bakalár architektúry a stavebníctva" : "Bachelor of Architecture and Construction"}</span></div>
-        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University · UNESCO</span></div>
+        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University · UNESCO · ILO</span></div>
         <div><strong>Trenčín</strong><span>PETIT.SOT STUDIO · Slovensko</span></div>
       </div>
       <section id="artist" className={`about-section ${styles.slide}`}>
@@ -127,6 +127,17 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             <figcaption>
               <span>UNESCO Open Learning · Preventing Illicit Trafficking of Cultural Property</span>
               <span>{ru ? "Certificate of Completion · 26 декабря 2026" : sk ? "Certificate of Completion · 26. decembra 2026" : "Certificate of Completion · 26 December 2026"}</span>
+            </figcaption>
+          </figure>
+          <p style={{ marginTop: 42 }}>{ru
+            ? "В декабре 2026 года я также завершила курс Международного учебного центра МОТ (ITCILO) «Advancing Decent Work in the Culture and Creative Sector» о достойном труде в культуре и креативном секторе и получила именной Certificate of Participation от 26 декабря 2026 года, завершив все пять модулей и финальный тест с результатом 13 из 13."
+            : sk ? "V decembri 2026 som tiež absolvovala kurz Medzinárodného školiacieho centra MOP (ITCILO) „Advancing Decent Work in the Culture and Creative Sector“ o dôstojnej práci v kultúrnom a kreatívnom sektore a získala Certificate of Participation na svoje meno z 26. decembra 2026, pričom som ukončila všetkých päť modulov a záverečný test s výsledkom 13 z 13." : "In December 2026, I also completed the International Training Centre of the ILO (ITCILO) course “Advancing Decent Work in the Culture and Creative Sector” and was awarded a Certificate of Participation in my name dated 26 December 2026, finishing all five modules and the final test with a score of 13 out of 13."}</p>
+          <figure className={styles.certificate}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/olga-trikhleb-ilo-certificate.svg" alt={ru ? "Certificate of Participation Ольги Трихлеб от ITCILO за курс Advancing Decent Work in the Culture and Creative Sector, 26 декабря 2026 года" : sk ? "Certificate of Participation Olgy Trikhleb od ITCILO za kurz Advancing Decent Work in the Culture and Creative Sector, 26. decembra 2026" : "Olga Trikhleb's Certificate of Participation from ITCILO for Advancing Decent Work in the Culture and Creative Sector, 26 December 2026"} width={1000} height={1348} loading="lazy" />
+            <figcaption>
+              <span>ITCILO · ILO · Advancing Decent Work in the Culture and Creative Sector</span>
+              <span>{ru ? "Certificate of Participation · 26 декабря 2026" : sk ? "Certificate of Participation · 26. decembra 2026" : "Certificate of Participation · 26 December 2026"}</span>
             </figcaption>
           </figure>
         </div>

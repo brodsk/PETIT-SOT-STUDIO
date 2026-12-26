@@ -128,7 +128,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         worksFor: { "@id": `${SITE_URL}/#studio` },
         sameAs: ["https://www.instagram.com/petit.sot.art"],
         homeLocation: { "@type": "City", name: "Trenčín", containedInPlace: { "@type": "Country", name: "Slovakia" } },
-        knowsAbout: ["Painting", "Contemporary art", "Acrylic painting", "Landscape painting"],
+        knowsAbout: ["Painting", "Contemporary art", "Oil painting", "Acrylic painting", "Watercolor painting", "Landscape painting"],
       },
     ],
   };

@@ -42,7 +42,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       homeLocation: { "@type": "City", name: "Trenčín", containedInPlace: { "@type": "Country", name: "Slovakia" } },
       worksFor: { "@id": `${SITE_URL}/#studio` },
       sameAs: ["https://www.instagram.com/petit.sot.art"],
-      knowsAbout: ["Painting", "Contemporary art", "Acrylic painting", "Landscape painting"],
+      knowsAbout: ["Painting", "Contemporary art", "Oil painting", "Acrylic painting", "Watercolor painting", "Landscape painting"],
     },
   };
   return (

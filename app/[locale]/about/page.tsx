@@ -78,7 +78,9 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       <div className={styles.timeline}>
         <div><strong>2013–2017</strong><span>{ru ? "Художественная школа · Северодонецк" : sk ? "Umelecká škola · Severodoneck" : "Art school · Sievierodonetsk"}</span></div>
         <div><strong>2023</strong><span>{ru ? "Бакалавр архитектуры и строительства" : sk ? "Bakalár architektúry a stavebníctva" : "Bachelor of Architecture and Construction"}</span></div>
-        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University · UNESCO · ILO</span></div>
+        <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University</span></div>
+        <div><strong>2026</strong><span>UNESCO Open Learning</span></div>
+        <div><strong>2026</strong><span>ITCILO · ILO</span></div>
         <div><strong>Trenčín</strong><span>PETIT.SOT STUDIO · Slovensko</span></div>
       </div>
       <section id="artist" className={`about-section ${styles.slide}`}>

@@ -76,7 +76,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       </section>
 
       <div className={styles.timeline}>
-        <div><strong>{ru ? "Северодонецк" : sk ? "Severodoneck" : "Sievierodonetsk"}</strong><span>{ru ? "Художественная школа" : sk ? "Umelecká škola" : "Art school"}</span></div>
+        <div><strong>2013–2017</strong><span>{ru ? "Художественная школа · Северодонецк" : sk ? "Umelecká škola · Severodoneck" : "Art school · Sievierodonetsk"}</span></div>
         <div><strong>2023</strong><span>{ru ? "Бакалавр архитектуры и строительства" : sk ? "Bakalár architektúry a stavebníctva" : "Bachelor of Architecture and Construction"}</span></div>
         <div><strong>2026</strong><span>Art Explora Academy · Sorbonne University · UNESCO</span></div>
         <div><strong>Trenčín</strong><span>PETIT.SOT STUDIO · Slovensko</span></div>
@@ -102,8 +102,8 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         <div className="about-section-copy">
           <h2>{ru ? "Фундамент для творческого взгляда." : sk ? "Základy tvorivého pohľadu." : "A foundation for a creative perspective."}</h2>
           <p>{ru
-            ? "Я окончила художественную школу в Северодонецке, где получила первые системные знания в искусстве и развила интерес к цвету, композиции и визуальному выражению. В 2014–2016 годах я также училась в детской школе изобразительного искусства в Светлогорске, Беларусь."
-            : sk ? "Študovala som na umeleckej škole v Severodonecku, kde som získala základy výtvarného umenia a rozvíjala záujem o farby, kompozíciu a vizuálne vyjadrenie. V rokoch 2014 – 2016 som študovala aj na detskej škole výtvarného umenia vo Svetlogorsku v Bielorusku." : "I studied at an art school in Sievierodonetsk, where I built my early understanding of art and developed an interest in colour, composition and visual expression. In 2014–2016, I also studied at the children’s art school in Svetlogorsk, Belarus."}</p>
+            ? "В 2013–2017 годах я училась в художественной школе в Северодонецке, где получила первые системные знания в искусстве и развила интерес к цвету, композиции и визуальному выражению. В 2014–2016 годах я также училась в детской школе изобразительного искусства в Светлогорске, Беларусь."
+            : sk ? "V rokoch 2013 – 2017 som študovala na umeleckej škole v Severodonecku, kde som získala základy výtvarného umenia a rozvíjala záujem o farby, kompozíciu a vizuálne vyjadrenie. V rokoch 2014 – 2016 som študovala aj na detskej škole výtvarného umenia vo Svetlogorsku v Bielorusku." : "From 2013 to 2017, I studied at an art school in Sievierodonetsk, where I built my early understanding of art and developed an interest in colour, composition and visual expression. In 2014–2016, I also studied at the children’s art school in Svetlogorsk, Belarus."}</p>
           <p>{ru
             ? "В 2023 году я получила степень бакалавра по направлению «Архитектура и строительство» в Харьковском национальном университете городского хозяйства имени А. Н. Бекетова. Моя образовательная программа — «Архитектура и градостроительство»."
             : sk ? "V roku 2023 som získala bakalársky titul v odbore architektúra a stavebníctvo na Charkovskej národnej univerzite mestského hospodárstva O. M. Beketova. Študijný program bol zameraný na architektúru a urbanizmus." : "In 2023, I earned a Bachelor's degree in Architecture and Construction from O. M. Beketov National University of Urban Economy in Kharkiv, completing the programme in Architecture and Town Planning."}</p>
@@ -119,14 +119,14 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             </figcaption>
           </figure>
           <p style={{ marginTop: 42 }}>{ru
-            ? "В декабре 2026 года я также завершила курс UNESCO Open Learning «Preventing Illicit Trafficking of Cultural Property» о предотвращении незаконного оборота культурных ценностей и получила именной сертификат UNESCO от 26 декабря 2026 года, завершив курс с результатом 98%."
-            : sk ? "V decembri 2026 som tiež absolvovala kurz UNESCO Open Learning „Preventing Illicit Trafficking of Cultural Property“ o prevencii nezákonného obchodovania s kultúrnymi hodnotami a získala certifikát UNESCO na svoje meno z 26. decembra 2026, pričom kurz som ukončila s výsledkom 98 %." : "In December 2026, I also completed the UNESCO Open Learning course “Preventing Illicit Trafficking of Cultural Property” and was awarded a UNESCO certificate in my name on 26 December 2026, finishing the course with a grade of 98%."}</p>
+            ? "В декабре 2026 года я также завершила курс UNESCO Open Learning «Preventing Illicit Trafficking of Cultural Property» о предотвращении незаконного оборота культурных ценностей и получила именной Certificate of Completion, выданный через UNESCO Open Learning 26 декабря 2026 года, завершив курс с результатом 98%."
+            : sk ? "V decembri 2026 som tiež absolvovala kurz UNESCO Open Learning „Preventing Illicit Trafficking of Cultural Property“ o prevencii nezákonného obchodovania s kultúrnymi hodnotami a získala Certificate of Completion na svoje meno, vydaný prostredníctvom UNESCO Open Learning 26. decembra 2026, pričom kurz som ukončila s výsledkom 98 %." : "In December 2026, I also completed the UNESCO Open Learning course “Preventing Illicit Trafficking of Cultural Property” and was awarded a Certificate of Completion issued through UNESCO Open Learning on 26 December 2026, finishing the course with a grade of 98%."}</p>
           <figure className={styles.certificate}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/olga-trikhleb-unesco-certificate.svg" alt={ru ? "Сертификат Ольги Трихлеб UNESCO Open Learning о предотвращении незаконного оборота культурных ценностей, 26 декабря 2026 года" : sk ? "Certifikát Olgy Trikhleb z UNESCO Open Learning o prevencii nezákonného obchodovania s kultúrnymi hodnotami, 26. decembra 2026" : "Olga Trikhleb's UNESCO Open Learning certificate in Preventing Illicit Trafficking of Cultural Property, 26 December 2026"} width={1400} height={982} loading="lazy" />
+            <img src="/olga-trikhleb-unesco-certificate.svg" alt={ru ? "Certificate of Completion Ольги Трихлеб, выданный через UNESCO Open Learning за курс о предотвращении незаконного оборота культурных ценностей, 26 декабря 2026 года" : sk ? "Certificate of Completion Olgy Trikhleb vydaný prostredníctvom UNESCO Open Learning za kurz o prevencii nezákonného obchodovania s kultúrnymi hodnotami, 26. decembra 2026" : "Olga Trikhleb's Certificate of Completion issued through UNESCO Open Learning for Preventing Illicit Trafficking of Cultural Property, 26 December 2026"} width={1400} height={982} loading="lazy" />
             <figcaption>
-              <span>UNESCO · Preventing Illicit Trafficking of Cultural Property</span>
-              <span>{ru ? "Сертификат · 26 декабря 2026" : sk ? "Certifikát · 26. decembra 2026" : "Certificate · 26 December 2026"}</span>
+              <span>UNESCO Open Learning · Preventing Illicit Trafficking of Cultural Property</span>
+              <span>{ru ? "Certificate of Completion · 26 декабря 2026" : sk ? "Certificate of Completion · 26. decembra 2026" : "Certificate of Completion · 26 December 2026"}</span>
             </figcaption>
           </figure>
         </div>
@@ -137,8 +137,8 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         <div className="about-section-copy">
           <h2>{ru ? "Сюжеты, цвет, фактура." : sk ? "Motívy, farby, textúra." : "Subjects, colour, texture."}</h2>
           <p>{ru
-            ? "В моих работах встречаются городские сцены, пейзажи и фрагменты повседневной жизни. Я возвращаюсь к знакомым местам и простым моментам, позволяя цвету и живописной поверхности задавать настроение картины."
-            : sk ? "V mojej tvorbe sa prelínajú mestské scenérie, krajiny a útržky každodenného života. Vraciam sa k známym miestam a obyčajným okamihom a nechávam farby a maliarsky povrch vytvárať atmosféru každého diela." : "My work moves between city scenes, landscapes and fragments of everyday life. I return to familiar places and ordinary moments, letting colour and the painted surface shape the atmosphere of each piece."}</p>
+            ? "Моя основная техника — масло. В моих работах встречаются городские сцены, пейзажи и фрагменты повседневной жизни. Я возвращаюсь к знакомым местам и простым моментам, позволяя цвету и живописной поверхности задавать настроение картины."
+            : sk ? "Mojou hlavnou technikou je olejomaľba. V mojej tvorbe sa prelínajú mestské scenérie, krajiny a útržky každodenného života. Vraciam sa k známym miestam a obyčajným okamihom a nechávam farby a maliarsky povrch vytvárať atmosféru každého diela." : "Oil is my main medium. My work moves between city scenes, landscapes and fragments of everyday life. I return to familiar places and ordinary moments, letting colour and the painted surface shape the atmosphere of each piece."}</p>
           <p>{ru
             ? "Каждая картина создаётся как самостоятельная работа и приглашение к личному восприятию. Мне нравится, когда у зрителя остаётся пространство для собственных мыслей и чувств."
             : sk ? "Každý obraz je samostatným dielom a pozvaním k osobnému vnímaniu. Rada nechávam divákovi priestor na vlastné myšlienky, spomienky a pocity." : "Each painting is an independent work and an invitation to a personal response. I like to leave room for the viewer’s own thoughts, memories and feelings."}</p>

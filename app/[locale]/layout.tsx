@@ -8,9 +8,9 @@ import MotionEffects from "../components/MotionEffects";
 const SITE_URL = "https://www.petitsot.com";
 
 const copy = {
-  en: { title: "Olga Trikhleb — Contemporary Artist", description: "Official portfolio of contemporary artist Olga Trikhleb: original paintings, artistic practice and selected available works.", works: "Works", prints: "Fine Art Prints", commission: "Commission", journal: "Journal", about: "About", contact: "Contact", artist: "About the artist", legal: "Legal information", licensing: "Image Licensing", privacy: "Privacy Policy", returns: "Returns & Refunds", terms: "Terms of Sale" },
-  ru: { title: "Ольга Трихлеб — художница", description: "Официальный сайт художницы Ольги Трихлеб: оригинальная живопись, авторские картины и доступные работы.", works: "Работы", prints: "Репродукции", commission: "На заказ", journal: "Журнал", about: "О студии", contact: "Контакты", artist: "О художнице", legal: "Юридическая информация", licensing: "Лицензирование изображений", privacy: "Конфиденциальность", returns: "Возвраты и возврат средств", terms: "Условия продажи" },
-  sk: { title: "Olga Trikhleb — súčasná výtvarníčka", description: "Oficiálna stránka výtvarníčky Olgy Trikhleb. Objavte originálne obrazy, umeleckú tvorbu a dostupné diela v PETIT.SOT STUDIO.", works: "Diela", prints: "Umelecké reprodukcie", commission: "Na objednávku", journal: "Články", about: "O autorke", contact: "Kontakt", artist: "O autorke", legal: "Právne informácie", licensing: "Licencia k obrázkom", privacy: "Ochrana súkromia", returns: "Vrátenie tovaru a peňazí", terms: "Obchodné podmienky" },
+  en: { title: "Olga Trikhleb — Contemporary Artist", description: "Official portfolio of contemporary artist Olga Trikhleb: original paintings, artistic practice and selected available works.", works: "Works", bags: "Bags", prints: "Fine Art Prints", commission: "Commission", journal: "Journal", about: "About", contact: "Contact", artist: "About the artist", legal: "Legal information", licensing: "Image Licensing", privacy: "Privacy Policy", returns: "Returns & Refunds", terms: "Terms of Sale" },
+  ru: { title: "Ольга Трихлеб — художница", description: "Официальный сайт художницы Ольги Трихлеб: оригинальная живопись, авторские картины и доступные работы.", works: "Работы", bags: "Сумки", prints: "Репродукции", commission: "На заказ", journal: "Журнал", about: "О студии", contact: "Контакты", artist: "О художнице", legal: "Юридическая информация", licensing: "Лицензирование изображений", privacy: "Конфиденциальность", returns: "Возвраты и возврат средств", terms: "Условия продажи" },
+  sk: { title: "Olga Trikhleb — súčasná výtvarníčka", description: "Oficiálna stránka výtvarníčky Olgy Trikhleb. Objavte originálne obrazy, umeleckú tvorbu a dostupné diela v PETIT.SOT STUDIO.", works: "Diela", bags: "Tašky", prints: "Umelecké reprodukcie", commission: "Na objednávku", journal: "Články", about: "O autorke", contact: "Kontakt", artist: "O autorke", legal: "Právne informácie", licensing: "Licencia k obrázkom", privacy: "Ochrana súkromia", returns: "Vrátenie tovaru a peňazí", terms: "Obchodné podmienky" },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -43,6 +43,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </div>
         <nav>
           <Link href={locale === "sk" ? "/sk/obrazy" : `${p}/works`}>{t.works}</Link>
+          <Link href={`${p}/bags`}>{t.bags}</Link>
           <Link href={`${p}/prints`}>{t.prints}</Link>
           <Link href={locale === "sk" ? "/sk/malba-na-objednavku" : `${p}/commission`}>{t.commission}</Link>
           <Link href={`${p}/journal`}>{t.journal}</Link>

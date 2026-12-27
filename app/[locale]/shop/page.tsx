@@ -82,7 +82,7 @@ export default async function TelegramShop({ params }: { params: Promise<{ local
             <p style={{ maxWidth: 360, fontSize: 12, lineHeight: 1.6 }}>
               {ru ? "Напишите нам в Instagram, если хотите узнать о будущих работах." : sk ? "Sledujte nás na Instagrame a dozviete sa o nových dielach." : "Follow us on Instagram for updates on upcoming works."}
             </p>
-            <a className="purchase-button" style={{ maxWidth: 420, marginTop: 24 }} href="https://www.instagram.com/petit.sot.art/" target="_blank" rel="noreferrer">
+            <a className="purchase-button" style={{ maxWidth: 420, marginTop: 24 }} href="https://www.instagram.com/petit.sot.studio/" target="_blank" rel="noreferrer">
               Instagram <span>↗</span>
             </a>
           </div>

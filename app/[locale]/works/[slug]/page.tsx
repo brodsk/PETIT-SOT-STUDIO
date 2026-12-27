@@ -218,7 +218,7 @@ export default async function WorkPage({
       "@id": `${SITE_URL}/#artist`,
       name: "Olga Trikhleb",
       url: `${SITE_URL}/about`,
-      sameAs: ["https://www.instagram.com/petit.sot.art"],
+      sameAs: ["https://www.instagram.com/petit.sot.studio"],
     },
     creator: { "@id": `${SITE_URL}/#artist` },
     artform: "Painting",
@@ -249,7 +249,7 @@ export default async function WorkPage({
     creator: {
       "@type": "Person",
       name: "Olga Trikhleb",
-      sameAs: ["https://www.instagram.com/petit.sot.art"],
+      sameAs: ["https://www.instagram.com/petit.sot.studio"],
     },
     category: "Contemporary artwork",
     material: localizeMedium(w.medium, sk ? "sk" : ru ? "ru" : "en"),

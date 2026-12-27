@@ -41,7 +41,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       jobTitle: ru ? "Художница" : sk ? "Výtvarníčka" : "Visual artist",
       homeLocation: { "@type": "City", name: "Trenčín", containedInPlace: { "@type": "Country", name: "Slovakia" } },
       worksFor: { "@id": `${SITE_URL}/#studio` },
-      sameAs: ["https://www.instagram.com/petit.sot.art"],
+      sameAs: ["https://www.instagram.com/petit.sot.studio"],
       knowsAbout: ["Painting", "Contemporary art", "Oil painting", "Acrylic painting", "Watercolor painting", "Landscape painting"],
     },
   };

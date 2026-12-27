@@ -66,7 +66,7 @@ export default function SlovakTrencinArtStudio() {
         jobTitle: "Maliarka",
         homeLocation: { "@type": "City", name: "Trenčín", containedInPlace: { "@type": "Country", name: "Slovensko" } },
         worksFor: { "@id": `${SITE_URL}/#studio` },
-        sameAs: ["https://www.instagram.com/petit.sot.art"],
+        sameAs: ["https://www.instagram.com/petit.sot.studio"],
         knowsAbout: ["Originálna maľba", "Krajinomaľba", "Mestské motívy", "Súčasné výtvarné umenie"],
       },
       {
@@ -77,7 +77,7 @@ export default function SlovakTrencinArtStudio() {
         description: "Nezávislé online umelecké štúdio maliarky Olgy Trikhleb so zázemím v Trenčíne.",
         areaServed: { "@type": "City", name: "Trenčín" },
         founder: { "@id": `${SITE_URL}/#artist` },
-        sameAs: ["https://www.instagram.com/petit.sot.art", "https://petitsot.etsy.com", "https://www.sashe.sk/petitsot"],
+        sameAs: ["https://www.instagram.com/petit.sot.studio", "https://petitsot.etsy.com", "https://www.sashe.sk/petitsot"],
       },
       {
         "@type": "FAQPage",

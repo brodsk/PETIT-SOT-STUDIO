@@ -3,7 +3,7 @@ import ContactForm from "./ContactForm";
 import styles from "./contact.module.css";
 
 const SITE_URL = "https://www.petitsot.com";
-const INSTAGRAM_URL = "https://www.instagram.com/petit.sot.art";
+const INSTAGRAM_URL = "https://www.instagram.com/petit.sot.studio";
 const ETSY_URL = "https://petitsot.etsy.com";
 const SASHE_URL = "https://www.sashe.sk/petitsot";
 const PINTEREST_URL = "https://pin.it/LvhmSem3U";
@@ -50,7 +50,7 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
           </a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             <span>INSTAGRAM</span>
-            <strong>@petit.sot.art</strong>
+            <strong>@petit.sot.studio</strong>
             <i aria-hidden="true">↗</i>
           </a>
           <a href={ETSY_URL} target="_blank" rel="noopener noreferrer">

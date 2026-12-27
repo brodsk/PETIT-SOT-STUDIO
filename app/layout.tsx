@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description:
     "Discover one-of-a-kind original paintings by contemporary artist Olga Trikhleb at PETIT.SOT STUDIO. Explore landscape, seascape and city artwork for your home, available paintings and custom art commissions.",
   applicationName: "PETIT.SOT STUDIO",
-  authors: [{ name: "Olga Trikhleb", url: "https://www.instagram.com/petit.sot.art" }],
+  authors: [{ name: "Olga Trikhleb", url: "https://www.instagram.com/petit.sot.studio" }],
   creator: "Olga Trikhleb",
   publisher: "PETIT.SOT STUDIO",
   icons: {

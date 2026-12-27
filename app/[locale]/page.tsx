@@ -116,7 +116,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             : "An independent art studio by artist Olga Trikhleb, based in Trenčín, Slovakia.",
         location: { "@type": "Place", name: "Trenčín, Slovakia" },
         areaServed: ["Slovakia", "Worldwide"],
-        sameAs: ["https://www.instagram.com/petit.sot.art", "https://petitsot.etsy.com", "https://www.sashe.sk/petitsot"],
+        sameAs: ["https://www.instagram.com/petit.sot.studio", "https://petitsot.etsy.com", "https://www.sashe.sk/petitsot"],
         founder: { "@id": `${SITE_URL}/#artist` },
       },
       {
@@ -126,7 +126,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         url: `${SITE_URL}/about`,
         jobTitle: ru ? "Художница" : sk ? "Výtvarníčka" : "Visual artist",
         worksFor: { "@id": `${SITE_URL}/#studio` },
-        sameAs: ["https://www.instagram.com/petit.sot.art"],
+        sameAs: ["https://www.instagram.com/petit.sot.studio"],
         homeLocation: { "@type": "City", name: "Trenčín", containedInPlace: { "@type": "Country", name: "Slovakia" } },
         knowsAbout: ["Painting", "Contemporary art", "Oil painting", "Acrylic painting", "Watercolor painting", "Landscape painting"],
       },

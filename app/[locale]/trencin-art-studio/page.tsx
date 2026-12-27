@@ -52,7 +52,7 @@ export default async function TrencinArtStudio({ params }: { params: Promise<{ l
       jobTitle: "Visual artist",
       homeLocation: { "@type": "City", name: "Trenčín", containedInPlace: { "@type": "Country", name: "Slovakia" } },
       worksFor: { "@id": `${SITE_URL}/#studio` },
-      sameAs: ["https://www.instagram.com/petit.sot.art"],
+      sameAs: ["https://www.instagram.com/petit.sot.studio"],
       knowsAbout: ["Original painting", "Landscape painting", "Cityscape painting", "Contemporary art"],
     },
   };

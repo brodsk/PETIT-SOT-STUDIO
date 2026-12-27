@@ -30,18 +30,29 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
   const sk = lang === "sk";
   const prefix = lang === "en" ? "" : `/${lang}`;
   return (
-    <main className="prints-page">
-      <p className="eyebrow"><Link href={`${prefix}/bags`}>PETIT.SOT / {ru ? "СУМКИ" : sk ? "TAŠKY" : "BAGS"}</Link></p>
-      <header className="prints-intro">
-        <h1>{bag.title[lang]}</h1>
-        <p className="prints-intro-copy">{bag.text[lang]}</p>
-        <p>{bag.size}</p>
-        <p style={{ fontSize: 20 }}>€{bag.price.toFixed(2)}</p>
-        <a className="purchase-button" style={{ maxWidth: 420 }} href={`mailto:manager@petitsot.com?subject=${encodeURIComponent(bag.title.en)}`}>
-          {ru ? "Купить" : sk ? "Kúpiť" : "Buy"} <span>↗</span>
-        </a>
-      </header>
+    <main className="work-page">
+      <Link href={`${prefix}/bags`} className="back">← {ru ? "Сумки" : sk ? "Tašky" : "Bags"}</Link>
       <BagGallery images={[bag.image, bag.image2]} alt={bag.title[lang]} />
+      <aside className="work-info">
+        <p className="eyebrow">PETIT.SOT / {ru ? "СУМКИ" : sk ? "TAŠKY" : "BAGS"}</p>
+        <h1>{bag.title[lang]}</h1>
+        <dl>
+          <div><dt>{ru ? "Материал" : sk ? "Materiál" : "Material"}</dt><dd>{ru ? "Хлопковая пряжа" : sk ? "Bavlnená priadza" : "Cotton yarn"}</dd></div>
+          <div><dt>{ru ? "Размер" : sk ? "Rozmery" : "Size"}</dt><dd>{bag.size}</dd></div>
+          <div><dt>{ru ? "Автор" : sk ? "Autorka" : "Maker"}</dt><dd>Olga Trikhleb</dd></div>
+        </dl>
+        <p className="work-description">{bag.text[lang]}</p>
+        <div className="purchase-box">
+          <div>
+            <span className="purchase-label">{ru ? "Доступна" : sk ? "Dostupné" : "Available"}</span>
+            <strong>€{bag.price.toFixed(2)}</strong>
+          </div>
+          <a className="purchase-button" href={`mailto:manager@petitsot.com?subject=${encodeURIComponent(bag.title.en)}`}>
+            {ru ? "Купить" : sk ? "Kúpiť" : "Buy"} <span>↗</span>
+          </a>
+          <p>{ru ? "Единственный экземпляр, ручная работа. Напишите студии, чтобы оформить покупку." : sk ? "Jedinečný kus, ručná práca. Napíšte štúdiu a dohodneme nákup." : "One of a kind, handmade. Write to the studio to arrange your purchase."}</p>
+        </div>
+      </aside>
     </main>
   );
 }

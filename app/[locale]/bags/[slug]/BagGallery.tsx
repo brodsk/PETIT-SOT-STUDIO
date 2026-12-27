@@ -6,14 +6,14 @@ export default function BagGallery({ images, alt }: { images: string[]; alt: str
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
-      <section className="prints-grid">
+      <section style={{ display: "grid", gap: 12 }}>
         {images.map((src, index) => (
           <button
             key={src}
             type="button"
             onClick={() => setOpen(index)}
             aria-label={alt}
-            style={{ border: 0, padding: 0, background: "none", cursor: "zoom-in" }}
+            style={{ border: 0, padding: 0, background: "none", cursor: "zoom-in", width: index ? "38%" : "100%" }}
           >
             <span className="prints-card-image" style={{ display: "flex" }}>
               <img src={src} alt={alt} loading={index ? "lazy" : undefined} />

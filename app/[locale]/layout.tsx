@@ -43,7 +43,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </div>
         <nav>
           <Link href={locale === "sk" ? "/sk/obrazy" : `${p}/works`}>{t.works}</Link>
-          <Link href={`${p}/bags`}>{t.bags}</Link>
           <Link href={`${p}/prints`}>{t.prints}</Link>
           <Link href={locale === "sk" ? "/sk/malba-na-objednavku" : `${p}/commission`}>{t.commission}</Link>
           <Link href={`${p}/journal`}>{t.journal}</Link>

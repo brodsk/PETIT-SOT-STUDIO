@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bags } from "../../../../lib/bags";
+import BagGallery from "./BagGallery";
 
 const SITE_URL = "https://www.petitsot.com";
 
@@ -40,10 +41,7 @@ export default async function BagPage({ params }: { params: Promise<{ locale: st
           {ru ? "Купить" : sk ? "Kúpiť" : "Buy"} <span>↗</span>
         </a>
       </header>
-      <section className="prints-grid">
-        <div className="prints-card-image"><img src={bag.image} alt={bag.title[lang]} /></div>
-        <div className="prints-card-image"><img src={bag.image2} alt={bag.title[lang]} loading="lazy" /></div>
-      </section>
+      <BagGallery images={[bag.image, bag.image2]} alt={bag.title[lang]} />
     </main>
   );
 }

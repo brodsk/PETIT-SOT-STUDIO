@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 
 export default function BagGallery({ images, alt }: { images: string[]; alt: string }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -21,7 +22,7 @@ export default function BagGallery({ images, alt }: { images: string[]; alt: str
           </button>
         ))}
       </section>
-      {open !== null && (
+      {open !== null && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -55,7 +56,8 @@ export default function BagGallery({ images, alt }: { images: string[]; alt: str
               style={{ position: "absolute", right: 12, background: "none", border: 0, color: "#fff", fontSize: 44, cursor: "pointer" }}
             >›</button>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

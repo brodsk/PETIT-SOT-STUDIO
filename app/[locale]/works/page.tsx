@@ -106,6 +106,19 @@ export default async function Works({
             {filter.label}
           </Link>
         ))}
+        <Link
+          href={ru ? "/ru/gallery" : sk ? "/sk/gallery" : "/gallery"}
+          style={{
+            border: "1px solid #5c6650",
+            borderRadius: 999,
+            padding: "6px 14px",
+            color: "#5c6650",
+            textDecoration: "none",
+            lineHeight: 1.2,
+          }}
+        >
+          {ru ? "3D-галерея" : sk ? "3D galéria" : "3D Gallery"} ↗
+        </Link>
         <span style={{ marginLeft: "auto" }}>{visibleWorks.length} / {works.length} {labels.count}</span>
       </nav>
       {visibleWorks.length > 0 ? (

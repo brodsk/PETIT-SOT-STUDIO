@@ -7,15 +7,18 @@ import { safeJsonLd } from "../../../../lib/json-ld";
 const SITE_URL = "https://www.petitsot.com";
 const PUBLISHED = "2026-11-09";
 
+// Same distinct painting per article as the journal list previews.
 const ARTICLE_IMAGE_PREFERENCES: Record<string, string[]> = {
-  "how-to-choose-an-original-painting": ["meadow", "evening", "sunset"],
-  "original-art-vs-print": ["rain", "angel", "mallorca"],
-  "how-to-care-for-an-original-painting": ["road", "road-in-the-fog", "tuman"],
-  "oil-painting-for-interior": ["meadow", "evening", "rain"],
-  "painting-as-a-gift": ["sunset", "anthuriums", "angel"],
-  "landscape-painting-in-modern-interior": ["meadow", "tuman", "road"],
-  "painting-sizes-for-rooms": ["rain", "nice", "evening"],
-  "commission-painting-from-a-photo": ["sunset", "road", "nice"],
+  "how-to-choose-an-original-painting": ["meadow"],
+  "original-art-vs-print": ["anthuriums"],
+  "how-to-hang-a-painting": ["evening"],
+  "commission-an-original-painting": ["road"],
+  "how-to-care-for-an-original-painting": ["road-in-the-fog"],
+  "oil-painting-for-interior": ["tuman"],
+  "painting-as-a-gift": ["angel"],
+  "landscape-painting-in-modern-interior": ["sunset"],
+  "painting-sizes-for-rooms": ["rain"],
+  "commission-painting-from-a-photo": ["nice"],
 };
 
 async function getArticleImage(slug: string) {

@@ -87,24 +87,28 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const ru = locale === "ru";
   const sk = locale === "sk";
   const works = await getWorks();
-  const preferredImages: Record<string, string[]> = {
-    "how-to-hang-a-painting": ["evening", "meadow", "nice"],
-    "commission-an-original-painting": ["sunset", "road", "angel"],
-    "how-to-choose-an-original-painting": ["meadow", "evening", "sunset"],
-    "original-art-vs-print": ["rain", "angel", "mallorca"],
-    "how-to-care-for-an-original-painting": ["road", "road-in-the-fog", "tuman"],
-    "oil-painting-for-interior": ["meadow", "evening", "rain"],
-    "painting-as-a-gift": ["sunset", "anthuriums", "angel"],
-    "landscape-painting-in-modern-interior": ["meadow", "tuman", "road"],
-    "painting-sizes-for-rooms": ["rain", "nice", "evening"],
-    "commission-painting-from-a-photo": ["sunset", "road", "nice"],
+  // One distinct painting per article preview, matched to the topic.
+  const preferredImages: Record<string, string> = {
+    "how-to-choose-an-original-painting": "meadow",
+    "original-art-vs-print": "anthuriums",
+    "how-to-hang-a-painting": "evening",
+    "commission-an-original-painting": "road",
+    "how-to-care-for-an-original-painting": "road-in-the-fog",
+    "oil-painting-for-interior": "tuman",
+    "painting-as-a-gift": "angel",
+    "landscape-painting-in-modern-interior": "sunset",
+    "painting-sizes-for-rooms": "rain",
+    "commission-painting-from-a-photo": "nice",
   };
+  const usedWorkSlugs = new Set<string>();
   const imageFor = (slug: string) => {
-    const preferred = preferredImages[slug] || [];
-    const work = preferred.map((key) => works.find((item) => item.slug.toLowerCase() === key && (item.imageUrl || item.thumbnailUrl))).find(Boolean)
-      || works.find((item) => item.imageUrl || item.thumbnailUrl);
+    const preferred = preferredImages[slug];
+    const work = works.find((item) => item.slug.toLowerCase() === preferred && (item.imageUrl || item.thumbnailUrl) && !usedWorkSlugs.has(item.slug.toLowerCase()))
+      || works.find((item) => (item.imageUrl || item.thumbnailUrl) && !usedWorkSlugs.has(item.slug.toLowerCase()));
+    if (work) usedWorkSlugs.add(work.slug.toLowerCase());
     return work ? { src: work.imageUrl || work.thumbnailUrl!, alt: (ru ? work.titleRu : sk ? work.titleSk : work.titleEn) + " — " + (ru ? "оригинальная картина Ольги Трихлеб" : sk ? "originálny obraz Olgy Trikhleb" : "original painting by Olga Trikhleb") } : null;
   };
+  const guideImages = guides.map((guide) => imageFor(guide.slug));
   return (
     <main className="text-page journal-page">
       <section className="journal-hero">
@@ -128,7 +132,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
             return (
               <Link className="archive-card" href={`${ru ? "/ru" : sk ? "/sk" : ""}/journal/${guide.slug}`} key={guide.slug}>
                 <div className="archive-image journal-card-image">
-                  {imageFor(guide.slug) ? <img src={imageFor(guide.slug)!.src} alt={imageFor(guide.slug)!.alt} loading="lazy" decoding="async" /> : <div className="journal-image-fallback"><span>{String(index + 1).padStart(2, "0")}</span><small>{ru ? "РУКОВОДСТВО" : sk ? "SPRIEVODCA" : "GUIDE"}</small></div>}
+                  {guideImages[index] ? <img src={guideImages[index]!.src} alt={guideImages[index]!.alt} loading="lazy" decoding="async" /> : <div className="journal-image-fallback"><span>{String(index + 1).padStart(2, "0")}</span><small>{ru ? "РУКОВОДСТВО" : sk ? "SPRIEVODCA" : "GUIDE"}</small></div>}
                 </div>
                 <div className="archive-card-meta"><span>{item.title}</span><span>↗</span></div>
                 <p>{item.description}</p>

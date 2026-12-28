@@ -18,6 +18,9 @@ export type GalleryWork = {
   alt: string;
   href: string;
   aspect: number;
+  widthCm?: number;
+  heightCm?: number;
+  round?: boolean;
 };
 
 export type GalleryLabels = {
@@ -111,8 +114,20 @@ export default function GalleryWall({
     });
     const nearestAngle = (a: number, b: number) =>
       a + Math.round((b - a) / (Math.PI * 2)) * Math.PI * 2;
+    // Paintings hang at their real relative sizes: one shared scale
+    // for every work, 0.038 scene units per centimetre. Rain in the
+    // City (40 × 50 cm) is 1.52 × 1.90, Meadow (18 × 24 cm) is
+    // 0.68 × 0.91, Angel is a 1.14 diameter circle (30 cm). Slot
+    // spacing around both rings is ~3.14, so even the widest work
+    // keeps a clear gap to its neighbours, and every centre stays
+    // at PY. Works without centimetres fall back to the old box.
+    const CM = 0.038;
     const dimensions = (i: number) => {
-      const aspect = works[i].aspect || 567 / 763;
+      const w = works[i];
+      if (w.widthCm && w.heightCm) {
+        return { pw: w.widthCm * CM, ph: w.heightCm * CM };
+      }
+      const aspect = w.aspect || 567 / 763;
       return { pw: Math.min(PW, PH * aspect), ph: Math.min(PH, PW / aspect) };
     };
 
@@ -189,7 +204,9 @@ export default function GalleryWall({
     const halo = mat({ map: radial("rgba(255,255,255,.92)", 0.35), transparent: true, depthWrite: false });
     const shadow = mat({ map: radial("rgba(90,80,55,.25)", 0.25), transparent: true, depthWrite: false });
     const frameMat = mat({ color: "#8a7a5c" });
-    const printMats = works.map(() => mat({ color: "#d8cdb4" }));
+    const printMats = works.map((w) =>
+      mat({ color: "#d8cdb4", transparent: !!w.round }),
+    );
 
     function labelTexture(i: number) {
       const p = works[i];
@@ -206,7 +223,11 @@ export default function GalleryWall({
     }
     const labelMats = works.map((_, i) => mat({ map: labelTexture(i), transparent: true, depthWrite: false }));
 
-    const meshes: Array<THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>> = [];
+    type PrintMesh = THREE.Mesh<
+      THREE.PlaneGeometry | THREE.CircleGeometry,
+      THREE.MeshBasicMaterial
+    >;
+    const meshes: PrintMesh[] = [];
     function addPrint(th: number, i: number, side: "outer" | "inner") {
       const { pw, ph } = dimensions(i);
       const group = new THREE.Group();
@@ -217,10 +238,27 @@ export default function GalleryWall({
       scene.add(group);
       plane(2.1 * pw, 1.75 * ph, halo, 0, PY + 0.05, 0.005, group);
       plane(1.25 * pw, 1.18 * ph, shadow, 0.05, PY - 0.06, 0.01, group);
-      const frame = new THREE.Mesh(track(new THREE.BoxGeometry(pw + 0.07, ph + 0.07, 0.06)), frameMat);
-      frame.position.set(0, PY, 0.045);
-      group.add(frame);
-      const p = plane(pw, ph, printMats[i], 0, PY, 0.077, group) as typeof meshes[number];
+      let p: PrintMesh;
+      if (works[i].round) {
+        // Round canvas: a shallow disc for the frame/edge and a
+        // circle for the painting itself, diameter from centimetres.
+        const radius = Math.max(pw, ph) / 2;
+        const frame = new THREE.Mesh(
+          track(new THREE.CylinderGeometry(radius + 0.035, radius + 0.035, 0.06, 72)),
+          frameMat,
+        );
+        frame.rotation.x = Math.PI / 2;
+        frame.position.set(0, PY, 0.045);
+        group.add(frame);
+        p = new THREE.Mesh(track(new THREE.CircleGeometry(radius, 72)), printMats[i]);
+        p.position.set(0, PY, 0.077);
+        group.add(p);
+      } else {
+        const frame = new THREE.Mesh(track(new THREE.BoxGeometry(pw + 0.07, ph + 0.07, 0.06)), frameMat);
+        frame.position.set(0, PY, 0.045);
+        group.add(frame);
+        p = plane(pw, ph, printMats[i], 0, PY, 0.077, group) as PrintMesh;
+      }
       p.userData = { index: i, side, th } satisfies MeshInfo;
       meshes.push(p);
       plane(0.92, (0.92 * 260) / 640, labelMats[i], -pw / 2 + 0.46, PY - ph / 2 - 0.42, 0.022, group);
@@ -266,6 +304,42 @@ export default function GalleryWall({
       roomEl.classList.add(styles.ready);
       startGlide(walkPose(target), 1400);
     }
+    // Angel's photo is a portrait PNG with the round canvas on a
+    // transparent background, so mapping the whole frame onto the
+    // circle would stretch it and crop the wings. Sample exactly
+    // the opaque circle's bounding box instead: find it from the
+    // alpha channel and point the texture repeat/offset at it.
+    function fitRoundTexture(tex: THREE.Texture) {
+      try {
+        const img = tex.image as HTMLImageElement;
+        const W = img.naturalWidth, H = img.naturalHeight;
+        if (!W || !H) return;
+        const sw = 256, sh = Math.max(1, Math.round((256 * H) / W));
+        const c = document.createElement("canvas");
+        c.width = sw; c.height = sh;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, sw, sh);
+        const data = ctx.getImageData(0, 0, sw, sh).data;
+        let minX = sw, maxX = -1, minY = sh, maxY = -1;
+        for (let y = 0; y < sh; y++) {
+          for (let x = 0; x < sw; x++) {
+            if (data[(y * sw + x) * 4 + 3] > 10) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX < 0) return;
+        tex.repeat.set((maxX - minX + 1) / sw, (maxY - minY + 1) / sh);
+        tex.offset.set(minX / sw, 1 - (maxY + 1) / sh);
+      } catch {
+        // Cross-origin canvas readback unavailable: keep the full
+        // frame rather than breaking the room.
+      }
+    }
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
     Promise.allSettled(
@@ -274,6 +348,7 @@ export default function GalleryWall({
         track(tex);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        if (p.round) fitRoundTexture(tex);
         printMats[i].map = tex;
         printMats[i].color.set("#ffffff");
         printMats[i].needsUpdate = true;
@@ -310,7 +385,12 @@ export default function GalleryWall({
       const info = mesh.userData as MeshInfo;
       setFocused(info.index);
       const isOuter = info.side === "outer";
-      const d = portrait() ? 5.2 : 4.26;
+      // Focus distance follows the painting's real size, so a small
+      // 18 × 24 work can actually be looked at, while the largest
+      // keeps the original framing distance.
+      const { pw, ph } = dimensions(info.index);
+      const base = portrait() ? 5.2 : 4.26;
+      const d = Math.min(base, Math.max(2.1, (base / 1.83) * Math.max(pw, ph)));
       startGlide({
         th: nearestAngle(info.th, pose.th),
         r: isOuter ? R - d : RIN + d,

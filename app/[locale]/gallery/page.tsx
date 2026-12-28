@@ -181,6 +181,10 @@ export default async function GalleryPage({
       work.widthCm && work.heightCm
         ? Math.min(1.6, Math.max(0.55, work.widthCm / work.heightCm))
         : 0.8,
+    widthCm: work.widthCm,
+    heightCm: work.heightCm,
+    // Angel is painted on a round canvas (30 × 30 cm diameter).
+    round: work.slug === "angel",
   }));
 
   if (galleryWorks.length === 0) {

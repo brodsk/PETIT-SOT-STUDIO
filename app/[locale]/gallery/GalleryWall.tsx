@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
 import styles from "./gallery.module.css";
 
 export type GalleryWork = {
@@ -21,21 +23,48 @@ export type GalleryWork = {
 export type GalleryLabels = {
   eyebrow: string;
   heading: string;
+  caption: string;
   scrollHint: string;
+  clickHint: string;
+  focusHint: string;
+  focusStepBack: string;
   sold: string;
   available: string;
   open: string;
+  viewDetails: string;
+  allWorks: string;
+  listHeading: string;
+  listText: string;
+  explore3d: string;
+  gallery: string;
+  list: string;
+  works: string;
+  about: string;
+  search: string;
+  searchPlaceholder: string;
+  noResults: string;
+  fromCollection: string;
+  homeHref: string;
+  worksHref: string;
+  aboutHref: string;
 };
 
+type Pose = { th: number; r: number; yaw: number; y: number; pitch: number };
+type MeshInfo = { index: number; side: "outer" | "inner"; th: number };
+
 /**
- * Scroll-driven 3D gallery wall, modelled on the "walk the gallery"
- * demo sites: the paintings hang on the inside of a cylinder, page
- * scroll moves the camera along the wall, the centred work faces the
- * visitor flat while its neighbours curve away in perspective.
- *
- * Pure CSS 3D transforms driven from requestAnimationFrame with lerp
- * smoothing — no libraries. Transforms are written straight to the
- * DOM nodes so React only re-renders when the centred work changes.
+ * Immersive circular gallery room, adapted from the demo site Sergey
+ * pointed at (amaranth-xylina-94.tiiny.site): the room is static and
+ * only the camera moves. Two cylindrical walls (outer R=18, inner
+ * R=12.2, height 6.2), paintings repeated around both rings, camera
+ * walks the ring at r=15.6 looking tangentially (yaw -0.30), wheel /
+ * drag move the target angle, round buttons snap one slot (10 deg),
+ * clicking a painting glides the camera in front of it, clicking it
+ * again opens the painting page. Composition follows the original:
+ * brand + nav top, huge title bottom-left, hint + view toggle +
+ * collection button bottom-right, focus card replaces the title.
+ * Adapted to PETIT.SOT: Olga's works, cream canvas, PT Serif / Arimo,
+ * green accent, no prices, SOLD marked on the label and focus card.
  */
 export default function GalleryWall({
   works,
@@ -44,178 +73,513 @@ export default function GalleryWall({
   works: GalleryWork[];
   labels: GalleryLabels;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
-  const hintRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const activeRef = useRef(0);
+  const router = useRouter();
+  const roomRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const actionsRef = useRef<{
+    snap: (dir: number) => void;
+    stepBack: () => void;
+  } | null>(null);
+  const [mode, setMode] = useState<"gallery" | "list">("gallery");
+  const [focused, setFocused] = useState<number | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const searchRef = useRef(searchOpen);
+  searchRef.current = searchOpen;
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track || works.length === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const room = roomRef.current;
+    if (!room || works.length === 0) return;
+    const roomEl: HTMLDivElement = room;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setMode("list");
+      return;
+    }
 
-    const STEP = 0.55; // radians of wall per painting
-    let current = 0;
+    const R = 18, RIN = 12.2, H = 6.2, PW = 1.36, PH = (PW * 763) / 567, PY = 1.95;
+    const OUTER_SLOTS = Math.max(36, works.length);
+    const INNER_SLOTS = Math.max(24, works.length);
+    const STEP = (Math.PI * 2) / OUTER_SLOTS;
+    const portrait = () => window.innerWidth < window.innerHeight && window.innerWidth < 1100;
+    const walkOffset = () => 0.14 + (portrait() ? 0.9 * STEP : 0);
+    const walkPose = (th: number): Pose => ({
+      th, r: portrait() ? 15.4 : 15.6, yaw: portrait() ? -0.42 : -0.3, y: 1.92, pitch: -0.1,
+    });
+    const nearestAngle = (a: number, b: number) =>
+      a + Math.round((b - a) / (Math.PI * 2)) * Math.PI * 2;
+    const dimensions = (i: number) => {
+      const aspect = works[i].aspect || 567 / 763;
+      return { pw: Math.min(PW, PH * aspect), ph: Math.min(PH, PW / aspect) };
+    };
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+    } catch {
+      setMode("list");
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    room.insertBefore(renderer.domElement, veilRef.current);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#f7f6f2");
+    scene.fog = new THREE.Fog("#f7f6f2", 10, 46);
+    const camera = new THREE.PerspectiveCamera(56, 1, 0.05, 100);
+
+    const disposables: Array<{ dispose: () => void }> = [];
+    const track = <T extends { dispose: () => void }>(x: T): T => { disposables.push(x); return x; };
+
+    function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void) {
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      if (ctx) draw(ctx, w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return track(t);
+    }
+    const grad = (stops: Array<[number, string]>) =>
+      canvasTexture(4, 256, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        stops.forEach(([s, col]) => g.addColorStop(s, col));
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      });
+    const radial = (color: string, mid: number) =>
+      canvasTexture(256, 256, (c, w, h) => {
+        const g = c.createRadialGradient(w / 2, h / 2, (w * mid) / 2, w / 2, h / 2, w / 2);
+        g.addColorStop(0, color); g.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+      });
+    const mat = (o: THREE.MeshBasicMaterialParameters) => track(new THREE.MeshBasicMaterial(o));
+    function plane(w: number, h: number, material: THREE.Material, x: number, y: number, z: number, parent: THREE.Object3D) {
+      const m = new THREE.Mesh(track(new THREE.PlaneGeometry(w, h)), material);
+      m.position.set(x, y, z);
+      parent.add(m);
+      return m;
+    }
+
+    const outer = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(R, R, H, 160, 1, true)),
+      mat({ map: grad([[0, "#ece7da"], [0.2, "#f7f3ea"], [0.6, "#f7f3ea"], [0.86, "#f1ead9"], [1, "#e4dbc6"]]), side: THREE.BackSide }),
+    );
+    outer.position.y = H / 2; scene.add(outer);
+    const inner = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(RIN, RIN, H, 120, 1, true)),
+      mat({ map: grad([[0, "#efe9db"], [0.3, "#fbf8f1"], [0.8, "#f6f0e2"], [1, "#e9dec9"]]), side: THREE.FrontSide }),
+    );
+    inner.position.y = H / 2; scene.add(inner);
+    const floorTex = canvasTexture(1024, 1024, (c, w, h) => {
+      const g = c.createRadialGradient(512, 512, (512 * RIN) / R, 512, 512, 512);
+      g.addColorStop(0, "#e2d3b4"); g.addColorStop(0.55, "#eadfc6"); g.addColorStop(1, "#e6d7ba");
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      void w; void h;
+    });
+    const floor = new THREE.Mesh(track(new THREE.CircleGeometry(R, 160)), mat({ map: floorTex }));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    const ceiling = new THREE.Mesh(track(new THREE.CircleGeometry(R, 160)), mat({ color: "#f4efe2", side: THREE.BackSide }));
+    ceiling.rotation.x = -Math.PI / 2; ceiling.position.y = H; scene.add(ceiling);
+
+    const halo = mat({ map: radial("rgba(255,255,255,.92)", 0.35), transparent: true, depthWrite: false });
+    const shadow = mat({ map: radial("rgba(90,80,55,.25)", 0.25), transparent: true, depthWrite: false });
+    const frameMat = mat({ color: "#8a7a5c" });
+    const printMats = works.map(() => mat({ color: "#d8cdb4" }));
+
+    function labelTexture(i: number) {
+      const p = works[i];
+      return canvasTexture(640, 260, (c) => {
+        c.fillStyle = "#24271f";
+        c.font = "500 54px Georgia, serif";
+        c.fillText(p.title, 22, 72, 600);
+        c.font = "italic 400 46px Georgia, serif";
+        c.fillText("Olga Trikhleb", 22, 138, 600);
+        c.globalAlpha = 0.65;
+        c.font = "400 27px Arial, sans-serif";
+        c.fillText(`${p.year} · ${p.size}${p.sold ? ` · ${labels.sold.toUpperCase()}` : ""}`, 22, 202, 600);
+      });
+    }
+    const labelMats = works.map((_, i) => mat({ map: labelTexture(i), transparent: true, depthWrite: false }));
+
+    const meshes: Array<THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>> = [];
+    function addPrint(th: number, i: number, side: "outer" | "inner") {
+      const { pw, ph } = dimensions(i);
+      const group = new THREE.Group();
+      const r = side === "outer" ? 17.98 : 12.22;
+      group.position.set(r * Math.cos(th), 0, r * Math.sin(th));
+      const t = side === "outer" ? 0 : r * 2;
+      group.lookAt(t * Math.cos(th), 0, t * Math.sin(th));
+      scene.add(group);
+      plane(2.1 * pw, 1.75 * ph, halo, 0, PY + 0.05, 0.005, group);
+      plane(1.25 * pw, 1.18 * ph, shadow, 0.05, PY - 0.06, 0.01, group);
+      const frame = new THREE.Mesh(track(new THREE.BoxGeometry(pw + 0.07, ph + 0.07, 0.06)), frameMat);
+      frame.position.set(0, PY, 0.045);
+      group.add(frame);
+      const p = plane(pw, ph, printMats[i], 0, PY, 0.077, group) as typeof meshes[number];
+      p.userData = { index: i, side, th } satisfies MeshInfo;
+      meshes.push(p);
+      plane(0.92, (0.92 * 260) / 640, labelMats[i], -pw / 2 + 0.46, PY - ph / 2 - 0.42, 0.022, group);
+    }
+    for (let s = 0; s < OUTER_SLOTS; s++) addPrint(s * STEP, s % works.length, "outer");
+    for (let k = 0; k < INNER_SLOTS; k++)
+      addPrint(((k + 0.5) * Math.PI * 2) / INNER_SLOTS, (k + 4) % works.length, "inner");
+
+    let pose: Pose = walkPose(walkOffset() + 0.16);
+    pose.r -= 0.35;
+    let target = walkOffset();
+    let glide: { a: Pose; b: Pose; start: number; ms: number } | null = null;
+    let focusMesh: (typeof meshes)[number] | null = null;
+
+    function applyPose() {
+      const { th, r, yaw, y, pitch } = pose;
+      camera.position.set(r * Math.cos(th), y, r * Math.sin(th));
+      const tx = Math.sin(th), tz = -Math.cos(th), nx = Math.cos(th), nz = Math.sin(th);
+      camera.lookAt(
+        camera.position.x + Math.cos(yaw) * tx + Math.sin(yaw) * nx,
+        y + pitch,
+        camera.position.z + Math.cos(yaw) * tz + Math.sin(yaw) * nz,
+      );
+      camera.updateMatrixWorld(true);
+    }
+    function startGlide(next: Pose, ms = 950) {
+      glide = { a: { ...pose }, b: next, start: performance.now(), ms };
+    }
+    function resize() {
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.fov = portrait() ? 70 : 56;
+      camera.updateProjectionMatrix();
+      applyPose();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let introDone = false;
+    function reveal() {
+      if (introDone) return;
+      introDone = true;
+      roomEl.classList.add(styles.ready);
+      startGlide(walkPose(target), 1400);
+    }
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+    Promise.allSettled(
+      works.map(async (p, i) => {
+        const tex = await loader.loadAsync(p.imageUrl);
+        track(tex);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        printMats[i].map = tex;
+        printMats[i].color.set("#ffffff");
+        printMats[i].needsUpdate = true;
+      }),
+    ).then(() => reveal());
+    const revealTimer = window.setTimeout(reveal, 2300);
+
     let raf = 0;
-    let running = true;
+    let last = performance.now();
+    function tick(now: number) {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (modeRef.current !== "gallery") return;
+      if (glide) {
+        const t = Math.min(1, (now - glide.start) / glide.ms);
+        const { a, b } = glide;
+        (Object.keys(b) as Array<keyof Pose>).forEach((key) => {
+          const power = key === "th" ? 4 : key === "yaw" ? 2 : 3;
+          const e = 1 - Math.pow(1 - t, power);
+          pose[key] = a[key] + (b[key] - a[key]) * e;
+        });
+        if (t >= 1) glide = null;
+      } else if (!focusMesh) {
+        pose.th += (target - pose.th) * (1 - Math.exp(-dt / 0.36));
+      }
+      applyPose();
+      renderer.render(scene, camera);
+    }
+    raf = requestAnimationFrame(tick);
 
-    const target = () => {
-      const rect = track.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      if (scrollable <= 0) return 0;
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      return progress * (works.length - 1);
+    function focus(mesh: (typeof meshes)[number]) {
+      focusMesh = mesh;
+      const info = mesh.userData as MeshInfo;
+      setFocused(info.index);
+      const isOuter = info.side === "outer";
+      const d = portrait() ? 5.2 : 4.26;
+      startGlide({
+        th: nearestAngle(info.th, pose.th),
+        r: isOuter ? R - d : RIN + d,
+        yaw: isOuter ? Math.PI / 2 : -Math.PI / 2,
+        y: PY - (portrait() ? 1.05 : 0.35),
+        pitch: portrait() ? 0.1 : 0,
+      });
+    }
+    function hidePill() {
+      if (pillRef.current) pillRef.current.style.opacity = "0";
+    }
+    function stepBack() {
+      if (!focusMesh) return;
+      target = pose.th + walkOffset();
+      focusMesh = null;
+      setFocused(null);
+      hidePill();
+      startGlide(walkPose(target));
+    }
+    function walkInterrupt() {
+      if (glide) { pose = walkPose(pose.th); glide = null; }
+    }
+    function snap(dir: number) {
+      if (modeRef.current !== "gallery") return;
+      if (focusMesh) { stepBack(); return; }
+      walkInterrupt();
+      target = (Math.round((target - walkOffset()) / STEP) - dir) * STEP + walkOffset();
+    }
+    actionsRef.current = { snap, stepBack };
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    function hit(x: number, y: number) {
+      pointer.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+      raycaster.setFromCamera(pointer, camera);
+      return (raycaster.intersectObjects(meshes, false)[0]?.object as (typeof meshes)[number]) || null;
+    }
+
+    let drag: { x: number; y: number; start: number; active: boolean } | null = null;
+    const onPointerDown = (e: PointerEvent) => {
+      if (modeRef.current !== "gallery" || e.target !== renderer.domElement) return;
+      drag = { x: e.clientX, y: e.clientY, start: target, active: false };
+      room.setPointerCapture(e.pointerId);
     };
-
-    const frame = () => {
-      if (!running) return;
-      const goal = target();
-      current += (goal - current) * 0.085;
-      if (Math.abs(goal - current) < 0.0005) current = goal;
-
-      const vw = track.clientWidth;
-      const itemW = vw < 700 ? vw * 0.7 : Math.min(vw * 0.44, 520);
-      const radius = (itemW * 1.18) / STEP;
-
-      for (let i = 0; i < works.length; i++) {
-        const el = itemRefs.current[i];
-        if (!el) continue;
-        const d = i - current;
-        const angle = d * STEP;
-        const x = Math.sin(angle) * radius;
-        const z = -(1 - Math.cos(angle)) * radius;
-        const rotY = (-angle * 180) / Math.PI;
-        const ad = Math.abs(d);
-        el.style.transform =
-          `translate(-50%, -50%) translateX(${x.toFixed(1)}px) ` +
-          `translateZ(${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg)`;
-        el.style.opacity = ad > 2.6 ? "0" : String(Math.max(0, 1 - Math.max(0, ad - 1.7) * 0.9));
-        el.style.visibility = ad > 2.8 ? "hidden" : "visible";
-        el.style.zIndex = String(100 - Math.round(ad * 10));
-        el.style.pointerEvents = ad < 1.6 ? "auto" : "none";
+    const onPointerMove = (e: PointerEvent) => {
+      if (modeRef.current !== "gallery") return;
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.hypot(dx, dy) > 6) {
+          if (!drag.active && focusMesh) { stepBack(); drag.start = target; }
+          drag.active = true;
+          walkInterrupt();
+          room.classList.add(styles.dragging);
+          target = drag.start + (Math.abs(dx) > Math.abs(dy) ? dx : dy) * (portrait() ? 0.0042 : 0.0022);
+          hidePill();
+          return;
+        }
       }
-
-      const nearest = Math.round(current);
-      if (nearest !== activeRef.current) {
-        activeRef.current = nearest;
-        setActive(nearest);
-      }
-      if (hintRef.current) {
-        hintRef.current.style.opacity = current > 0.08 ? "0" : "1";
-      }
-      raf = requestAnimationFrame(frame);
+      const h = hit(e.clientX, e.clientY);
+      room.style.cursor = h ? "pointer" : "grab";
+      if (h && h === focusMesh && pillRef.current) {
+        pillRef.current.style.left = `${e.clientX}px`;
+        pillRef.current.style.top = `${e.clientY}px`;
+        pillRef.current.style.opacity = "1";
+      } else hidePill();
     };
+    const onPointerUp = (e: PointerEvent) => {
+      if (!drag) return;
+      const moved = drag.active;
+      drag = null;
+      room.classList.remove(styles.dragging);
+      if (moved) return;
+      const h = hit(e.clientX, e.clientY);
+      if (h) {
+        if (h === focusMesh) router.push(works[(h.userData as MeshInfo).index].href);
+        else focus(h);
+      } else if (focusMesh) stepBack();
+    };
+    const onPointerCancel = () => { drag = null; room.classList.remove(styles.dragging); };
+    const onWheel = (e: WheelEvent) => {
+      if (modeRef.current !== "gallery" || searchRef.current) return;
+      e.preventDefault();
+      if (focusMesh) { stepBack(); return; }
+      walkInterrupt();
+      target -= e.deltaY * (e.deltaMode === 1 ? 33 : 1) * 0.0016;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (searchRef.current) setSearchOpen(false);
+        else if (modeRef.current !== "gallery") setMode("gallery");
+        else stepBack();
+        return;
+      }
+      if (modeRef.current === "gallery" && !searchRef.current &&
+          ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        snap(e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
+      }
+    };
+    room.addEventListener("pointerdown", onPointerDown);
+    room.addEventListener("pointermove", onPointerMove);
+    room.addEventListener("pointerup", onPointerUp);
+    room.addEventListener("pointercancel", onPointerCancel);
+    room.addEventListener("pointerleave", hidePill);
+    room.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
 
-    raf = requestAnimationFrame(frame);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     return () => {
-      running = false;
       cancelAnimationFrame(raf);
+      window.clearTimeout(revealTimer);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("keydown", onKey);
+      room.removeEventListener("pointerdown", onPointerDown);
+      room.removeEventListener("pointermove", onPointerMove);
+      room.removeEventListener("pointerup", onPointerUp);
+      room.removeEventListener("pointercancel", onPointerCancel);
+      room.removeEventListener("pointerleave", hidePill);
+      room.removeEventListener("wheel", onWheel);
+      document.body.style.overflow = prevOverflow;
+      disposables.forEach((d) => d.dispose());
+      renderer.dispose();
+      renderer.domElement.remove();
+      actionsRef.current = null;
     };
-  }, [works.length]);
+    // Scene is built once from the server-provided works; labels are
+    // baked into wall labels at build time.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const work = works[active] ?? works[0];
-  const pad = (n: number) => String(n + 1).padStart(2, "0");
+  const focusedWork = focused !== null ? works[focused] : null;
+  const results = works.filter((w) => w.title.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
-    <>
-      <div
-        ref={trackRef}
-        className={styles.track}
-        style={{ height: `calc(100dvh + ${(works.length - 1) * 85}vh)` }}
-      >
-        <div className={styles.stage}>
-          <div className={styles.heading} aria-hidden="true">
-            <p className={styles.eyebrow}>{labels.eyebrow}</p>
-            <h1 className={styles.title}>{labels.heading}</h1>
+    <div className={styles.shell}>
+      <div ref={roomRef} className={styles.room} aria-label={labels.heading}>
+        <div ref={veilRef} className={styles.veil} />
+      </div>
+
+      <header className={styles.top}>
+        <Link href={labels.homeHref} className={styles.brand}>
+          Olga Trikhleb<small>PETIT.SOT STUDIO</small>
+        </Link>
+        <nav className={styles.navlinks} aria-label="Gallery">
+          <button type="button" className={mode === "gallery" ? styles.active : undefined} onClick={() => setMode("gallery")}>
+            {labels.gallery}
+          </button>
+          <Link href={labels.worksHref}>{labels.works}</Link>
+          <Link href={labels.aboutHref}>{labels.about}</Link>
+        </nav>
+        <div className={styles.topright}>
+          <button type="button" className={styles.searchbutton} onClick={() => setSearchOpen(true)} aria-label={labels.search}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
+            <span>{labels.search}</span>
+          </button>
+        </div>
+      </header>
+
+      {mode === "gallery" && (
+        <div className={styles.controls}>
+          <div className={styles.walkButtons}>
+            <button type="button" className={styles.round} aria-label="Previous" onClick={() => actionsRef.current?.snap(-1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h13" /></svg>
+            </button>
+            <button type="button" className={styles.round} aria-label="Next" onClick={() => actionsRef.current?.snap(1)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7M17 12H4" /></svg>
+            </button>
           </div>
 
-          <div className={styles.wall}>
-            {works.map((w, i) => (
-              <Link
-                key={w.slug}
-                href={w.href}
-                ref={(el) => {
-                  itemRefs.current[i] = el;
-                }}
-                className={styles.frame}
-                style={{ ["--ar" as string]: w.aspect }}
-                aria-label={`${w.title}, ${w.year}${w.sold ? `, ${labels.sold}` : ""}`}
-                tabIndex={i === active ? 0 : -1}
-              >
-                <span className={styles.mat}>
-                  {/* Remote Supabase images; next/image domains are not
-                      configured for every storage host, plain img is
-                      what the rest of the site uses too. */}
+          <div className={styles.hint} aria-hidden="true">
+            {focusedWork ? (<>{labels.focusHint}<br />{labels.focusStepBack}</>) : (<>{labels.scrollHint}<br />{labels.clickHint}</>)}
+          </div>
+
+          <div className={styles.viewToggle} aria-label="Explore mode">
+            <button type="button" className={styles.active} onClick={() => setMode("gallery")}>{labels.gallery}</button>
+            <button type="button" onClick={() => setMode("list")}>{labels.list}</button>
+          </div>
+
+          {!focusedWork && (
+            <div className={styles.intro}>
+              <div className={styles.eyebrow}>{labels.eyebrow}</div>
+              <h1>{labels.heading}</h1>
+              <div className={styles.caption}>{labels.caption}</div>
+            </div>
+          )}
+
+          {focusedWork && (
+            <div className={styles.focuscard}>
+              <div className={styles.eyebrow}>{labels.fromCollection}</div>
+              <h2>{focusedWork.title}</h2>
+              <p>{focusedWork.year} · {focusedWork.medium} · {focusedWork.size}</p>
+              <p className={focusedWork.sold ? styles.soldLine : styles.availableLine}>
+                {focusedWork.sold ? labels.sold : labels.available}
+              </p>
+              <Link href={focusedWork.href}>{labels.viewDetails}</Link>
+            </div>
+          )}
+
+          <Link href={labels.worksHref} className={styles.collectionbtn}>{labels.allWorks}</Link>
+        </div>
+      )}
+
+      <div ref={pillRef} className={styles.hoverpill} aria-hidden="true">{labels.open}</div>
+
+      {mode === "list" && (
+        <section className={styles.screen} aria-label={labels.listHeading}>
+          <div className={styles.sectionhead}>
+            <div>
+              <div className={styles.eyebrow}>{labels.eyebrow}</div>
+              <h1>{labels.listHeading}</h1>
+              <p>{labels.listText}</p>
+            </div>
+            <button type="button" className={styles.textlink} onClick={() => setMode("gallery")}>
+              {labels.explore3d}
+            </button>
+          </div>
+          <div className={styles.listgrid}>
+            {works.map((w) => (
+              <Link key={w.slug} href={w.href} className={styles.artCard}>
+                <span className={styles.art} style={{ aspectRatio: String(w.aspect) }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={w.imageUrl}
-                    alt={w.alt}
-                    loading={i < 3 ? "eager" : "lazy"}
-                    draggable={false}
-                  />
+                  <img src={w.imageUrl} alt={w.alt} loading="lazy" />
+                  {w.sold && <span className={styles.soldBadge}>{labels.sold}</span>}
                 </span>
-                {w.sold && <span className={styles.soldBadge}>{labels.sold}</span>}
+                <span className={styles.cardMeta}>
+                  <span>
+                    <strong>{w.title}</strong>
+                    <small>{w.medium} · {w.size}</small>
+                  </span>
+                  <span>{w.year}</span>
+                </span>
               </Link>
             ))}
           </div>
+        </section>
+      )}
 
-          <div ref={hintRef} className={styles.hint} aria-hidden="true">
-            <span>{labels.scrollHint}</span>
-            <span className={styles.hintLine} />
-          </div>
-
-          {work && (
-            <div className={styles.cardWrap}>
-              <Link href={work.href} className={styles.card}>
-                <span className={styles.counter}>
-                  {pad(active)} / {pad(works.length - 1)}
-                </span>
-                <span className={styles.cardMain}>
-                  <span className={styles.cardTitle}>{work.title}</span>
-                  <span className={styles.cardMeta}>
-                    {work.year} · {work.medium} · {work.size}
-                  </span>
-                </span>
-                <span className={work.sold ? styles.statusSold : styles.statusAvailable}>
-                  {work.sold ? labels.sold : labels.available}
-                </span>
-                <span className={styles.cardOpen}>
-                  {labels.open} <span aria-hidden="true">↗</span>
-                </span>
-              </Link>
-              <div className={styles.dots} aria-hidden="true">
-                {works.map((w, i) => (
-                  <span key={w.slug} className={i === active ? styles.dotActive : styles.dot} />
-                ))}
-              </div>
+      {searchOpen && (
+        <div className={styles.modal} role="dialog" aria-modal="true" aria-label={labels.search} onClick={() => setSearchOpen(false)}>
+          <div className={styles.modalbody} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalhead}>
+              <h2>{labels.search}</h2>
+              <button type="button" className={styles.close} aria-label="Close" onClick={() => setSearchOpen(false)}>×</button>
             </div>
-          )}
+            <input
+              type="search"
+              autoFocus
+              placeholder={labels.searchPlaceholder}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <div className={styles.results}>
+              {results.length === 0 && <p>{labels.noResults}</p>}
+              {results.map((w) => (
+                <Link key={w.slug} href={w.href} className={styles.result}>
+                  <span className={styles.resultArt}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={w.imageUrl} alt="" loading="lazy" />
+                  </span>
+                  <span>{w.title}</span>
+                  <small>{w.sold ? labels.sold : w.year}</small>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Reduced-motion / no-JS fallback: a plain grid of the same works. */}
-      <div className={styles.grid}>
-        <p className={styles.eyebrow}>{labels.eyebrow}</p>
-        <h1 className={styles.gridTitle}>{labels.heading}</h1>
-        <div className={styles.gridList}>
-          {works.map((w) => (
-            <Link key={w.slug} href={w.href} className={styles.gridItem}>
-              <span className={styles.mat}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={w.imageUrl} alt={w.alt} loading="lazy" draggable={false} />
-              </span>
-              <span className={styles.gridMeta}>
-                <strong>{w.title}</strong>
-                <span>
-                  {w.year} · {w.medium} · {w.size}
-                  {w.sold ? ` · ${labels.sold}` : ""}
-                </span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </>
+      )}
+    </div>
   );
 }

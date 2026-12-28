@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useState} from "react";
+import {createPortal} from "react-dom";
 
 type Interior = {image_url:string;style:string};
 
@@ -33,7 +34,7 @@ export default function InteriorShowcase({interiors,ru}:{interiors:Interior[];ru
     <img src={item.image_url} alt={ru?"Картина в интерьере":"Artwork in an interior"}/><span>{labels[item.style]||item.style}</span>
    </button>)}
   </div>}
-  {open!==null&&!expanded&&<div className="interior-lightbox" role="dialog" aria-modal="true" onClick={()=>setOpen(-1)}>
+  {open!==null&&!expanded&&createPortal(<div className="interior-lightbox" role="dialog" aria-modal="true" style={{height:"100dvh"}} onClick={()=>setOpen(-1)}>
    <div className="interior-lightbox-inner" onClick={e=>e.stopPropagation()}>
     <button type="button" className="interior-lightbox-close" onClick={()=>setOpen(-1)} aria-label={ru?"Закрыть":"Close"}>×</button>
     {interiors.length>1&&<>
@@ -43,6 +44,6 @@ export default function InteriorShowcase({interiors,ru}:{interiors:Interior[];ru
     <img src={interiors[open].image_url} alt={ru?"Картина в интерьере":"Artwork in an interior"}/>
     <div className="interior-lightbox-caption">{labels[interiors[open].style]||interiors[open].style}</div>
    </div>
-  </div>}
+  </div>,document.body)}
  </div>;
 }

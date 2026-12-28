@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {createPortal} from "react-dom";
 
 export default function ArtworkViewer({images,thumbnailImages,alt,slug,imageAlts}:{images:string[];thumbnailImages?:string[];alt:string;slug:string;imageAlts?:string[]}){
  const items=images.filter(Boolean), [active,setActive]=useState(0), [open,setOpen]=useState(false);
@@ -43,7 +44,7 @@ export default function ArtworkViewer({images,thumbnailImages,alt,slug,imageAlts
   positionThumbs();
   return()=>{image?.removeEventListener("load",positionThumbs);ro?.disconnect();window.removeEventListener("resize",positionThumbs);imageForSizing?.removeEventListener("load",fixSunsetFrame);sizingObserver?.disconnect()};
  },[active,items.length,slug]);
- useEffect(()=>{if(!open)return; const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);if(e.key==="ArrowLeft")setActive(i=>(i-1+items.length)%items.length);if(e.key==="ArrowRight")setActive(i=>(i+1)%items.length)};window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey)},[open,items.length]);
+ useEffect(()=>{if(!open)return; const previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden"; const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);if(e.key==="ArrowLeft")setActive(i=>(i-1+items.length)%items.length);if(e.key==="ArrowRight")setActive(i=>(i+1)%items.length)};window.addEventListener("keydown",onKey);return()=>{window.removeEventListener("keydown",onKey);document.body.style.overflow=previousOverflow}},[open,items.length]);
  if(!items.length)return <div className="single-art"><span>IMAGE PLACEHOLDER</span></div>;
  const imageAlt=(index:number)=>imageAlts?.[index]||(index===0?alt:`${alt.split(",")[0]} — photo ${index+1}`);
  const prev=(e?:React.MouseEvent)=>{e?.stopPropagation();setActive(i=>(i-1+items.length)%items.length)};
@@ -58,11 +59,11 @@ export default function ArtworkViewer({images,thumbnailImages,alt,slug,imageAlts
    </>}
   </div>
   {items.length>1&&<div className="artwork-gallery-thumbs">{items.map((src,i)=><button type="button" className={i===active?"active":""} onClick={()=>setActive(i)} key={src+i}><img src={(thumbnailImages&&thumbnailImages[i])||src} alt={imageAlt(i)}/></button>)}</div>}
-  {open&&<div className="artwork-lightbox" role="dialog" aria-modal="true" onClick={()=>setOpen(false)}>
+  {open&&createPortal(<div className="artwork-lightbox" role="dialog" aria-modal="true" style={{height:"100dvh"}} onClick={()=>setOpen(false)}>
    <button className="artwork-lightbox-close" onClick={()=>setOpen(false)} aria-label="Close">×</button>
    {items.length>1&&<button className="artwork-lightbox-arrow left" onClick={prev} aria-label="Previous photo">←</button>}
-   <img src={items[active]} alt={imageAlt(active)} onClick={e=>e.stopPropagation()}/>
+   <img src={items[active]} alt={imageAlt(active)} style={{maxWidth:"92vw",maxHeight:"90dvh"}} onClick={e=>e.stopPropagation()}/>
    {items.length>1&&<button className="artwork-lightbox-arrow right" onClick={next} aria-label="Next photo">→</button>}
-  </div>}
+  </div>,document.body)}
  </div>;
 }

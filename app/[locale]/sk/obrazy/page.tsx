@@ -18,8 +18,8 @@ function slovakMedium(value: string) {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Originálne obrazy na predaj | PETIT.SOT STUDIO";
-  const description = "Prezrite si originálne obrazy maliarky Olgy Trikhleb. Autorská maľba, krajiny a mestské motívy z nezávislého umeleckého štúdia v Trenčíne na Slovensku.";
+  const title = "Originálne obrazy v online predaji | Olga Trikhleb";
+  const description = "Prezrite si originálne obrazy súčasnej výtvarníčky Olgy Trikhleb v online predaji. Jedinečné krajiny, morské a mestské motívy pre moderný interiér, s rozmermi, technikou, cenami a dostupnosťou diel.";
   return {
     title,
     description,
@@ -72,7 +72,7 @@ export default async function SlovakWorksPage({ searchParams }: { searchParams: 
           </div>
           <div className="archive-card-meta"><span>{work.titleSk || work.titleEn}</span><span>{work.year}</span></div>
           <p>{slovakMedium(work.medium)}</p>
-          <span className="archive-card-status">{work.available ? "Dostupný originál" : work.sold ? "Predané" : "Archív"}</span><p>{work.price > 0 ? new Intl.NumberFormat("sk-SK", { style: "currency", currency: work.currency }).format(work.price) : "Cena na vyžiadanie"}</p>
+          <span className="archive-card-status">{work.available ? "Dostupné" : work.sold ? "Predané" : "Archív"}</span><p>{work.price > 0 ? new Intl.NumberFormat("sk-SK", { style: "currency", currency: work.currency }).format(work.price) : "Cena na vyžiadanie"}</p>
         </Link>
       ))}
     </div>
@@ -86,7 +86,7 @@ export default async function SlovakWorksPage({ searchParams }: { searchParams: 
         <h1>Originálne<br /><i>obrazy.</i></h1>
         <div className="about-lead">
           <span className="about-index">PETIT.SOT / KOLEKCIA</span>
-          <p>Objavte originálne obrazy Olgy Trikhleb, nezávislej maliarky pôsobiacej v Trenčíne. Kolekcia predstavuje autorskú maľbu, krajiny, morské motívy a mestské scény. Pri každom diele nájdete informácie o technike, rozmeroch a dostupnosti.</p>
+          <p style={{ textAlign: "justify", hyphens: "auto" }}>Objavte originálne obrazy výtvarníčky Olgy Trikhleb v online predaji. Jedinečné krajiny, morské motívy a mestské scény pre moderný interiér. Pri každom diele nájdete techniku, rozmery, rok a aktuálnu dostupnosť.</p>
         </div>
       </section>
       <nav aria-label="Filtrovať diela" style={{ display: "flex", gap: 16, flexWrap: "wrap", margin: "24px 0" }}>
@@ -110,7 +110,7 @@ export default async function SlovakWorksPage({ searchParams }: { searchParams: 
       </nav>
       {available.length > 0 && <section className="works-section"><div className="works-section-heading"><span className="eyebrow">AKTUÁLNA PONUKA</span><h2>Obrazy na predaj</h2><p>Originálne diela, ktoré sú momentálne dostupné na kúpu.</p></div>{renderWorks(available)}</section>}
       {sold.length > 0 && <section className="works-section works-archive-section"><div className="works-section-heading"><span className="eyebrow">PREDANÉ</span><h2>Predané diela</h2></div>{renderWorks(sold)}</section>}
-      {archive.length > 0 && <section className="works-section works-archive-section"><div className="works-section-heading"><span className="eyebrow">ARCHÍV</span><h2>Predchádzajúce práce</h2><p>Predané a archivované diela z umeleckej tvorby Olgy Trikhleb.</p></div>{renderWorks(archive)}</section>}
+      {archive.length > 0 && <section className="works-section works-archive-section"><div className="works-section-heading"><span className="eyebrow">ARCHÍV</span><h2>Archivované diela</h2><p>Archivované diela z umeleckej tvorby Olgy Trikhleb.</p></div>{renderWorks(archive)}</section>}
       {visibleWorks.length === 0 && <section className="about-section"><div className="about-section-copy"><h2>Kolekcia sa pripravuje.</h2><p>Nové originálne obrazy budú v katalógu postupne dopĺňané.</p></div></section>}
       <section className="about-originals">
         <p className="eyebrow">OLGA TRIKHLEB · MALIARKA Z TRENČÍNA</p>
@@ -118,7 +118,7 @@ export default async function SlovakWorksPage({ searchParams }: { searchParams: 
         <div className="about-originals-bottom">
           <span>Trenčín · Slovensko</span>
           <Link className="arrow-link" href="/sk/trencin-art-studio">O štúdiu <span>↗</span></Link>
-          <Link className="arrow-link" href="/commission">Maľba na objednávku <span>↗</span></Link>
+          <Link className="arrow-link" href="/sk/commission">Maľba na objednávku <span>↗</span></Link>
         </div>
       </section>
     </main>

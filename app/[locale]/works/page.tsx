@@ -13,10 +13,10 @@ export async function generateMetadata({
   const { locale } = await params;
   const ru = locale === "ru";
   const sk = locale === "sk";
-  const title = ru ? "Купить оригинальные картины Ольги Трихлеб" : sk ? "Originálne obrazy na predaj | Olga Trikhleb" : "Original Paintings for Sale Online | Olga Trikhleb";
+  const title = ru ? "Оригинальные картины в продаже онлайн | Ольга Трихлеб" : sk ? "Originálne obrazy v online predaji | Olga Trikhleb" : "Original Paintings for Sale Online | Olga Trikhleb";
   const description = ru
-    ? "Оригинальные картины Ольги Трихлеб в продаже онлайн. Авторская живопись, пейзажи, морские и городские сюжеты, картины для интерьера. Информация о размерах, стоимости и наличии."
-    : sk ? "Prezrite si originálne obrazy súčasnej výtvarníčky Olgy Trikhleb. Objavte jedinečné krajiny, morské a mestské motívy, rozmery, techniky, ceny a dostupnosť diel." : "Browse original paintings for sale online by contemporary artist Olga Trikhleb. Discover one-of-a-kind landscape, seascape and city artwork for modern interiors, with dimensions, materials, prices and availability.";
+    ? "Смотрите оригинальные картины современной художницы Ольги Трихлеб в продаже онлайн. Уникальные пейзажи, морские и городские сюжеты для современного интерьера, с размерами, техникой, ценами и доступностью."
+    : sk ? "Prezrite si originálne obrazy súčasnej výtvarníčky Olgy Trikhleb v online predaji. Jedinečné krajiny, morské a mestské motívy pre moderný interiér, s rozmermi, technikou, cenami a dostupnosťou diel." : "Browse original paintings for sale online by contemporary artist Olga Trikhleb. Discover one-of-a-kind landscape, seascape and city artwork for modern interiors, with dimensions, materials, prices and availability.";
 
   const canonical = sk ? `${SITE_URL}/sk/obrazy` : `${SITE_URL}${ru ? "/ru" : ""}/works`;
   const works = await getWorks();
@@ -75,7 +75,7 @@ export default async function Works({
     return true;
   });
   const labels = ru
-    ? { all: "Все", available: "В продаже", sold: "Проданные", count: "работ", availableStatus: "В ПРОДАЖЕ", soldStatus: "ПРОДАНА", archiveStatus: "АРХИВ", request: "Цена по запросу" }
+    ? { all: "Все", available: "Доступные", sold: "Проданные", count: "работ", availableStatus: "ДОСТУПНА", soldStatus: "ПРОДАНА", archiveStatus: "АРХИВ", request: "Цена по запросу" }
     : sk
       ? { all: "Všetky", available: "Dostupné", sold: "Predané", count: "diel", availableStatus: "DOSTUPNÉ", soldStatus: "PREDANÉ", archiveStatus: "ARCHÍV", request: "Cena na vyžiadanie" }
       : { all: "All", available: "Available", sold: "Sold", count: "works", availableStatus: "AVAILABLE", soldStatus: "SOLD", archiveStatus: "ARCHIVE", request: "Price on request" };
@@ -98,11 +98,11 @@ export default async function Works({
       <div className="archive-mast">
         <span className="eyebrow">PETIT.SOT / {ru ? "КОЛЛЕКЦИЯ" : sk ? "KOLEKCIA" : "COLLECTION"}</span>
         <h1>{ru ? "Оригинальные картины" : sk ? "Originálne obrazy" : "Original paintings"}</h1>
-        <p>{ru ? "Оригинальные картины Ольги Трихлеб в продаже: авторская живопись, пейзажи, морские и городские сюжеты для дома и интерьера. У каждой работы указаны техника, размер, год, стоимость и доступность." : sk ? "Objavte originálne obrazy výtvarníčky Olgy Trikhleb. Prezrite si jedinečné krajiny, morské a mestské scenérie. Pri každom diele nájdete techniku, rozmery, rok a aktuálnu dostupnosť." : "Discover original paintings for sale online by artist Olga Trikhleb. Explore one-of-a-kind landscapes, seascapes and city scenes for contemporary interiors. Each artwork includes its medium, dimensions, year and current availability."}</p>
+        <p style={{ textAlign: "justify", hyphens: "auto" }}>{ru ? "Откройте для себя оригинальные картины художницы Ольги Трихлеб, представленные в продаже онлайн. Уникальные пейзажи, морские и городские сюжеты для современного интерьера. У каждой работы указаны техника, размер, год и актуальная доступность." : sk ? "Objavte originálne obrazy výtvarníčky Olgy Trikhleb v online predaji. Jedinečné krajiny, morské motívy a mestské scény pre moderný interiér. Pri každom diele nájdete techniku, rozmery, rok a aktuálnu dostupnosť." : "Discover original paintings for sale online by artist Olga Trikhleb. Explore one-of-a-kind landscapes, seascapes and city scenes for contemporary interiors. Each artwork includes its medium, dimensions, year and current availability."}</p>
       </div>
       <nav className="works-filter" aria-label={ru ? "Фильтр работ" : sk ? "Filtrovať diela" : "Filter artworks"} style={{ display: "flex", gap: 16, flexWrap: "wrap", margin: "24px 0" }}>
         {filters.map((filter) => (
-          <Link key={filter.value} href={filter.value === "all" ? (sk ? "/sk/obrazy" : "/works") : `${sk ? "/sk/obrazy" : "/works"}?status=${filter.value}`} aria-current={status === filter.value ? "page" : undefined} style={{ textDecoration: status === filter.value ? "underline" : "none", textUnderlineOffset: 5 }}>
+          <Link key={filter.value} href={filter.value === "all" ? (sk ? "/sk/obrazy" : ru ? "/ru/works" : "/works") : `${sk ? "/sk/obrazy" : ru ? "/ru/works" : "/works"}?status=${filter.value}`} aria-current={status === filter.value ? "page" : undefined} style={{ textDecoration: status === filter.value ? "underline" : "none", textUnderlineOffset: 5 }}>
             {filter.label}
           </Link>
         ))}
@@ -131,7 +131,7 @@ export default async function Works({
               ? new Intl.NumberFormat(ru ? "ru-RU" : sk ? "sk-SK" : "en-GB", { style: "currency", currency: work.currency }).format(work.price)
               : labels.request;
             return (
-              <Link className="archive-card" href={(sk ? "/sk/obrazy/" : "/works/") + work.slug} key={work.slug}>
+              <Link className="archive-card" href={(sk ? "/sk/obrazy/" : ru ? "/ru/works/" : "/works/") + work.slug} key={work.slug}>
                 <div className="archive-image art-placeholder">
                   {work.thumbnailUrl
                     ? <img src={work.thumbnailUrl} alt={work.imageAlts[ru ? "ru" : sk ? "sk" : "en"][0]} loading="lazy" decoding="async" />

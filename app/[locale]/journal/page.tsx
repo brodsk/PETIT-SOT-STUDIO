@@ -50,6 +50,35 @@ const guides = [
     en: { title: "How to Care for an Original Painting", description: "Simple, careful ways to protect paintings on canvas and paper from light, dust and environmental changes." },
     ru: { title: "Как ухаживать за оригинальной картиной", description: "Как беречь живопись на холсте и бумаге от света, пыли и перепадов окружающей среды." },
     sk: { title: "Ako sa starať o originálny obraz", description: "Jednoduché odporúčania, ako chrániť obrazy na plátne a papieri pred svetlom, prachom a zmenami prostredia." },
+  },  {
+    slug: "oil-painting-for-interior",
+    en: { title: "How to Choose an Oil Painting for Your Interior", description: "Surface, light, colour depth and sizes: what makes oil painting different in a room." },
+    ru: { title: "Как выбрать картину маслом для интерьера", description: "Фактура, свет, глубина цвета и размеры: чем живопись маслом отличается в комнате." },
+    sk: { title: "Ako vybrať olejomaľbu do interiéru", description: "Povrch, svetlo, hĺbka farieb a veľkosti: čím sa olejomaľba líši v miestnosti." },
+  },
+  {
+    slug: "painting-as-a-gift",
+    en: { title: "An Original Painting as a Gift: How to Choose Well", description: "Subject, forgiving sizes, framing and timing when choosing artwork for someone else." },
+    ru: { title: "Оригинальная картина в подарок: как выбрать удачно", description: "Сюжет, удобные размеры, оформление и сроки при выборе картины для другого человека." },
+    sk: { title: "Originálny obraz ako darček: ako dobre vybrať", description: "Motív, praktické veľkosti, rámovanie a termíny pri výbere obrazu pre niekoho iného." },
+  },
+  {
+    slug: "landscape-painting-in-modern-interior",
+    en: { title: "A Landscape Painting in a Modern Interior", description: "Horizon, natural colour and handmade texture against straight lines and plain surfaces." },
+    ru: { title: "Пейзаж маслом в современном интерьере", description: "Горизонт, природный цвет и ручная фактура рядом с прямыми линиями и гладкими поверхностями." },
+    sk: { title: "Krajinomaľba v modernom interiéri", description: "Horizont, prírodné farby a ručná štruktúra vedľa rovných línií a hladkých povrchov." },
+  },
+  {
+    slug: "painting-sizes-for-rooms",
+    en: { title: "Painting Sizes: Living Room, Bedroom and Hallway", description: "Proportions above a sofa and bed, hallway formats and testing dimensions with paper." },
+    ru: { title: "Размеры картин: гостиная, спальня и прихожая", description: "Пропорции над диваном и кроватью, форматы для прихожей и проверка размеров бумагой." },
+    sk: { title: "Veľkosti obrazov: obývačka, spálňa a predsieň", description: "Proporcie nad pohovkou a posteľou, formáty do predsiene a skúška rozmerov papierom." },
+  },
+  {
+    slug: "commission-painting-from-a-photo",
+    en: { title: "Commissioning a Painting from a Photo", description: "References, size and medium, interpretation instead of copying, timing and delivery." },
+    ru: { title: "Картина на заказ по фотографии: как проходит процесс", description: "Референсы, размер и техника, интерпретация вместо копии, сроки и доставка." },
+    sk: { title: "Obraz na objednávku podľa fotografie", description: "Referencie, veľkosť a technika, interpretácia namiesto kópie, termíny a doprava." },
   },
 ];
 
@@ -64,6 +93,11 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
     "how-to-choose-an-original-painting": ["meadow", "evening", "sunset"],
     "original-art-vs-print": ["rain", "angel", "mallorca"],
     "how-to-care-for-an-original-painting": ["road", "road-in-the-fog", "tuman"],
+    "oil-painting-for-interior": ["meadow", "evening", "rain"],
+    "painting-as-a-gift": ["sunset", "anthuriums", "angel"],
+    "landscape-painting-in-modern-interior": ["meadow", "tuman", "road"],
+    "painting-sizes-for-rooms": ["rain", "nice", "evening"],
+    "commission-painting-from-a-photo": ["sunset", "road", "nice"],
   };
   const imageFor = (slug: string) => {
     const preferred = preferredImages[slug] || [];
@@ -92,7 +126,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
           {guides.map((guide, index) => {
             const item = ru ? guide.ru : sk ? guide.sk : guide.en;
             return (
-              <Link className="archive-card" href={`/journal/${guide.slug}`} key={guide.slug}>
+              <Link className="archive-card" href={`${ru ? "/ru" : sk ? "/sk" : ""}/journal/${guide.slug}`} key={guide.slug}>
                 <div className="archive-image journal-card-image">
                   {imageFor(guide.slug) ? <img src={imageFor(guide.slug)!.src} alt={imageFor(guide.slug)!.alt} loading="lazy" decoding="async" /> : <div className="journal-image-fallback"><span>{String(index + 1).padStart(2, "0")}</span><small>{ru ? "РУКОВОДСТВО" : sk ? "SPRIEVODCA" : "GUIDE"}</small></div>}
                 </div>
@@ -108,8 +142,8 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
         <p className="about-originals-statement">{ru ? "Оригинальная живопись Ольги Трихлеб." : sk ? "Originálne obrazy Olgy Trikhleb." : "Original paintings by Olga Trikhleb."}</p>
         <div className="about-originals-bottom">
           <span>{ru ? "Независимая художественная студия" : sk ? "Nezávislé umelecké štúdio" : "Independent art studio"}</span>
-          <Link className="arrow-link" href="/works">{ru ? "Открыть каталог" : sk ? "Pozrieť kolekciu" : "Explore the collection"} <span>↗</span></Link>
-          <Link className="arrow-link" href="/commission">{ru ? "Заказать картину" : sk ? "Objednať obraz" : "Commission a painting"} <span>↗</span></Link>
+          <Link className="arrow-link" href={ru ? "/ru/works" : sk ? "/sk/obrazy" : "/works"}>{ru ? "Открыть каталог" : sk ? "Pozrieť kolekciu" : "Explore the collection"} <span>↗</span></Link>
+          <Link className="arrow-link" href={ru ? "/ru/commission" : sk ? "/sk/malba-na-objednavku" : "/commission"}>{ru ? "Заказать картину" : sk ? "Objednať obraz" : "Commission a painting"} <span>↗</span></Link>
         </div>
       </section>
     </main>

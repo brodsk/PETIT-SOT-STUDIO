@@ -11,6 +11,11 @@ const ARTICLE_IMAGE_PREFERENCES: Record<string, string[]> = {
   "how-to-choose-an-original-painting": ["meadow", "evening", "sunset"],
   "original-art-vs-print": ["rain", "angel", "mallorca"],
   "how-to-care-for-an-original-painting": ["road", "road-in-the-fog", "tuman"],
+  "oil-painting-for-interior": ["meadow", "evening", "rain"],
+  "painting-as-a-gift": ["sunset", "anthuriums", "angel"],
+  "landscape-painting-in-modern-interior": ["meadow", "tuman", "road"],
+  "painting-sizes-for-rooms": ["rain", "nice", "evening"],
+  "commission-painting-from-a-photo": ["sunset", "road", "nice"],
 };
 
 async function getArticleImage(slug: string) {
@@ -24,7 +29,7 @@ async function getArticleImage(slug: string) {
 
 type Section = { heading: string; paragraphs: string[]; bullets?: string[] };
 type LocalArticle = { title: string; description: string; intro: string; sections: Section[]; takeaway: string };
-type Article = { slug: string; en: LocalArticle; ru: LocalArticle; sk?: LocalArticle; related: { slug: string; en: string; ru: string; sk?: string }[] };
+type Article = { slug: string; published?: string; en: LocalArticle; ru: LocalArticle; sk?: LocalArticle; related: { slug: string; en: string; ru: string; sk?: string }[] };
 
 const articles: Article[] = [
   {
@@ -100,7 +105,7 @@ const articles: Article[] = [
         { heading: "Определите, что важно именно вам", paragraphs: ["Выбирайте оригинал, если цените уникальный физический объект, настоящие мазки художника и владение конкретной работой. Принт подойдёт, если вам нужна репродукция, другой ценовой диапазон или несколько копий. Ни один вариант не является универсально лучшим — важна честная информация о товаре."] },
         { heading: "Что уточнить перед покупкой", paragraphs: ["Проверьте, указано ли, что это оригинальная картина или принт, сверьте размеры и материалы, уточните наличие рамы, условия доставки и возврата. Если описание оставляет вопросы, лучше связаться с продавцом до оплаты."] },
       ],
-      takeaway: "Hlavný rozdiel je jednoduchý: originál je jedinečné fyzické umelecké dielo, zatiaľ čo print je tlačenou reprodukciou obrazu.",
+      takeaway: "Главный вывод прост: оригинал — уникальное физическое произведение, а принт — печатная репродукция изображения.",
     },
     sk: {
       title: "Originálny obraz alebo art print: aký je medzi nimi rozdiel?",
@@ -147,7 +152,7 @@ const articles: Article[] = [
         { heading: "Особенно берегите работы на бумаге", paragraphs: ["Акварель и другие произведения на бумаге чувствительны к влаге и прикосновениям. Можно рассмотреть профессиональное оформление с подходящими архивными материалами и стеклом, при этом работа не должна соприкасаться со стеклом. Держите бумагу вдали от сырости и сильного света."] },
         { heading: "Не чистите и не реставрируйте самостоятельно", paragraphs: ["Не наносите самостоятельно лак, клей, полироль или материалы для подкрашивания. Масляная живопись может требовать особого подхода в зависимости от возраста и состояния. При пятнах, осыпании краски, плесени или повреждении основы обратитесь к квалифицированному реставратору."] },
       ],
-      takeaway: "Ak si nie ste istí, ničím neexperimentujte: chráňte obraz pred nevhodnými podmienkami a pred čistením sa poraďte s reštaurátorom.",
+      takeaway: "Если сомневаетесь, ничего не предпринимайте: защитите картину от неподходящих условий и перед чисткой посоветуйтесь с реставратором.",
     },
     sk: {
       title: "Ako sa starať o originálny obraz",
@@ -194,7 +199,7 @@ const articles: Article[] = [
         { heading: "Сначала проверьте размер", paragraphs: ["Вырежьте бумажный шаблон по размеру картины и временно закрепите его малярной лентой. Посмотрите на него с разных точек комнаты и поживите с такой разметкой хотя бы день, прежде чем сверлить стену."] },
         { heading: "Оставьте работе пространство", paragraphs: ["Одна картина часто лучше смотрится, когда вокруг неё достаточно свободного места. Если вы составляете группу из нескольких работ, планируйте их как единую композицию и заранее определите расстояния между ними."] },
       ],
-      takeaway: "Správne umiestnenie prirodzene prepojí obraz s miestnosťou: vopred si overte výšku, mierku a priestor okolo diela.",
+      takeaway: "Правильное размещение естественно связывает картину с комнатой: заранее проверьте высоту, масштаб и пространство вокруг работы.",
     },
     sk: {
       title: "Ako zavesiť obraz: výška, priestor a umiestnenie",
@@ -241,7 +246,7 @@ const articles: Article[] = [
         { heading: "Согласуйте этапы и сроки", paragraphs: ["До подтверждения заказа убедитесь, что вам понятны предложение, стоимость, этапы оплаты и ориентировочное время создания. Ручная работа требует времени, а сушка и финальная обработка могут влиять на сроки."] },
         { heading: "Оставьте место авторскому взгляду", paragraphs: ["Лучшие заказы сочетают ясное техническое задание и доверие. Объясните, что для вас принципиально, задайте вопросы заранее и позвольте художнику создать цельную оригинальную работу, а не механическую копию референса."] },
       ],
-      takeaway: "Dobrá objednávka sa začína jasnou predstavou, dohodnutými rozmermi a očakávaniami a zároveň priestorom na vznik samostatného autorského diela.",
+      takeaway: "Хороший заказ начинается с ясной идеи, согласованных размеров и ожиданий и пространства для создания самостоятельной авторской работы.",
     },
     sk: {
       title: "Ako si objednať originálny obraz",
@@ -262,6 +267,696 @@ const articles: Article[] = [
       { slug: "Angel", en: "Angel — original artwork", ru: "Angel — оригинальная работа" },
     ],
   },
+{
+  "slug": "oil-painting-for-interior",
+  "published": "2026-12-28",
+  "en": {
+    "title": "How to Choose an Oil Painting for Your Interior",
+    "description": "What makes oil painting different in a room: surface, light, colour depth, suitable sizes and how to place an original oil painting at home.",
+    "intro": "Oil is one of the oldest painting techniques, and it still behaves differently from a print or a flat poster. An oil painting has a physical surface: layers of paint, visible brushwork and colours that shift slightly as the light in the room changes. That is exactly what to take into account when choosing one for your interior.",
+    "sections": [
+      {
+        "heading": "Look at the surface, not only the image",
+        "paragraphs": [
+          "In an oil painting the image and the surface are inseparable. Thick strokes catch the light, thin glazes let lower layers glow through, and the same landscape can look calm in the morning and warmer in the evening. If you can, look at close-up photographs of the work, not only a full view, so you can judge the texture you will live with."
+        ]
+      },
+      {
+        "heading": "Colour depth and changing light",
+        "paragraphs": [
+          "Oil colours are known for their depth, especially in dark greens, deep blues and warm earth tones. Before choosing, think about the light in the room: a north-facing wall gives even, cool light, while evening lamps make warm subjects glow. Avoid a place where strong direct sunlight falls on the painting for hours, as it can gradually affect any artwork."
+        ]
+      },
+      {
+        "heading": "Size: small originals work too",
+        "paragraphs": [
+          "An oil painting does not have to be large to hold a wall. A compact work of around 18 × 24 cm suits a hallway, a reading corner or a group of several small paintings. A canvas of 30 × 40 cm or 40 × 50 cm can carry a wall above a console or a sofa on its own. Measure the wall first and mark the outline with paper before deciding."
+        ]
+      },
+      {
+        "heading": "Canvas, paper and framing",
+        "paragraphs": [
+          "Check what the painting is made on. Oil on canvas is the classic combination and usually needs no glass. Works on paper, including watercolour and acrylic, are better protected behind glass in a frame. Always check the listing for the medium, the support, the exact dimensions and whether a frame is included."
+        ]
+      },
+      {
+        "heading": "Living with an original",
+        "paragraphs": [
+          "An original oil painting is a single physical object: no second copy will have exactly the same strokes. Give it a little clear space on the wall, keep it away from radiators and damp, and dust it only gently and rarely. In return, it keeps changing with the light of your home for years."
+        ]
+      }
+    ],
+    "takeaway": "Choose an oil painting by its surface and light as much as by its subject, and it will feel like part of the room rather than decoration on it."
+  },
+  "ru": {
+    "title": "Как выбрать картину маслом для интерьера",
+    "description": "Чем живопись маслом отличается в интерьере: фактура, свет, глубина цвета, подходящие размеры и размещение оригинальной картины дома.",
+    "intro": "Масло — одна из старейших живописных техник, и в комнате оно ведёт себя иначе, чем принт или плоский постер. У картины маслом есть физическая поверхность: слои краски, видимые мазки и цвета, которые слегка меняются вместе со светом. Именно это стоит учитывать при выборе.",
+    "sections": [
+      {
+        "heading": "Смотрите на поверхность, а не только на изображение",
+        "paragraphs": [
+          "В живописи маслом изображение и поверхность неразделимы. Густые мазки ловят свет, тонкие лессировки пропускают нижние слои, и один и тот же пейзаж утром выглядит спокойным, а вечером — теплее. Если есть возможность, посмотрите фотографии работы крупным планом, а не только общий вид: так понятнее фактура, с которой вы будете жить."
+        ]
+      },
+      {
+        "heading": "Глубина цвета и меняющийся свет",
+        "paragraphs": [
+          "Масляные краски ценят за глубину цвета, особенно тёмно-зелёные, глубокие синие и тёплые земляные оттенки. Перед выбором подумайте об освещении комнаты: северная стена даёт ровный холодный свет, а вечерние лампы усиливают тёплые сюжеты. Избегайте места, где на картину часами падает прямой солнечный свет: он постепенно вредит любой работе."
+        ]
+      },
+      {
+        "heading": "Размер: небольшие оригиналы тоже работают",
+        "paragraphs": [
+          "Картина маслом не обязана быть большой, чтобы держать стену. Компактная работа около 18 × 24 см подойдёт для прихожей, уголка для чтения или группы из нескольких небольших картин. Холст 30 × 40 или 40 × 50 см может самостоятельно занять стену над консолью или диваном. Сначала измерьте стену и обозначьте контур бумагой."
+        ]
+      },
+      {
+        "heading": "Холст, бумага и оформление",
+        "paragraphs": [
+          "Проверяйте, на чём написана работа. Масло на холсте — классическое сочетание, стеклу оно обычно не нужно. Работы на бумаге, включая акварель и акрил, лучше защищать стеклом в раме. В описании всегда уточняйте технику, основу, точные размеры и входит ли рама в стоимость."
+        ]
+      },
+      {
+        "heading": "Жизнь с оригиналом",
+        "paragraphs": [
+          "Оригинальная картина маслом существует в единственном экземпляре: ни одна копия не повторит те же мазки. Оставьте вокруг неё немного свободного пространства, держите подальше от батарей и сырости, пыль убирайте редко и очень бережно. В ответ картина годами будет меняться вместе со светом вашего дома."
+        ]
+      }
+    ],
+    "takeaway": "Выбирайте картину маслом по фактуре и свету не меньше, чем по сюжету, и она станет частью комнаты, а не просто украшением на стене."
+  },
+  "sk": {
+    "title": "Ako vybrať olejomaľbu do interiéru",
+    "description": "Čím sa olejomaľba líši v miestnosti: povrch, svetlo, hĺbka farieb, vhodné rozmery a umiestnenie originálneho obrazu doma.",
+    "intro": "Olej je jednou z najstarších maliarskych techník a v miestnosti sa správa inak než print alebo plochý plagát. Olejomaľba má fyzický povrch: vrstvy farby, viditeľné ťahy štetca a farby, ktoré sa jemne menia spolu so svetlom. Práve to treba pri výbere zohľadniť.",
+    "sections": [
+      {
+        "heading": "Pozerajte na povrch, nielen na motív",
+        "paragraphs": [
+          "Pri olejomaľbe sa motív a povrch nedajú oddeliť. Husté ťahy zachytávajú svetlo, tenké lazúry prepúšťajú spodné vrstvy a tá istá krajina pôsobí ráno pokojne a večer teplejšie. Ak je to možné, pozrite si aj detailné fotografie diela, nielen celkový pohľad, aby ste posúdili štruktúru, s ktorou budete žiť."
+        ]
+      },
+      {
+        "heading": "Hĺbka farieb a meniace sa svetlo",
+        "paragraphs": [
+          "Olejové farby sú známe hĺbkou, najmä tmavozelené, hlboké modré a teplé zemité odtiene. Pred výberom premyslite osvetlenie miestnosti: severná stena dáva rovnomerné chladné svetlo, večerné lampy zvýraznia teplé motívy. Vyhnite sa miestu, kam na obraz celé hodiny dopadá priame slnko, pretože časom škodí každému dielu."
+        ]
+      },
+      {
+        "heading": "Veľkosť: aj menšie originály fungujú",
+        "paragraphs": [
+          "Olejomaľba nemusí byť veľká, aby udržala stenu. Kompaktné dielo okolo 18 × 24 cm sa hodí do predsiene, čitateľského kúta alebo skupiny menších obrazov. Plátno 30 × 40 či 40 × 50 cm môže samo obsadiť stenu nad komodou alebo pohovkou. Najprv si stenu zmerajte a obrys si vyznačte papierom."
+        ]
+      },
+      {
+        "heading": "Plátno, papier a rámovanie",
+        "paragraphs": [
+          "Overte si, na čom je dielo namaľované. Olej na plátne je klasická kombinácia a zvyčajne nepotrebuje sklo. Diela na papieri vrátane akvarelu a akrylu je lepšie chrániť sklom v ráme. V popise si vždy skontrolujte techniku, podklad, presné rozmery a to, či je rám súčasťou ceny."
+        ]
+      },
+      {
+        "heading": "Život s originálom",
+        "paragraphs": [
+          "Originálna olejomaľba existuje v jedinom exemplári: žiadna kópia nezopakuje tie isté ťahy. Nechajte okolo nej trochu voľného priestoru, držte ju ďalej od radiátorov a vlhkosti a prach odstraňujte zriedka a veľmi jemne. Na oplátku sa bude roky meniť spolu so svetlom vášho domova."
+        ]
+      }
+    ],
+    "takeaway": "Vyberajte olejomaľbu podľa povrchu a svetla rovnako ako podľa motívu a stane sa súčasťou miestnosti, nie len dekoráciou na stene."
+  },
+  "related": [
+    {
+      "slug": "meadow",
+      "en": "Meadow — oil on canvas",
+      "ru": "Meadow — масло на холсте",
+      "sk": "Meadow — olej na plátne"
+    },
+    {
+      "slug": "evening",
+      "en": "Evening — oil on canvas",
+      "ru": "Evening — масло на холсте",
+      "sk": "Evening — olej na plátne"
+    },
+    {
+      "slug": "rain",
+      "en": "Rain in the City — oil on canvas",
+      "ru": "Rain in the City — масло на холсте",
+      "sk": "Rain in the City — olej na plátne"
+    }
+  ]
+},
+{
+  "slug": "painting-as-a-gift",
+  "published": "2026-12-28",
+  "en": {
+    "title": "An Original Painting as a Gift: How to Choose Well",
+    "description": "How to choose an original painting as a gift: subject, size, occasion, framing and what to check before ordering artwork for someone else.",
+    "intro": "An original painting is a gift that stays in someone's home for years, which makes it both memorable and a little risky to choose. The good news: a few practical checks make the choice much safer, even if you do not know the recipient's interior in detail.",
+    "sections": [
+      {
+        "heading": "Start from the person, not the room",
+        "paragraphs": [
+          "Think about places, seasons or moods the person loves: the sea, mountains, a quiet village evening, flowers, a city in the rain. A subject connected to a memory or a shared trip usually matters more than matching a sofa colour you have never seen."
+        ]
+      },
+      {
+        "heading": "Choose a forgiving size",
+        "paragraphs": [
+          "For a gift, a compact original is often the safest format. A work around 18 × 24 cm or 21 × 29.7 cm fits a hallway, a desk wall or a shelf and can join a group of pictures later. Larger canvases need a known wall; choose them only if you are sure about the space."
+        ]
+      },
+      {
+        "heading": "Original, print or commission",
+        "paragraphs": [
+          "An original is a one-of-a-kind object and carries the strongest sense of occasion. A print is lighter on the budget and easier to replace. A commissioned painting can reflect a personal subject, but it needs time, so plan it well before the date. Whatever you choose, check the medium, dimensions and whether framing is included."
+        ]
+      },
+      {
+        "heading": "Framing and presentation",
+        "paragraphs": [
+          "A ready-to-hang work is easier to give. If the painting is unframed, say so in the card and consider adding a simple frame in a neutral colour. Works on paper are usually presented behind glass; oil on canvas is often hung without glass."
+        ]
+      },
+      {
+        "heading": "Timing and delivery",
+        "paragraphs": [
+          "Order early enough for packing and shipping, especially before holidays. Check the stated dispatch time and delivery estimates for the recipient's country, and keep the confirmation and tracking details. If the gift is a surprise, make sure the parcel will not arrive while the recipient is away."
+        ]
+      }
+    ],
+    "takeaway": "A painting chosen for the person, in a forgiving size and ordered in good time, is one of the few gifts that becomes part of a home."
+  },
+  "ru": {
+    "title": "Оригинальная картина в подарок: как выбрать удачно",
+    "description": "Как выбрать оригинальную картину в подарок: сюжет, размер, повод, оформление и что проверить перед заказом живописи для другого человека.",
+    "intro": "Оригинальная картина — подарок, который остаётся в доме на годы, поэтому он и запоминается, и немного рискован в выборе. Хорошая новость: несколько практических проверок заметно снижают риск, даже если вы не знаете интерьер получателя в деталях.",
+    "sections": [
+      {
+        "heading": "Начните с человека, а не с комнаты",
+        "paragraphs": [
+          "Подумайте о местах, временах года и настроениях, которые любит этот человек: море, горы, тихий деревенский вечер, цветы, город под дождём. Сюжет, связанный с воспоминанием или совместной поездкой, обычно важнее, чем попадание в цвет дивана, которого вы не видели."
+        ]
+      },
+      {
+        "heading": "Выберите удобный размер",
+        "paragraphs": [
+          "Для подарка компактный оригинал часто самый безопасный формат. Работа около 18 × 24 или 21 × 29,7 см поместится в прихожей, над рабочим столом или на полке и позже может войти в группу картин. Крупные холсты требуют известной стены: выбирайте их, только если уверены в пространстве."
+        ]
+      },
+      {
+        "heading": "Оригинал, принт или заказ",
+        "paragraphs": [
+          "Оригинал существует в единственном экземпляре и сильнее всего передаёт торжественность повода. Принт легче по бюджету и проще заменяется. Картина на заказ может отразить личный сюжет, но требует времени, поэтому планируйте её задолго до даты. Что бы вы ни выбрали, проверьте технику, размеры и наличие рамы."
+        ]
+      },
+      {
+        "heading": "Оформление и подача",
+        "paragraphs": [
+          "Работу, готовую к развеске, дарить проще. Если картина без рамы, честно напишите об этом в открытке и подумайте о простой раме нейтрального цвета. Работы на бумаге обычно оформляют под стекло, масло на холсте часто вешают без стекла."
+        ]
+      },
+      {
+        "heading": "Сроки и доставка",
+        "paragraphs": [
+          "Заказывайте заранее с учётом упаковки и пересылки, особенно перед праздниками. Проверьте заявленные сроки отправки и доставки в страну получателя и сохраните подтверждение и трек-номер. Если подарок — сюрприз, убедитесь, что посылка не придёт, пока получателя нет дома."
+        ]
+      }
+    ],
+    "takeaway": "Картина, выбранная для человека, в удобном размере и заказанная вовремя, — один из немногих подарков, который становится частью дома."
+  },
+  "sk": {
+    "title": "Originálny obraz ako darček: ako dobre vybrať",
+    "description": "Ako vybrať originálny obraz ako darček: motív, veľkosť, príležitosť, rámovanie a čo skontrolovať pred objednávkou pre niekoho iného.",
+    "intro": "Originálny obraz je darček, ktorý zostáva v domácnosti celé roky, preto je zapamätateľný, ale aj trochu riskantný na výber. Dobrá správa je, že niekoľko praktických kontrol riziko výrazne zníži, aj keď interiér obdarovaného nepoznáte do detailov.",
+    "sections": [
+      {
+        "heading": "Začnite človekom, nie miestnosťou",
+        "paragraphs": [
+          "Premyslite si miesta, ročné obdobia a nálady, ktoré má daný človek rád: more, hory, tichý dedinský večer, kvety, mesto v daždi. Motív spojený so spomienkou alebo spoločným výletom zvyčajne znamená viac než trafenie farby pohovky, ktorú ste nikdy nevideli."
+        ]
+      },
+      {
+        "heading": "Vyberte praktickú veľkosť",
+        "paragraphs": [
+          "Na darček je kompaktný originál často najbezpečnejším formátom. Dielo okolo 18 × 24 alebo 21 × 29,7 cm sa zmestí do predsiene, nad pracovný stôl či na policu a neskôr môže byť súčasťou skupiny obrazov. Veľké plátna potrebujú známu stenu; vyberajte ich len vtedy, keď si ste priestorom istí."
+        ]
+      },
+      {
+        "heading": "Originál, print alebo objednávka",
+        "paragraphs": [
+          "Originál existuje v jedinom exemplári a najsilnejšie vyjadruje výnimočnosť príležitosti. Print je šetrnejší k rozpočtu a ľahšie sa nahrádza. Obraz na objednávku môže zachytiť osobný motív, ale potrebuje čas, preto ho plánujte dlho pred termínom. Nech si vyberiete čokoľvek, skontrolujte techniku, rozmery a rám."
+        ]
+      },
+      {
+        "heading": "Rámovanie a prezentácia",
+        "paragraphs": [
+          "Dielo pripravené na zavesenie sa daruje ľahšie. Ak je obraz bez rámu, úprimne to napíšte do priania a zvážte jednoduchý rám v neutrálnej farbe. Diela na papieri sa zvyčajne rámujú pod sklo, olej na plátne sa často vešia bez skla."
+        ]
+      },
+      {
+        "heading": "Termíny a doprava",
+        "paragraphs": [
+          "Objednávajte včas s ohľadom na balenie a prepravu, najmä pred sviatkami. Skontrolujte uvedené lehoty odoslania a doručenia do krajiny obdarovaného a uložte si potvrdenie aj sledovacie číslo. Ak má byť darček prekvapením, uistite sa, že balík nepríde, kým je obdarovaný preč."
+        ]
+      }
+    ],
+    "takeaway": "Obraz vybraný pre konkrétneho človeka, v praktickej veľkosti a objednaný včas patrí k darčekom, ktoré sa stanú súčasťou domova."
+  },
+  "related": [
+    {
+      "slug": "sunset",
+      "en": "Sunset in the Village — oil on canvas",
+      "ru": "Sunset in the Village — масло на холсте",
+      "sk": "Sunset in the Village — olej na plátne"
+    },
+    {
+      "slug": "anthuriums",
+      "en": "Pink Anthuriums — acrylic on paper",
+      "ru": "Pink Anthuriums — акрил на бумаге",
+      "sk": "Pink Anthuriums — akryl na papieri"
+    },
+    {
+      "slug": "angel",
+      "en": "Angel — round original painting",
+      "ru": "Angel — круглая оригинальная картина",
+      "sk": "Angel — okrúhly originálny obraz"
+    }
+  ]
+},
+{
+  "slug": "landscape-painting-in-modern-interior",
+  "published": "2026-12-28",
+  "en": {
+    "title": "A Landscape Painting in a Modern Interior",
+    "description": "Why landscape paintings work in modern interiors: calm horizons, natural colour, placement above furniture and pairing with minimalist rooms.",
+    "intro": "Modern interiors are often built from straight lines, plain surfaces and a restrained palette. A landscape painting brings the opposite qualities into the room: depth, weather, distance and a horizon. That contrast is exactly why landscapes sit so comfortably in contemporary spaces.",
+    "sections": [
+      {
+        "heading": "A horizon calms a room",
+        "paragraphs": [
+          "A landscape gives the eye somewhere to travel. Even a small painting with fields, fog or a road creates a sense of distance on a flat wall. In a room full of screens and sharp furniture edges, that quiet depth can change how the space feels at the end of the day."
+        ]
+      },
+      {
+        "heading": "Natural colour without matching everything",
+        "paragraphs": [
+          "Landscapes carry greens, earth tones, grey skies and warm sunset light. These colours tend to sit well with wood, linen, stone and white walls, and they do not need to repeat the exact shade of a sofa. One warm accent in the painting is often enough to connect it to the room."
+        ]
+      },
+      {
+        "heading": "Where a landscape works best",
+        "paragraphs": [
+          "Above a sofa or console, a horizontal landscape echoes the furniture line. In a hallway, a vertical work with a road or trees leads the eye forward. In a bedroom, quieter subjects such as fog, meadow or evening light are easier to live with than dramatic scenes. Keep the centre of the painting near eye level and leave clear space around it."
+        ]
+      },
+      {
+        "heading": "Small landscapes and groups",
+        "paragraphs": [
+          "Several small landscapes can work as one composition: a meadow, an evening sky and a road in fog, hung with even gaps. Grouping lets you build a larger presence on the wall from compact originals and makes it easy to add another work later."
+        ]
+      },
+      {
+        "heading": "Original texture in a smooth interior",
+        "paragraphs": [
+          "Modern rooms have many smooth surfaces: glass, laminate, painted walls. The brushwork of an original oil painting adds a handmade texture that prints cannot imitate. Look at the work from the distance you will usually see it, and also up close, where the surface becomes part of the pleasure."
+        ]
+      }
+    ],
+    "takeaway": "A landscape painting brings horizon, weather and handmade texture into a modern interior, and it does not need to match anything exactly to belong there."
+  },
+  "ru": {
+    "title": "Пейзаж маслом в современном интерьере",
+    "description": "Почему пейзажи подходят современным интерьерам: спокойный горизонт, природный цвет, размещение над мебелью и сочетание с минимализмом.",
+    "intro": "Современные интерьеры часто построены на прямых линиях, гладких поверхностях и сдержанной палитре. Пейзаж приносит в комнату противоположное: глубину, погоду, даль и горизонт. Именно поэтому пейзажи так спокойно чувствуют себя в современных пространствах.",
+    "sections": [
+      {
+        "heading": "Горизонт успокаивает комнату",
+        "paragraphs": [
+          "Пейзаж даёт глазу, куда путешествовать. Даже небольшая картина с полями, туманом или дорогой создаёт ощущение дали на плоской стене. В комнате, полной экранов и острых углов мебели, эта тихая глубина меняет ощущение пространства в конце дня."
+        ]
+      },
+      {
+        "heading": "Природный цвет без точного совпадения",
+        "paragraphs": [
+          "В пейзажах живут зелень, земляные оттенки, серое небо и тёплый закатный свет. Эти цвета хорошо сочетаются с деревом, льном, камнем и белыми стенами и не обязаны повторять точный оттенок дивана. Часто одного тёплого акцента в картине достаточно, чтобы связать её с комнатой."
+        ]
+      },
+      {
+        "heading": "Где пейзаж работает лучше всего",
+        "paragraphs": [
+          "Над диваном или консолью горизонтальный пейзаж повторяет линию мебели. В прихожей вертикальная работа с дорогой или деревьями ведёт взгляд вперёд. В спальне спокойные сюжеты — туман, луг, вечерний свет — легче воспринимаются, чем драматичные сцены. Центр картины держите примерно на уровне глаз и оставляйте вокруг свободное пространство."
+        ]
+      },
+      {
+        "heading": "Небольшие пейзажи и группы",
+        "paragraphs": [
+          "Несколько небольших пейзажей могут работать как единая композиция: луг, вечернее небо и дорога в тумане, развешенные с ровными промежутками. Группа позволяет собрать заметное присутствие на стене из компактных оригиналов и легко добавить ещё одну работу позже."
+        ]
+      },
+      {
+        "heading": "Фактура оригинала в гладком интерьере",
+        "paragraphs": [
+          "В современных комнатах много гладких поверхностей: стекло, ламинат, крашеные стены. Мазки оригинальной живописи маслом добавляют ручную фактуру, которую принт не повторит. Посмотрите на работу с обычной дистанции и вблизи, где поверхность становится частью удовольствия."
+        ]
+      }
+    ],
+    "takeaway": "Пейзаж приносит в современный интерьер горизонт, погоду и ручную фактуру, и ему не нужно точно совпадать с чем-либо, чтобы быть на своём месте."
+  },
+  "sk": {
+    "title": "Krajinomaľba v modernom interiéri",
+    "description": "Prečo krajiny fungujú v moderných interiéroch: pokojný horizont, prírodné farby, umiestnenie nad nábytkom a spojenie s minimalizmom.",
+    "intro": "Moderné interiéry sú často postavené na rovných líniách, hladkých povrchoch a zdržanlivej palete. Krajinomaľba prináša do miestnosti opak: hĺbku, počasie, diaľku a horizont. Práve preto sa krajiny v súčasných priestoroch cítia tak prirodzene.",
+    "sections": [
+      {
+        "heading": "Horizont miestnosť upokojuje",
+        "paragraphs": [
+          "Krajina dáva oku kam cestovať. Aj menší obraz s poľami, hmlou alebo cestou vytvára na plochej stene pocit diaľky. V miestnosti plnej obrazoviek a ostrých hrán nábytku táto tichá hĺbka mení pocit z priestoru na konci dňa."
+        ]
+      },
+      {
+        "heading": "Prírodné farby bez presného ladenia",
+        "paragraphs": [
+          "V krajinách žijú zelené tóny, zemité odtiene, sivá obloha a teplé svetlo západu slnka. Tieto farby dobre ladia s drevom, ľanom, kameňom a bielymi stenami a nemusia opakovať presný odtieň pohovky. Často stačí jeden teplý akcent v obraze, aby ho spojil s miestnosťou."
+        ]
+      },
+      {
+        "heading": "Kde krajina funguje najlepšie",
+        "paragraphs": [
+          "Nad pohovkou alebo komodou horizontálna krajina opakuje líniu nábytku. V predsieni vedie vertikálne dielo s cestou alebo stromami pohľad dopredu. V spálni sa pokojnejšie motívy — hmla, lúka, večerné svetlo — znášajú ľahšie než dramatické scény. Stred obrazu držte približne vo výške očí a nechajte okolo voľný priestor."
+        ]
+      },
+      {
+        "heading": "Menšie krajiny a skupiny",
+        "paragraphs": [
+          "Niekoľko menších krajín môže fungovať ako jedna kompozícia: lúka, večerná obloha a cesta v hmle zavesené s rovnomernými medzerami. Skupina umožní vytvoriť výraznú prítomnosť na stene z kompaktných originálov a neskôr ľahko pridať ďalšie dielo."
+        ]
+      },
+      {
+        "heading": "Štruktúra originálu v hladkom interiéri",
+        "paragraphs": [
+          "V moderných miestnostiach je veľa hladkých povrchov: sklo, laminát, maľované steny. Ťahy originálnej olejomaľby pridávajú ručnú štruktúru, ktorú print nenapodobní. Pozrite sa na dielo z obvyklej vzdialenosti aj zblízka, kde sa povrch stáva súčasťou zážitku."
+        ]
+      }
+    ],
+    "takeaway": "Krajinomaľba prináša do moderného interiéru horizont, počasie a ručnú štruktúru a nemusí presne ladiť s ničím, aby tam patrila."
+  },
+  "related": [
+    {
+      "slug": "meadow",
+      "en": "Meadow — landscape painting",
+      "ru": "Meadow — пейзаж",
+      "sk": "Meadow — krajina"
+    },
+    {
+      "slug": "tuman",
+      "en": "Fog — landscape painting",
+      "ru": "Fog — пейзаж",
+      "sk": "Fog — krajina"
+    },
+    {
+      "slug": "road",
+      "en": "Road — landscape painting",
+      "ru": "Road — пейзаж",
+      "sk": "Road — krajina"
+    }
+  ]
+},
+{
+  "slug": "painting-sizes-for-rooms",
+  "published": "2026-12-28",
+  "en": {
+    "title": "Painting Sizes: Choosing for a Living Room, Bedroom and Hallway",
+    "description": "A practical guide to painting sizes by room: proportions above a sofa and bed, hallway formats, small originals and how to test dimensions on the wall.",
+    "intro": "Size is the most common reason a painting feels wrong in a room, even when the subject is loved. The good news is that proportions are easy to test before buying, and small originals have more good places in a home than most people expect.",
+    "sections": [
+      {
+        "heading": "Measure the wall, then the furniture",
+        "paragraphs": [
+          "Start with the free wall area, then compare it with the furniture below. A painting above a sofa usually looks balanced when it is noticeably narrower than the sofa, with clear space on both sides. Above a bed or console the same logic applies: the work should relate to the furniture, not stretch edge to edge."
+        ]
+      },
+      {
+        "heading": "Living room",
+        "paragraphs": [
+          "Above a sofa, a canvas around 40 × 50 cm can hold the wall in a compact room, while wider walls may take a horizontal work or a group of smaller paintings. If the sofa is long, consider two or three compact originals with even gaps instead of one oversized piece."
+        ]
+      },
+      {
+        "heading": "Bedroom",
+        "paragraphs": [
+          "In a bedroom, calmer subjects and moderate sizes usually work best. A painting of 30 × 40 cm above the bed or on the opposite wall is easy to live with. Keep the bottom edge comfortably above pillows and headboards so the work does not feel crowded."
+        ]
+      },
+      {
+        "heading": "Hallway and small walls",
+        "paragraphs": [
+          "Hallways suit vertical formats and compact originals: 18 × 24 cm or 21 × 29.7 cm works fit narrow walls, the end of a corridor or the space beside a door. A small painting seen up close every day can be more memorable than a large one seen from far away."
+        ]
+      },
+      {
+        "heading": "Test before you buy",
+        "paragraphs": [
+          "Cut paper to the exact size, tape it to the wall and live with the outline for a day. Check it standing, sitting and from the doorway. Remember to include the frame in the final dimensions if the work will be framed."
+        ]
+      }
+    ],
+    "takeaway": "Measure the wall, relate the painting to the furniture below it and test the outline with paper: size mistakes are the easiest ones to avoid."
+  },
+  "ru": {
+    "title": "Размеры картин: как выбрать для гостиной, спальни и прихожей",
+    "description": "Практическое руководство по размерам картин по комнатам: пропорции над диваном и кроватью, форматы для прихожей и проверка размеров на стене.",
+    "intro": "Размер — самая частая причина, почему картина кажется неуместной в комнате, даже если сюжет любим. Хорошая новость: пропорции легко проверить до покупки, а у небольших оригиналов в доме больше удачных мест, чем обычно думают.",
+    "sections": [
+      {
+        "heading": "Измерьте стену, затем мебель",
+        "paragraphs": [
+          "Начните со свободного участка стены и сравните его с мебелью внизу. Картина над диваном обычно выглядит уравновешенно, когда заметно уже дивана и по бокам остаётся свободное пространство. Над кроватью или консолью логика та же: работа должна соотноситься с мебелью, а не тянуться от края до края."
+        ]
+      },
+      {
+        "heading": "Гостиная",
+        "paragraphs": [
+          "Над диваном в компактной комнате стену удержит холст около 40 × 50 см, а широкая стена может принять горизонтальную работу или группу небольших картин. Если диван длинный, подумайте о двух-трёх компактных оригиналах с ровными промежутками вместо одной слишком большой работы."
+        ]
+      },
+      {
+        "heading": "Спальня",
+        "paragraphs": [
+          "В спальне обычно лучше работают спокойные сюжеты и умеренные размеры. Картина 30 × 40 см над кроватью или на противоположной стене легко воспринимается каждый день. Нижний край держите с запасом выше подушек и изголовья, чтобы работе не было тесно."
+        ]
+      },
+      {
+        "heading": "Прихожая и узкие стены",
+        "paragraphs": [
+          "Прихожим подходят вертикальные форматы и компактные оригиналы: работы 18 × 24 или 21 × 29,7 см помещаются на узких стенах, в торце коридора или рядом с дверью. Небольшая картина, которую каждый день видят вблизи, может запомниться сильнее большой, видимой издалека."
+        ]
+      },
+      {
+        "heading": "Проверьте до покупки",
+        "paragraphs": [
+          "Вырежьте бумагу точно по размеру, закрепите на стене и поживите с контуром день. Посмотрите стоя, сидя и от двери. Не забудьте учесть раму в итоговых размерах, если работа будет оформляться."
+        ]
+      }
+    ],
+    "takeaway": "Измерьте стену, соотнесите картину с мебелью под ней и проверьте контур бумагой: ошибок с размером легче всего избежать."
+  },
+  "sk": {
+    "title": "Veľkosti obrazov: výber do obývačky, spálne a predsiene",
+    "description": "Praktický sprievodca veľkosťami obrazov podľa miestností: proporcie nad pohovkou a posteľou, formáty do predsiene a skúška rozmerov na stene.",
+    "intro": "Veľkosť je najčastejším dôvodom, prečo obraz v miestnosti pôsobí nesprávne, aj keď je motív obľúbený. Dobrá správa je, že proporcie sa dajú ľahko vyskúšať pred nákupom a menšie originály majú v domácnosti viac dobrých miest, než si väčšina ľudí myslí.",
+    "sections": [
+      {
+        "heading": "Zmerajte stenu, potom nábytok",
+        "paragraphs": [
+          "Začnite voľnou plochou steny a porovnajte ju s nábytkom pod ňou. Obraz nad pohovkou zvyčajne pôsobí vyvážene, keď je citeľne užší než pohovka a po stranách zostáva voľný priestor. Nad posteľou či komodou platí rovnaká logika: dielo má súvisieť s nábytkom, nie ťahať sa od okraja po okraj."
+        ]
+      },
+      {
+        "heading": "Obývačka",
+        "paragraphs": [
+          "Nad pohovkou v kompaktnej miestnosti udrží stenu plátno okolo 40 × 50 cm, širšia stena znesie horizontálne dielo alebo skupinu menších obrazov. Ak je pohovka dlhá, zvážte dva-tri kompaktné originály s rovnomernými medzerami namiesto jedného príliš veľkého diela."
+        ]
+      },
+      {
+        "heading": "Spálňa",
+        "paragraphs": [
+          "V spálni zvyčajne najlepšie fungujú pokojnejšie motívy a mierne veľkosti. Obraz 30 × 40 cm nad posteľou alebo na protiľahlej stene sa ľahko znáša každý deň. Spodný okraj držte s rezervou nad vankúšmi a čelom postele, aby dielu nebolo tesno."
+        ]
+      },
+      {
+        "heading": "Predsieň a úzke steny",
+        "paragraphs": [
+          "Predsieniam svedčia vertikálne formáty a kompaktné originály: diela 18 × 24 alebo 21 × 29,7 cm sa zmestia na úzke steny, na koniec chodby alebo vedľa dverí. Menší obraz, ktorý vidíte každý deň zblízka, môže zostať v pamäti silnejšie než veľký videný z diaľky."
+        ]
+      },
+      {
+        "heading": "Vyskúšajte pred nákupom",
+        "paragraphs": [
+          "Vystrihnite papier presne vo veľkosti obrazu, pripevnite ho na stenu a žite s obrysom jeden deň. Pozrite sa postojačky, posediačky aj od dverí. Nezabudnite započítať rám do konečných rozmerov, ak sa dielo bude rámovať."
+        ]
+      }
+    ],
+    "takeaway": "Zmerajte stenu, vzťahujte obraz k nábytku pod ním a vyskúšajte obrys papierom: chybám vo veľkosti sa vyhýba najľahšie."
+  },
+  "related": [
+    {
+      "slug": "rain",
+      "en": "Rain in the City — larger canvas",
+      "ru": "Rain in the City — крупный холст",
+      "sk": "Rain in the City — väčšie plátno"
+    },
+    {
+      "slug": "nice",
+      "en": "Nice — coastal painting",
+      "ru": "Nice — морской пейзаж",
+      "sk": "Nice — prímorská krajina"
+    },
+    {
+      "slug": "evening",
+      "en": "Evening — compact original",
+      "ru": "Evening — компактный оригинал",
+      "sk": "Evening — kompaktný originál"
+    }
+  ]
+},
+{
+  "slug": "commission-painting-from-a-photo",
+  "published": "2026-12-28",
+  "en": {
+    "title": "Commissioning a Painting from a Photo: How the Process Works",
+    "description": "How a painting commissioned from a photograph is made: choosing references, agreeing size and medium, interpretation instead of copying, timing and delivery.",
+    "intro": "A photograph can be the starting point for an original painting: a place you love, a house, a landscape from a trip. The result is not a printed copy of the photo, but a painted interpretation of it. Here is how the process usually works, step by step.",
+    "sections": [
+      {
+        "heading": "Choose a clear reference",
+        "paragraphs": [
+          "Pick one main photograph with a clear subject and good light. Additional photos can help with details, but too many references with different angles make the brief confusing. Note what matters most in the image: the place itself, the season, the light, or a small detail that carries the memory."
+        ]
+      },
+      {
+        "heading": "Agree size, medium and format",
+        "paragraphs": [
+          "Decide where the painting will hang and measure the wall. Then agree the dimensions, the medium, such as oil on canvas or a work on paper, and whether framing is included. A vertical photo does not have to become a vertical painting, but changing the format changes the composition, so discuss it before work begins."
+        ]
+      },
+      {
+        "heading": "Interpretation, not a copy",
+        "paragraphs": [
+          "A painter translates a photograph into paint: simplifying details, adjusting colour and deciding what to emphasise. Small elements can be removed or softened if they distract. Agree in advance which details must stay recognisable and where the artist has freedom."
+        ]
+      },
+      {
+        "heading": "Proposal, timing and payment stages",
+        "paragraphs": [
+          "Before work starts, you should receive a clear proposal: size, medium, price estimate, payment stages and an approximate production time. Oil paint needs drying time between layers, so a commissioned oil painting cannot be rushed like a print. Ask how progress will be shown and what happens if you want changes."
+        ]
+      },
+      {
+        "heading": "Finishing and delivery",
+        "paragraphs": [
+          "When the painting is finished and dry, it is packed for transport with protection for the surface and corners. Check the dispatch time and delivery estimate for your country, and inspect the parcel on arrival. Once home, hang the work away from direct sunlight and radiators, as with any original."
+        ]
+      }
+    ],
+    "takeaway": "A painting from a photo works best with one clear reference, agreed size and medium, and freedom for the artist to interpret rather than copy."
+  },
+  "ru": {
+    "title": "Картина на заказ по фотографии: как проходит процесс",
+    "description": "Как создаётся картина на заказ по фотографии: выбор референсов, согласование размера и техники, интерпретация вместо копии, сроки и доставка.",
+    "intro": "Фотография может стать отправной точкой для оригинальной картины: любимое место, дом, пейзаж из поездки. Результат — не печатная копия снимка, а живописная интерпретация. Вот как обычно проходит процесс, шаг за шагом.",
+    "sections": [
+      {
+        "heading": "Выберите понятный референс",
+        "paragraphs": [
+          "Возьмите одну главную фотографию с ясным сюжетом и хорошим светом. Дополнительные снимки помогут с деталями, но слишком много референсов с разных ракурсов запутывает задание. Отметьте, что в изображении главное: само место, время года, свет или маленькая деталь, в которой живёт воспоминание."
+        ]
+      },
+      {
+        "heading": "Согласуйте размер, технику и формат",
+        "paragraphs": [
+          "Решите, где будет висеть картина, и измерьте стену. Затем согласуйте размеры, технику — например, масло на холсте или работу на бумаге — и входит ли рама. Вертикальная фотография не обязана стать вертикальной картиной, но смена формата меняет композицию, поэтому обсудите это до начала работы."
+        ]
+      },
+      {
+        "heading": "Интерпретация, а не копия",
+        "paragraphs": [
+          "Художник переводит фотографию в живопись: упрощает детали, настраивает цвет и решает, что подчеркнуть. Мелкие элементы можно убрать или смягчить, если они отвлекают. Заранее согласуйте, какие детали должны остаться узнаваемыми, а где у художника свобода."
+        ]
+      },
+      {
+        "heading": "Предложение, сроки и этапы оплаты",
+        "paragraphs": [
+          "До начала работы вы должны получить понятное предложение: размер, технику, предварительную оценку стоимости, этапы оплаты и ориентировочное время создания. Масляной краске нужно время на высыхание между слоями, поэтому картину маслом на заказ нельзя торопить, как принт. Уточните, как будет показан прогресс и что делать, если захочется изменений."
+        ]
+      },
+      {
+        "heading": "Завершение и доставка",
+        "paragraphs": [
+          "Когда картина готова и высохла, её упаковывают для перевозки с защитой поверхности и углов. Проверьте сроки отправки и доставки в вашу страну и осмотрите посылку при получении. Дома повесьте работу вдали от прямого солнца и батарей, как любой оригинал."
+        ]
+      }
+    ],
+    "takeaway": "Картина по фотографии удаётся лучше всего с одним понятным референсом, согласованными размером и техникой и свободой художника интерпретировать, а не копировать."
+  },
+  "sk": {
+    "title": "Obraz na objednávku podľa fotografie: ako prebieha proces",
+    "description": "Ako vzniká obraz objednaný podľa fotografie: výber referencií, dohoda o veľkosti a technike, interpretácia namiesto kópie, termíny a doprava.",
+    "intro": "Fotografia môže byť východiskom pre originálny obraz: obľúbené miesto, dom, krajina z výletu. Výsledkom nie je tlačená kópia snímky, ale maliarska interpretácia. Takto proces zvyčajne prebieha, krok za krokom.",
+    "sections": [
+      {
+        "heading": "Vyberte jasnú referenciu",
+        "paragraphs": [
+          "Zvoľte jednu hlavnú fotografiu s jasným motívom a dobrým svetlom. Ďalšie snímky pomôžu s detailmi, ale priveľa referencií z rôznych uhlov zadanie zamotáva. Poznačte si, čo je na obrázku najdôležitejšie: samotné miesto, ročné obdobie, svetlo alebo malý detail, v ktorom žije spomienka."
+        ]
+      },
+      {
+        "heading": "Dohodnite veľkosť, techniku a formát",
+        "paragraphs": [
+          "Rozhodnite sa, kde bude obraz visieť, a zmerajte stenu. Potom dohodnite rozmery, techniku — napríklad olej na plátne alebo dielo na papieri — a či je súčasťou aj rám. Vertikálna fotografia nemusí vzniknúť ako vertikálny obraz, ale zmena formátu mení kompozíciu, preto to preberte pred začiatkom práce."
+        ]
+      },
+      {
+        "heading": "Interpretácia, nie kópia",
+        "paragraphs": [
+          "Maliar prekladá fotografiu do maľby: zjednodušuje detaily, ladí farby a rozhoduje, čo zdôrazní. Drobné prvky sa dajú odstrániť alebo zmierniť, ak rušia. Vopred sa dohodnite, ktoré detaily musia zostať rozpoznateľné a kde má umelec slobodu."
+        ]
+      },
+      {
+        "heading": "Návrh, termíny a etapy platby",
+        "paragraphs": [
+          "Pred začiatkom práce by ste mali dostať jasný návrh: veľkosť, techniku, predbežný odhad ceny, etapy platby a orientačný čas výroby. Olejová farba potrebuje čas na schnutie medzi vrstvami, preto sa obraz na objednávku nedá uponáhľať ako print. Opýtajte sa, ako sa bude ukazovať postup a čo robiť, ak budete chcieť zmeny."
+        ]
+      },
+      {
+        "heading": "Dokončenie a doprava",
+        "paragraphs": [
+          "Keď je obraz hotový a suchý, zabalí sa na prepravu s ochranou povrchu a rohov. Skontrolujte lehoty odoslania a doručenia do vašej krajiny a balík pri prevzatí skontrolujte. Doma dielo zaveste ďalej od priameho slnka a radiátorov, ako každý originál."
+        ]
+      }
+    ],
+    "takeaway": "Obraz podľa fotografie sa podarí najlepšie s jednou jasnou referenciou, dohodnutou veľkosťou a technikou a slobodou umelca interpretovať, nie kopírovať."
+  },
+  "related": [
+    {
+      "slug": "sunset",
+      "en": "Sunset in the Village — oil on canvas",
+      "ru": "Sunset in the Village — масло на холсте",
+      "sk": "Sunset in the Village — olej na plátne"
+    },
+    {
+      "slug": "road",
+      "en": "Road — landscape painting",
+      "ru": "Road — пейзаж",
+      "sk": "Road — krajina"
+    },
+    {
+      "slug": "nice",
+      "en": "Nice — coastal painting",
+      "ru": "Nice — морской пейзаж",
+      "sk": "Nice — prímorská krajina"
+    }
+  ]
+}
 ];
 
 export function generateStaticParams() {
@@ -307,8 +1002,8 @@ export default async function JournalArticlePage({ params }: { params: Promise<{
     headline: content.title,
     description: content.description,
     ...(articleImage ? { image: articleImage.src } : {}),
-    datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    datePublished: article.published || PUBLISHED,
+    dateModified: article.published || PUBLISHED,
     inLanguage: sk ? "sk" : ru ? "ru" : "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
     author: { "@type": "Organization", "@id": `${SITE_URL}/#studio`, name: "PETIT.SOT STUDIO", url: SITE_URL },
@@ -350,15 +1045,15 @@ export default async function JournalArticlePage({ params }: { params: Promise<{
           <p className="about-originals-statement">{content.takeaway}</p>
           <div className="about-originals-bottom">
             <span>{ru ? "Посмотрите примеры работ" : sk ? "Pozrite si ukážky z kolekcie" : "Explore examples from the collection"}</span>
-            <Link className="arrow-link" href="/works">{ru ? "Каталог картин" : sk ? "Pozrieť obrazy" : "View paintings"} <span>↗</span></Link>
+            <Link className="arrow-link" href={ru ? "/ru/works" : sk ? "/sk/obrazy" : "/works"}>{ru ? "Каталог картин" : sk ? "Pozrieť obrazy" : "View paintings"} <span>↗</span></Link>
           </div>
         </section>
         <section className="about-section">
           <div className="about-section-label"><span>↗</span><span>{ru ? "ПРИМЕРЫ" : sk ? "SÚVISIACE DIELA" : "RELATED WORKS"}</span></div>
           <div className="about-section-copy">
             <h2>{ru ? "Картины PETIT.SOT STUDIO" : sk ? "Obrazy PETIT.SOT STUDIO" : "Paintings at PETIT.SOT STUDIO"}</h2>
-            <ul>{article.related.map((item) => <li key={item.slug}><Link href={`/works/${item.slug}`}>{ru ? item.ru : sk ? (item.sk || item.en) : item.en}</Link></li>)}</ul>
-            <p><Link href="/journal">{ru ? "Вернуться к руководствам" : sk ? "Späť na všetky články" : "Back to all guides"} ↗</Link></p>
+            <ul>{article.related.map((item) => <li key={item.slug}><Link href={`${ru ? "/ru/works" : sk ? "/sk/obrazy" : "/works"}/${item.slug}`}>{ru ? item.ru : sk ? (item.sk || item.en) : item.en}</Link></li>)}</ul>
+            <p><Link href={ru ? "/ru/journal" : sk ? "/sk/journal" : "/journal"}>{ru ? "Вернуться к руководствам" : sk ? "Späť na všetky články" : "Back to all guides"} ↗</Link></p>
           </div>
         </section>
       </article>

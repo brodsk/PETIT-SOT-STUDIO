@@ -183,7 +183,7 @@
   .hint { right: 20px; bottom: 144px; }
   .collectionbtn { right: 20px; bottom: 24px; }
   .viewToggle { right: 20px; bottom: 94px; }
-  .screen { padding-top: 94px; }
+  .screen { padding-top: 128px; }
   .listgrid { gap: 32px 20px; }
   .cardMeta { display: block; }
   .cardMeta > span:last-child { display: block; margin-top: 8px; }
@@ -193,7 +193,9 @@
   .brand { font-size: 25px; }
   .navlinks { display: none; }
   .searchbutton { border: 0; padding: 8px; background: none; }
-  .hint { top: 74px; left: 16px; right: auto; bottom: auto; text-align: left; font-size: 11px; padding: 6px 8px; }
+  /* Site header is sticky above the gallery (brand + nav rows,
+     ~100px on phones), so the hint sits below it, not under it. */
+  .hint { top: 114px; left: 16px; right: auto; bottom: auto; text-align: left; font-size: 11px; padding: 6px 8px; }
   .intro { left: 16px; bottom: 132px; max-width: 96%; }
   .intro h1 { font-size: min(23vw, 17vh); line-height: .89; max-width: 92vw; letter-spacing: -.02em; }
   .caption { font-size: 12px; margin-top: 13px; }
@@ -205,7 +207,7 @@
   .collectionbtn { right: 16px; bottom: 78px; padding: 11px 14px; font-size: 14px; }
   .focuscard { bottom: 91px; left: 16px; max-width: 80%; padding: 13px 16px; }
   .focuscard h2 { font-size: 26px; }
-  .screen { padding: 87px 18px 50px; }
+  .screen { padding: 128px 18px 50px; }
   .sectionhead { display: block; padding-bottom: 20px; margin-bottom: 22px; }
   .sectionhead h1 { font-size: 43px; }
   .sectionhead p { font-size: 17px; }

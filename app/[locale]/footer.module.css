@@ -1,0 +1,112 @@
+/* Site footer: brand block plus two link columns, same structure in every locale. */
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 24px 48px;
+  padding: 40px 32px 36px;
+  border-top: 1px solid #aaa59d;
+  background: rgba(247, 246, 242, .45);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: .06em;
+}
+
+.wordmarkDivider {
+  color: #5c6650;
+  margin: 0 2px;
+}
+
+.email {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: #4c4a44;
+}
+
+.copyright {
+  margin: auto 0 0;
+  padding-top: 28px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #77736c;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.heading {
+  margin: 4px 0 12px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .16em;
+  color: #5c6650;
+}
+
+.link {
+  display: block;
+  padding: 5px 0;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .1em;
+}
+
+.link:hover,
+.email:hover {
+  color: #5c6650;
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .footer {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 30px 24px;
+    padding: 30px 20px 38px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .wordmark {
+    font-size: 19px;
+  }
+
+  .email {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .copyright {
+    padding-top: 16px;
+  }
+
+  .heading {
+    margin-bottom: 10px;
+  }
+
+  .link {
+    font-size: 10px;
+    letter-spacing: .07em;
+  }
+}

@@ -93,6 +93,19 @@ export default async function SlovakWorksPage({ searchParams }: { searchParams: 
         {[{ value: "all", label: "Všetky" }, { value: "available", label: "Dostupné" }, { value: "sold", label: "Predané" }].map((filter) => (
           <Link key={filter.value} href={filter.value === "all" ? "/sk/obrazy" : `/sk/obrazy?status=${filter.value}`} aria-current={status === filter.value ? "page" : undefined} style={{ textDecoration: status === filter.value ? "underline" : "none", textUnderlineOffset: 5 }}>{filter.label}</Link>
         ))}
+        <Link
+          href="/sk/gallery"
+          style={{
+            border: "1px solid #5c6650",
+            borderRadius: 999,
+            padding: "6px 14px",
+            color: "#5c6650",
+            textDecoration: "none",
+            lineHeight: 1.2,
+          }}
+        >
+          3D galéria ↗
+        </Link>
         <span style={{ marginLeft: "auto" }}>{visibleWorks.length} / {works.length} diel</span>
       </nav>
       {available.length > 0 && <section className="works-section"><div className="works-section-heading"><span className="eyebrow">AKTUÁLNA PONUKA</span><h2>Obrazy na predaj</h2><p>Originálne diela, ktoré sú momentálne dostupné na kúpu.</p></div>{renderWorks(available)}</section>}

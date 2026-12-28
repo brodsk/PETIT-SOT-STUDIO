@@ -7,7 +7,7 @@ const SITE_URL = "https://www.petitsot.com";
 const PAGE_URL = SITE_URL + "/sk/malba-na-objednavku";
 
 export const metadata: Metadata = {
-  title: "Maľba na objednávku | Originálny obraz na mieru — PETIT.SOT",
+  title: "Objednajte si originálny obraz online | Olga Trikhleb",
   description: "Objednajte si originálny obraz od maliarky Olgy Trikhleb. Dohodnite si motív, rozmery a farebnosť autorskej maľby v PETIT.SOT STUDIO v Trenčíne na Slovensku.",
   alternates: {
     canonical: PAGE_URL,
@@ -107,7 +107,7 @@ export default function SlovakCommissionPage() {
         <div className="about-section-copy">
           <h2>Informácie o objednávke.</h2>
           {questions.map((item) => <div key={item.question} style={{ marginBottom: "24px" }}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
-          <Link className="arrow-link" href="/sk/commission">Odoslať dopyt na obraz <span>↗</span></Link>
+          <Link className="arrow-link" href="/sk/commission">Odoslať žiadosť Olge <span>↗</span></Link>
         </div>
       </section>
       <section className="about-originals">

@@ -9,8 +9,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const ru = locale === "ru";
   const sk = locale === "sk";
   const title = ru
-    ? "Картины на заказ — авторская живопись Ольги Трихлеб"
-    : sk ? "Originálny obraz na objednávku | Olga Trikhleb" : "Commission an Original Painting Online | Olga Trikhleb";
+    ? "Заказать оригинальную картину онлайн | Ольга Трихлеб"
+    : sk ? "Objednajte si originálny obraz online | Olga Trikhleb" : "Commission an Original Painting Online | Olga Trikhleb";
   const description = ru
     ? "Закажите оригинальную картину у художницы Ольги Трихлеб онлайн. Авторский сюжет, индивидуальный размер и цветовая палитра, предварительная оценка стоимости и личное обсуждение заказа."
     : sk ? "Objednajte si originálny obraz od výtvarníčky Olgy Trikhleb online. Vlastný motív, individuálne rozmery a farebná paleta, predbežný odhad ceny a osobná konzultácia."

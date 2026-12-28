@@ -36,7 +36,7 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
       {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
-        name: ru ? "Авторская картина на заказ" : sk ? "Originálny obraz na objednávku" : "Original painting commission",
+        name: ru ? "Оригинальная картина на заказ" : sk ? "Originálny obraz na objednávku" : "Original painting commission",
         serviceType: ru ? "Индивидуальный заказ авторской живописи" : sk ? "Tvorba originálneho obrazu na mieru" : "Custom original artwork and painting commission",
         description: ru
           ? "Индивидуальная авторская картина художницы Ольги Трихлеб по идее и референсам заказчика."
@@ -75,8 +75,8 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
     <section className={styles.content} aria-labelledby="commission-guide-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>{ru ? "ИНДИВИДУАЛЬНАЯ ЖИВОПИСЬ · PETIT.SOT STUDIO" : sk ? "ORIGINÁLNA TVORBA NA MIERU · PETIT.SOT STUDIO" : "PERSONALISED ARTWORK · PETIT.SOT STUDIO"}</p>
-        <h2 id="commission-guide-title">{ru ? "Авторская картина, созданная по вашей идее." : sk ? "Jedinečný obraz vytvorený podľa vašej predstavy." : "A one-of-a-kind painting, created from your idea."}</h2>
+        <p className={styles.eyebrow}>{ru ? "ПЕРСОНАЛИЗИРОВАННАЯ РАБОТА · PETIT.SOT STUDIO" : sk ? "PERSONALIZOVANÉ DIELO · PETIT.SOT STUDIO" : "PERSONALISED ARTWORK · PETIT.SOT STUDIO"}</p>
+        <h2 id="commission-guide-title">{ru ? "Уникальная картина, созданная по вашей идее." : sk ? "Jedinečný obraz vytvorený podľa vašej predstavy." : "A one-of-a-kind painting, created from your idea."}</h2>
         <p className={styles.intro}>{ru
           ? "Заказная живопись — это возможность превратить важное для вас место, воспоминание или образ в оригинальную работу Ольги Трихлеб. Вместо выбора готовой картины вы вместе с художницей определяете сюжет, настроение, формат и цветовое решение."
           : sk ? "Objednávka obrazu je príležitosťou premeniť dôležité miesto, spomienku alebo predstavu na originálne dielo Olgy Trikhleb. Namiesto výberu hotového obrazu začínate vlastným nápadom a spolu s výtvarníčkou určíte motív, náladu, rozmery plátna a farebnú paletu." : "A painting commission is a way to turn a meaningful place, memory or image into an original work by Olga Trikhleb. Rather than choosing an existing artwork, you begin with your own idea and work with the artist to shape the subject, mood, canvas size and colour palette."}</p>
@@ -84,21 +84,21 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
         <div className={styles.columns}>
           <article>
             <span className={styles.number}>01</span>
-            <h3>{ru ? "Пейзажи и места с историей" : sk ? "Krajiny vytvorené na objednávku" : "Custom landscape paintings"}</h3>
+            <h3>{ru ? "Пейзажные картины на заказ" : sk ? "Krajinomaľby na objednávku" : "Custom landscape paintings"}</h3>
             <p>{ru
               ? "Атмосферный пейзаж, морской берег, деревенская улица или вид из окна — расскажите, какое место вы хотели бы сохранить в живописи. Фотография поможет передать детали, а художественное решение останется авторским."
               : sk ? "Atmosférická krajina, pokojné morské pobrežie, dedinská ulica alebo výhľad z vášho okna — povedzte Olge, ktoré miesto by ste si chceli uchovať v podobe obrazu. Referenčná fotografia môže pomôcť zachytiť detaily, umelecké spracovanie však zostáva autorskou interpretáciou." : "An atmospheric landscape, a quiet seascape, a village street or the view from your window — tell Olga about the place you would like to preserve in paint. A reference photograph can guide the details while the interpretation remains the artist's own."}</p>
           </article>
           <article>
             <span className={styles.number}>02</span>
-            <h3>{ru ? "Размер и цветовая палитра" : sk ? "Individuálne rozmery a farebná paleta" : "A personalised size and colour palette"}</h3>
+            <h3>{ru ? "Индивидуальный размер и цветовая палитра" : sk ? "Individuálny rozmer a farebná paleta" : "A personalised size and colour palette"}</h3>
             <p>{ru
               ? "Выберите подходящий формат и опишите предпочтительные оттенки. Можно начать с примерного размера и нескольких слов о желаемом настроении — окончательные детали обсуждаются перед подтверждением заказа."
               : sk ? "Vyberte si formát plátna a opíšte farby, ktoré si predstavujete. Môžete začať približnými rozmermi a niekoľkými slovami o želanej atmosfére; konečné podrobnosti sa dohodnú pred potvrdením objednávky." : "Choose a canvas format and share the colours you have in mind. You can start with approximate dimensions and a few words about the mood you want to create; the final details are discussed before the commission is confirmed."}</p>
           </article>
           <article>
             <span className={styles.number}>03</span>
-            <h3>{ru ? "Личное обсуждение с художницей" : sk ? "Osobná konzultácia s výtvarníčkou" : "A personal conversation with the artist"}</h3>
+            <h3>{ru ? "Личный разговор с художницей" : sk ? "Osobný rozhovor s výtvarníčkou" : "A personal conversation with the artist"}</h3>
             <p>{ru
               ? "Каждую заявку Ольга рассматривает лично. Она уточнит детали, подтвердит стоимость и ориентировочные сроки, чтобы до начала работы у вас было ясное понимание заказа."
               : sk ? "Olga osobne posudzuje každú žiadosť. Spresní zadanie a potvrdí konečnú cenu aj predpokladaný termín, aby ste mali jasno ešte pred začiatkom práce." : "Olga personally reviews every enquiry. She will clarify the brief and confirm the final price and estimated timeline, so you understand the commission before work begins."}</p>
@@ -117,7 +117,7 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
 
         <div className={styles.faq}>
           <p className={styles.eyebrow}>{ru ? "ВОПРОСЫ И ОТВЕТЫ" : sk ? "OTÁZKY A ODPOVEDE" : "QUESTIONS & ANSWERS"}</p>
-          <h2>{ru ? "Частые вопросы о картинах на заказ" : sk ? "Časté otázky o obrazoch na objednávku" : "Custom painting commission FAQs"}</h2>
+          <h2>{ru ? "Частые вопросы о заказе картины" : sk ? "Časté otázky o objednávke obrazu" : "Custom painting commission FAQs"}</h2>
           {faqs.map((faq) => (
             <details key={faq.question} className={styles.faqItem}>
               <summary>{faq.question}</summary>
@@ -127,7 +127,7 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
         </div>
         <div className={styles.bottomCta}>
           <p>{ru ? "Есть идея для картины?" : sk ? "Máte predstavu o svojom obraze?" : "Have an idea for a painting?"}</p>
-          <Link href={ru ? "/ru/commission" : sk ? "/sk/commission" : "/commission"}>{ru ? "Оформить заявку" : sk ? "Zadať objednávku" : "Start your commission"} <span>↗</span></Link>
+          <Link href={ru ? "/ru/commission" : sk ? "/sk/commission" : "/commission"}>{ru ? "Начать заказ" : sk ? "Začať objednávku" : "Start your commission"} <span>↗</span></Link>
         </div>
       </div>
     </section>

@@ -58,20 +58,20 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <div className={styles.brand}>
           <p className={styles.wordmark}>PETIT.SOT <span className={styles.wordmarkDivider}>|</span> STUDIO</p>
           <a className={styles.email} href="mailto:manager@petitsot.com">manager@petitsot.com</a>
-          <p className={styles.copyright}>© {new Date().getFullYear()} PETIT.SOT STUDIO</p>
         </div>
-        <nav aria-label={t.studio} className={styles.column}>
+        <nav aria-label={t.studio} className={`${styles.column} ${styles.studioColumn}`}>
           <h2 className={styles.heading}>{t.studio}</h2>
           <Link className={styles.link} href={`${p}/about`}>{t.artist}</Link>
           <a className={styles.link} href="https://www.instagram.com/petit.sot.studio" target="_blank" rel="noreferrer">Instagram ↗</a>
         </nav>
-        <nav aria-label={t.legal} className={styles.column}>
+        <nav aria-label={t.legal} className={`${styles.column} ${styles.legalColumn}`}>
           <h2 className={styles.heading}>{t.legalHeading}</h2>
           <Link className={styles.link} href={locale === "sk" ? "/sk/image-licensing" : "/image-licensing"}>{t.licensing}</Link>
           <Link className={styles.link} href={locale === "sk" ? "/sk/privacy-policy" : "/privacy-policy"}>{t.privacy}</Link>
           <Link className={styles.link} href={locale === "en" ? "/return-policy" : `/${locale}/return-policy`}>{t.returns}</Link>
           <Link className={styles.link} href={locale === "en" ? "/terms-of-sale" : `/${locale}/terms-of-sale`}>{t.terms}</Link>
         </nav>
+        <p className={styles.copyright}>© {new Date().getFullYear()} PETIT.SOT STUDIO</p>
       </footer>
     </div>
   );

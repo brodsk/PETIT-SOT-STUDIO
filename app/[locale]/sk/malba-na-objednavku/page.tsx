@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { safeJsonLd } from "../../../../lib/json-ld";
+import styles from "./page.module.css";
 
 const SITE_URL = "https://www.petitsot.com";
 const PAGE_URL = SITE_URL + "/sk/malba-na-objednavku";
@@ -34,11 +35,11 @@ const questions = [
   },
   {
     question: "Ako sa určuje cena obrazu na objednávku?",
-    answer: "Cena závisí od rozmerov a náročnosti konkrétneho motívu. Konečná cena a predpokladaný termín sa dohodnú vopred, ešte pred potvrdením objednávky.",
+    answer: "Orientačná cena sa začína na 180 € pri menšom formáte a závisí od rozmerov a náročnosti konkrétneho motívu. Konečná cena a predpokladaný termín sa dohodnú vopred, ešte pred potvrdením objednávky.",
   },
   {
     question: "Odkiaľ pôsobí PETIT.SOT STUDIO?",
-    answer: "PETIT.SOT STUDIO je nezávislé umelecké štúdio maliarky Olgy Trikhleb so zázemím v Trenčíne na Slovensku. Dopyty je možné poslať online.",
+    answer: "PETIT.SOT STUDIO je nezávislé umelecké štúdio maliarky Olgy Trikhleb so zázemím v Trenčíne na Slovensku. Dopyt môžete poslať online.",
   },
 ];
 
@@ -68,7 +69,7 @@ const schema = {
 
 export default function SlovakCommissionPage() {
   return (
-    <main className="text-page about-page" lang="sk">
+    <main className={`text-page about-page ${styles.page}`} lang="sk">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <section className="about-hero">
         <p className="eyebrow">PETIT.SOT STUDIO · TRENČÍN, SLOVENSKO</p>
@@ -106,13 +107,13 @@ export default function SlovakCommissionPage() {
         <div className="about-section-copy">
           <h2>Informácie o objednávke.</h2>
           {questions.map((item) => <div key={item.question} style={{ marginBottom: "24px" }}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
-          <Link className="arrow-link" href="/commission">Odoslať dopyt na obraz <span>↗</span></Link>
+          <Link className="arrow-link" href="/sk/commission">Odoslať dopyt na obraz <span>↗</span></Link>
         </div>
       </section>
       <section className="about-originals">
         <p className="eyebrow">PETIT.SOT STUDIO · ORIGINÁLNA MAĽBA</p>
         <p className="about-originals-statement">Váš motív. Autorská maľba. Jedinečný originál.</p>
-        <div className="about-originals-bottom"><span>Olga Trikhleb · Trenčín</span><Link className="arrow-link" href="/commission">Začať objednávku <span>↗</span></Link></div>
+        <div className="about-originals-bottom"><span>Olga Trikhleb · Trenčín</span><Link className="arrow-link" href="/sk/commission">Začať objednávku <span>↗</span></Link></div>
       </section>
     </main>
   );

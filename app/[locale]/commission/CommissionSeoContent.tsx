@@ -5,10 +5,10 @@ import { safeJsonLd } from "../../../lib/json-ld";
 const SITE_URL = "https://www.petitsot.com";
 
 export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; sk?: boolean }) {
-  const pageUrl = `${SITE_URL}${ru ? "/ru" : sk ? "/sk" : ""}/commission`;
+  const pageUrl = sk ? `${SITE_URL}/sk/malba-na-objednavku` : `${SITE_URL}${ru ? "/ru" : ""}/commission`;
   const faqs = ru
     ? [
-        { question: "Сколько стоит картина на заказ?", answer: "Предварительная стоимость начинается от 180 евро за небольшой формат. Цена зависит от размера, сюжета и сложности работы. Калькулятор на странице показывает ориентир, а окончательную стоимость Ольга подтверждает после личного рассмотрения идеи." },
+        { question: "Сколько стоит картина на заказ?", answer: "Предварительная стоимость начинается от 180 евро за небольшой формат. Цена зависит от размера, сюжета и сложности работы. Предварительная оценка на странице показывает ориентир, а окончательную стоимость Ольга подтверждает после личного рассмотрения идеи." },
         { question: "Можно ли заказать картину по своей фотографии?", answer: "Да. Вы можете приложить фотографию или визуальный референс к заявке — например, пейзаж, вид из окна, любимое место или пример желаемой атмосферы. Изображение поможет Ольге лучше понять вашу задумку." },
         { question: "Можно ли выбрать размер и цвета?", answer: "Да. Укажите желаемую ширину, высоту и цветовую палитру в форме заказа. Если вы пока не уверены в формате, отправьте примерные параметры — детали можно будет обсудить лично." },
         { question: "Сколько времени занимает создание картины?", answer: "Срок зависит от размера и сложности композиции. После изучения заявки Ольга сообщит индивидуальную оценку сроков до подтверждения заказа." },
@@ -75,7 +75,7 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
     <section className={styles.content} aria-labelledby="commission-guide-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>{ru ? "ИНДИВИДУАЛЬНАЯ ЖИВОПИСЬ · PETIT.SOT" : sk ? "ORIGINÁLNA TVORBA NA MIERU · PETIT.SOT STUDIO" : "PERSONALISED ARTWORK · PETIT.SOT STUDIO"}</p>
+        <p className={styles.eyebrow}>{ru ? "ИНДИВИДУАЛЬНАЯ ЖИВОПИСЬ · PETIT.SOT STUDIO" : sk ? "ORIGINÁLNA TVORBA NA MIERU · PETIT.SOT STUDIO" : "PERSONALISED ARTWORK · PETIT.SOT STUDIO"}</p>
         <h2 id="commission-guide-title">{ru ? "Авторская картина, созданная по вашей идее." : sk ? "Jedinečný obraz vytvorený podľa vašej predstavy." : "A one-of-a-kind painting, created from your idea."}</h2>
         <p className={styles.intro}>{ru
           ? "Заказная живопись — это возможность превратить важное для вас место, воспоминание или образ в оригинальную работу Ольги Трихлеб. Вместо выбора готовой картины вы вместе с художницей определяете сюжет, настроение, формат и цветовое решение."
@@ -108,11 +108,11 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
         <div className={styles.location}>
           <h3>{ru ? "PETIT.SOT STUDIO — независимая художественная студия в Тренчине, Словакия" : sk ? "PETIT.SOT STUDIO — nezávislé umelecké štúdio v Trenčíne na Slovensku" : "PETIT.SOT STUDIO — an independent art studio in Trenčín, Slovakia"}</h3>
           <p>{ru
-            ? "Ольга Трихлеб создаёт оригинальные картины в собственной художественной практике. Заказ начинается с вашей идеи: вы можете описать сюжет, приложить визуальный референс и обсудить индивидуальный формат."
+            ? "Ольга Трихлеб создаёт оригинальные картины в собственной художественной практике и принимает заявки из Словакии и других стран. Заказ начинается с вашей идеи: вы можете описать сюжет, приложить визуальный референс и обсудить индивидуальный формат."
             : sk ? "Výtvarníčka Olga Trikhleb rozvíja svoju autorskú tvorbu v PETIT.SOT STUDIO na Slovensku a prijíma objednávky aj zo zahraničia. Každá objednávka sa začína vašou predstavou: opíšte motív, priložte vizuálnu referenciu a prediskutujte formát vhodný pre váš priestor." : "Artist Olga Trikhleb develops her original painting practice at PETIT.SOT STUDIO in Slovakia and welcomes commission enquiries from collectors worldwide. Every commission begins with your idea: describe the subject, attach a visual reference and discuss a format made for your space."}</p>
           <p>{ru
-            ? <>Посмотрите <Link href="/works">готовые картины</Link> и <Link href="/about">узнайте больше об Ольге</Link>.</>
-            : sk ? <>Pozrite si <Link href="/works">originálne obrazy</Link> a <Link href="/about">zistite viac o Olge Trikhleb</Link>.</> : <>Explore the <Link href="/works">original paintings</Link> or <Link href="/about">learn more about Olga Trikhleb</Link>.</>}</p>
+            ? <>Посмотрите <Link href="/ru/works">готовые картины</Link> и <Link href="/ru/about">узнайте больше об Ольге</Link>.</>
+            : sk ? <>Pozrite si <Link href="/sk/obrazy">originálne obrazy</Link> a <Link href="/sk/about">zistite viac o Olge Trikhleb</Link>.</> : <>Explore the <Link href="/works">original paintings</Link> or <Link href="/about">learn more about Olga Trikhleb</Link>.</>}</p>
         </div>
 
         <div className={styles.faq}>
@@ -127,7 +127,7 @@ export default function CommissionSeoContent({ ru, sk = false }: { ru: boolean; 
         </div>
         <div className={styles.bottomCta}>
           <p>{ru ? "Есть идея для картины?" : sk ? "Máte predstavu o svojom obraze?" : "Have an idea for a painting?"}</p>
-          <Link href="/commission">{ru ? "Оформить заявку" : sk ? "Zadať objednávku" : "Start your commission"} <span>↗</span></Link>
+          <Link href={ru ? "/ru/commission" : sk ? "/sk/commission" : "/commission"}>{ru ? "Оформить заявку" : sk ? "Zadať objednávku" : "Start your commission"} <span>↗</span></Link>
         </div>
       </div>
     </section>

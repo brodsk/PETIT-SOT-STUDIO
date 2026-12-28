@@ -1,0 +1,5 @@
+/* Body text justified, as requested; the large lead, headings and short lines stay left. */
+.page :global(.about-section-copy p) {
+  text-align: justify;
+  hyphens: auto;
+}

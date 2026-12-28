@@ -13,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     : sk ? "Originálny obraz na objednávku | Olga Trikhleb" : "Commission an Original Painting Online | Olga Trikhleb";
   const description = ru
     ? "Закажите оригинальную картину у художницы Ольги Трихлеб онлайн. Авторский сюжет, индивидуальный размер и цветовая палитра, предварительная оценка стоимости и личное обсуждение заказа."
+    : sk ? "Objednajte si originálny obraz od výtvarníčky Olgy Trikhleb online. Vlastný motív, individuálne rozmery a farebná paleta, predbežný odhad ceny a osobná konzultácia."
     : "Commission a one-of-a-kind original painting by contemporary artist Olga Trikhleb. Request a custom landscape, seascape or meaningful place with your preferred canvas size and colour palette. Enquiries welcome from collectors worldwide.";
   const url = sk ? `${SITE_URL}/sk/malba-na-objednavku` : `${SITE_URL}${ru ? "/ru" : ""}/commission`;
   return {

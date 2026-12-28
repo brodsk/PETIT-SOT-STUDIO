@@ -5,3 +5,6 @@
 .rateLimit{margin:12px 0;padding:13px 15px;background:#e5e0d7;color:#514d46;font-size:13px;line-height:1.5}.rateLimit strong{font-variant-numeric:tabular-nums;font-size:16px;font-weight:500;white-space:nowrap}
 
 .referenceUpload{margin:18px 0 28px;padding:20px;border:1px solid #c9c3b8;background:rgba(255,255,255,.18)}.referenceUpload .field{margin:0}.referenceUpload .field input[type=file]{font-size:13px;padding:12px 0;cursor:pointer}.referenceUpload .field small{font-size:12px;line-height:1.55;color:#777166}.referencePreview{display:flex;align-items:flex-start;gap:16px;margin-top:16px;flex-wrap:wrap}.referencePreview img{display:block;max-width:min(100%,260px);max-height:220px;object-fit:contain;background:#e5e0d7}.referencePreview button{border:0;background:transparent;color:#6b463d;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:12px;cursor:pointer;padding:4px 0}
+
+/* Body text justified, as requested; headings, labels and short lines stay left. */
+.lead,.estimate p,.terms,.note{text-align:justify;hyphens:auto}

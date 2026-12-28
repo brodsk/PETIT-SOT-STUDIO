@@ -97,4 +97,16 @@ export async function getWork(slug:string){
  return works.find(w=>w.slug.toLowerCase().replace(/_/g,"-")===normalized)||null;
 }
 
+
+export function formatWorkSize(work: Pick<PublicWork, "widthCm" | "heightCm" | "depthCm" | "size">, locale: string): string {
+  const unit = locale === "ru" ? "см" : "cm";
+  const num = (value: number) => {
+    const text = Number.isInteger(value) ? String(value) : String(value);
+    return locale === "ru" || locale === "sk" ? text.replace(".", ",") : text;
+  };
+  const parts = [work.widthCm, work.heightCm, work.depthCm].filter((value): value is number => value != null && value > 0);
+  if (parts.length >= 2) return parts.map(num).join(" × ") + " " + unit;
+  return work.size && work.size !== "—" ? work.size.replace(/\bcm\b/, unit) : "";
+}
+
 export { localizeMedium };

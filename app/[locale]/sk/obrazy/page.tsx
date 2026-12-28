@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWorks } from "../../../../lib/works";
+import { formatWorkSize, getWorks } from "../../../../lib/works";
 import { safeJsonLd } from "../../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
@@ -71,8 +71,9 @@ export default async function SlovakWorksPage({ searchParams }: { searchParams: 
               : <span>{work.titleSk || work.titleEn}</span>}
           </div>
           <div className="archive-card-meta"><span>{work.titleSk || work.titleEn}</span><span>{work.year}</span></div>
-          <p>{slovakMedium(work.medium)}</p>
-          <span className="archive-card-status">{work.available ? "Dostupné" : work.sold ? "Predané" : "Archív"}</span><p>{work.price > 0 ? new Intl.NumberFormat("sk-SK", { style: "currency", currency: work.currency }).format(work.price) : "Cena na vyžiadanie"}</p>
+          <p>{slovakMedium(work.medium)}{formatWorkSize(work, "sk") ? ` · ${formatWorkSize(work, "sk")}` : ""}</p>
+          <span className="archive-card-status">{work.available ? "Dostupné" : work.sold ? "Predané" : "Archív"}</span>
+          {work.available ? <p>{work.price > 0 ? new Intl.NumberFormat("sk-SK", { style: "currency", currency: work.currency }).format(work.price) : "Cena na vyžiadanie"}</p> : null}
         </Link>
       ))}
     </div>

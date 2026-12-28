@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWorks, localizeMedium } from "../../../lib/works";
+import { formatWorkSize, getWorks, localizeMedium } from "../../../lib/works";
 import { safeJsonLd } from "../../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
@@ -127,9 +127,15 @@ export default async function Works({
             const title = ru ? work.titleRu : sk ? work.titleSk : work.titleEn;
             const medium = localizeMedium(work.medium, ru ? "ru" : sk ? "sk" : "en");
             const statusLabel = work.available ? labels.availableStatus : work.sold ? labels.soldStatus : labels.archiveStatus;
-            const price = work.price > 0
-              ? new Intl.NumberFormat(ru ? "ru-RU" : sk ? "sk-SK" : "en-GB", { style: "currency", currency: work.currency }).format(work.price)
-              : labels.request;
+            // Sold works show only the SOLD status, without a price:
+            // Mountain Road has no price in the database and the other
+            // sold prices are old, so no figures are invented or shown.
+            const price = !work.available
+              ? null
+              : work.price > 0
+                ? new Intl.NumberFormat(ru ? "ru-RU" : sk ? "sk-SK" : "en-GB", { style: "currency", currency: work.currency }).format(work.price)
+                : labels.request;
+            const size = formatWorkSize(work, ru ? "ru" : sk ? "sk" : "en");
             return (
               <Link className="archive-card" href={(sk ? "/sk/obrazy/" : ru ? "/ru/works/" : "/works/") + work.slug} key={work.slug}>
                 <div className="archive-image art-placeholder">
@@ -138,9 +144,9 @@ export default async function Works({
                     : <><span>{String(index + 1).padStart(2, "0")}</span><small>{ru ? "ИЗОБРАЖЕНИЕ" : sk ? "OBRAZ" : "IMAGE"}</small></>}
                 </div>
                 <div className="archive-card-meta"><span>{title}</span><span>{work.year}</span></div>
-                <p>{medium}</p>
+                <p>{medium}{size ? ` · ${size}` : ""}</p>
                 <span className={`archive-card-status ${work.sold ? "archive-card-sold" : ""}`}>{statusLabel}</span>
-                <p className="archive-card-price">{price}</p>
+                {price ? <p className="archive-card-price">{price}</p> : null}
               </Link>
             );
           })}

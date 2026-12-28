@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWorks, localizeMedium } from "../../lib/works";
+import { formatWorkSize, getWorks, localizeMedium } from "../../lib/works";
 import { safeJsonLd } from "../../lib/json-ld";
 
 const SITE_URL = "https://www.petitsot.com";
@@ -151,9 +151,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {works.map((w, i) => <Link href={(sk ? "/sk/obrazy/" : ru ? "/ru/works/" : "/works/") + w.slug} className="gallery-tile" key={w.slug}>
             <div className="art-placeholder">{w.thumbnailUrl ? <img src={w.thumbnailUrl} alt={w.imageAlts[ru ? "ru" : sk ? "sk" : "en"][0]} loading={i < 4 ? "eager" : "lazy"} decoding="async" /> : <><span>{String(i + 1).padStart(2, "0")}</span><small>{ru ? "ИЗОБРАЖЕНИЕ" : sk ? "OBRAZ" : "IMAGE"} / {w.year}</small></>}</div>
             <div className="work-meta"><span>{ru ? w.titleRu : sk ? w.titleSk : w.titleEn}</span><span>{w.year}</span></div>
+            {formatWorkSize(w, ru ? "ru" : sk ? "sk" : "en") ? <div className="work-meta" style={{ paddingTop: 2, opacity: 0.55 }}><span>{formatWorkSize(w, ru ? "ru" : sk ? "sk" : "en")}</span></div> : null}
             <div className="work-meta">
               <span>{w.available ? (ru ? "В ПРОДАЖЕ" : sk ? "DOSTUPNÉ" : "AVAILABLE") : w.sold ? (ru ? "ПРОДАНА" : sk ? "PREDANÉ" : "SOLD") : (ru ? "АРХИВ" : sk ? "ARCHÍV" : "ARCHIVE")}</span>
-              <span>{w.price > 0 ? new Intl.NumberFormat(ru ? "ru-RU" : sk ? "sk-SK" : "en-GB", { style: "currency", currency: w.currency }).format(w.price) : (ru ? "Цена по запросу" : sk ? "Cena na vyžiadanie" : "Price on request")}</span>
+              {w.available ? <span>{w.price > 0 ? new Intl.NumberFormat(ru ? "ru-RU" : sk ? "sk-SK" : "en-GB", { style: "currency", currency: w.currency }).format(w.price) : (ru ? "Цена по запросу" : sk ? "Cena na vyžiadanie" : "Price on request")}</span> : null}
             </div>
           </Link>)}
         </div>

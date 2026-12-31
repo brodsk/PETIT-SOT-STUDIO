@@ -12,7 +12,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
     const now = new Date();
     const end = new Date("2027-01-08T00:00:00+01:00");
     if (now > end) return;
-    if (sessionStorage.getItem("petit-sot-new-year-2027-v2")) return;
+    if (sessionStorage.getItem("petit-sot-new-year-2027-v3")) return;
     const t = setTimeout(() => setOpen(true), 900);
     return () => clearTimeout(t);
   }, []);
@@ -20,7 +20,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
   if (!open) return null;
 
   const close = () => {
-    sessionStorage.setItem("petit-sot-new-year-2027-v2", "1");
+    sessionStorage.setItem("petit-sot-new-year-2027-v3", "1");
     setOpen(false);
   };
 

@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function NewYearPopup({ locale }: { locale: string }) {
+  const [open, setOpen] = useState(false);
+  const ru = locale === "ru";
+  const sk = locale === "sk";
+
+  useEffect(() => {
+    const now = new Date();
+    const end = new Date("2027-01-08T00:00:00+01:00");
+    if (now > end) return;
+    if (sessionStorage.getItem("petit-sot-new-year-2027")) return;
+    const t = setTimeout(() => setOpen(true), 900);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!open) return null;
+
+  const close = () => {
+    sessionStorage.setItem("petit-sot-new-year-2027", "1");
+    setOpen(false);
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={ru ? "Поздравление с Новым годом" : sk ? "Novoročné prianie" : "New Year greeting"}
+      onClick={close}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 1000,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 20,
+        background: "rgba(24, 28, 24, 0.55)",
+        backdropFilter: "blur(3px)",
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          maxWidth: 440,
+          width: "100%",
+          background: "#f7f6f2",
+          color: "#1c211c",
+          border: "1px solid #c9a86a",
+          padding: "40px 36px 32px",
+          textAlign: "center",
+          boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
+          position: "relative",
+        }}
+      >
+        <button
+          onClick={close}
+          aria-label={ru ? "Закрыть" : sk ? "Zavrieť" : "Close"}
+          style={{
+            position: "absolute",
+            top: 10,
+            right: 14,
+            background: "none",
+            border: "none",
+            fontSize: 22,
+            lineHeight: 1,
+            cursor: "pointer",
+            color: "#1c211c",
+            opacity: 0.6,
+          }}
+        >
+          ×
+        </button>
+        <div style={{ fontSize: 12, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8a6d3b", marginBottom: 18 }}>
+          PETIT.SOT STUDIO
+        </div>
+        <div style={{ fontFamily: "Georgia, 'PT Serif', serif", fontSize: 34, lineHeight: 1.15, marginBottom: 16 }}>
+          {ru ? "С Новым 2027 годом!" : sk ? "Šťastný nový rok 2027!" : "Happy New Year 2027!"}
+        </div>
+        <p style={{ fontSize: 16, lineHeight: 1.55, margin: "0 0 26px", textAlign: "justify", hyphens: "auto" }}>
+          {ru
+            ? "Спасибо, что вы с нами. Желаем вам света, тишины и дома, в котором есть место искусству. PETIT.SOT STUDIO."
+            : sk
+              ? "Ďakujeme, že ste s nami. Prajeme vám svetlo, ticho a domov, v ktorom má umenie svoje miesto. PETIT.SOT STUDIO."
+              : "Thank you for being with us. We wish you light, quiet, and a home where art has its place. PETIT.SOT STUDIO."}
+        </p>
+        <button
+          onClick={close}
+          style={{
+            background: "#1e3a2f",
+            color: "#f3ead8",
+            border: "1px solid #c9a86a",
+            padding: "12px 28px",
+            fontSize: 13,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            cursor: "pointer",
+          }}
+        >
+          {ru ? "Спасибо" : sk ? "Ďakujem" : "Thank you"}
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -12,7 +12,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
     const now = new Date();
     const end = new Date("2027-01-08T00:00:00+01:00");
     if (now > end) return;
-    if (sessionStorage.getItem("petit-sot-new-year-2027-v4")) return;
+    if (sessionStorage.getItem("petit-sot-new-year-2027-v5")) return;
     const t = setTimeout(() => setOpen(true), 900);
     return () => clearTimeout(t);
   }, []);
@@ -20,7 +20,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
   if (!open) return null;
 
   const close = () => {
-    sessionStorage.setItem("petit-sot-new-year-2027-v4", "1");
+    sessionStorage.setItem("petit-sot-new-year-2027-v5", "1");
     setOpen(false);
   };
 
@@ -83,10 +83,10 @@ export default function NewYearPopup({ locale }: { locale: string }) {
         </div>
         <p style={{ fontSize: 16, lineHeight: 1.55, margin: "0 0 26px", textAlign: "justify", hyphens: "auto" }}>
           {ru
-            ? "Спасибо, что вы с нами в этом году. Желаем вам света в окнах, тишины в доме, тепла рядом и времени на то, что по-настоящему важно. Пусть в новом году у вас будет место искусству, красоте и маленьким радостям каждый день. PETIT.SOT STUDIO."
+            ? "Спасибо, что вы с нами в этом году. Желаем вам света в окнах, тишины в доме, тепла рядом и времени на то, что по-настоящему важно. Пусть в новом году у вас будет место искусству, красоте и маленьким радостям каждый день. Ваша PETIT.SOT STUDIO."
             : sk
-              ? "Ďakujeme, že ste s nami v tomto roku. Prajeme vám svetlo v oknách, ticho v dome, teplo nablízku a čas na to, čo je naozaj dôležité. Nech máte v novom roku miesto pre umenie, krásu a malé radosti každý deň. PETIT.SOT STUDIO."
-              : "Thank you for being with us this year. We wish you light in your windows, quiet in your home, warmth close by, and time for what truly matters. May the new year bring you a place for art, beauty, and small joys every day. PETIT.SOT STUDIO."}
+              ? "Ďakujeme, že ste s nami v tomto roku. Prajeme vám svetlo v oknách, ticho v dome, teplo nablízku a čas na to, čo je naozaj dôležité. Nech máte v novom roku miesto pre umenie, krásu a malé radosti každý deň. Vaša PETIT.SOT STUDIO."
+              : "Thank you for being with us this year. We wish you light in your windows, quiet in your home, warmth close by, and time for what truly matters. May the new year bring you a place for art, beauty, and small joys every day. Yours, PETIT.SOT STUDIO."}
         </p>
         <button
           onClick={close}

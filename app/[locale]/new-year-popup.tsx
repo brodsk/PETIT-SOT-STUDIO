@@ -47,10 +47,10 @@ export default function NewYearPopup({ locale }: { locale: string }) {
         style={{
           maxWidth: 440,
           width: "100%",
-          background: "#f7f6f2",
+          background: "linear-gradient(160deg, #fbfaf6 0%, #f7f6f2 55%, #efe9dc 100%)",
           color: "#1c211c",
-          border: "1px solid #c9a86a",
-          padding: "40px 36px 32px",
+          border: "1px solid #c9a86a", outline: "1px solid rgba(201,168,106,0.45)", outlineOffset: "-10px",
+          padding: "48px 42px 38px",
           textAlign: "center",
           boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
           position: "relative",
@@ -77,6 +77,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
         <div style={{ fontSize: 12, letterSpacing: "0.28em", textTransform: "uppercase", color: "#8a6d3b", marginBottom: 18 }}>
           PETIT.SOT STUDIO
         </div>
+        <div aria-hidden style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginBottom: 20, color: "#c9a86a" }}><span style={{ height: 1, width: 54, background: "#c9a86a", opacity: 0.7 }} /><span style={{ fontSize: 18, lineHeight: 1 }}>✦</span><span style={{ height: 1, width: 54, background: "#c9a86a", opacity: 0.7 }} /></div>
         <div style={{ fontFamily: "Georgia, 'PT Serif', serif", fontSize: 34, lineHeight: 1.15, marginBottom: 16 }}>
           {ru ? "С Новым 2027 годом!" : sk ? "Šťastný nový rok 2027!" : "Happy New Year 2027!"}
         </div>
@@ -92,7 +93,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
           style={{
             background: "#1e3a2f",
             color: "#f3ead8",
-            border: "1px solid #c9a86a",
+            border: "1px solid #c9a86a", outline: "1px solid rgba(201,168,106,0.45)", outlineOffset: "-10px",
             padding: "12px 28px",
             fontSize: 13,
             letterSpacing: "0.18em",

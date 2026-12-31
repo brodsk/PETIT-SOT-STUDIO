@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 export default function NewYearPopup({ locale }: { locale: string }) {
   const [open, setOpen] = useState(false);
@@ -23,7 +24,7 @@ export default function NewYearPopup({ locale }: { locale: string }) {
     setOpen(false);
   };
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -103,5 +104,6 @@ export default function NewYearPopup({ locale }: { locale: string }) {
         </button>
       </div>
     </div>
+    , document.body
   );
 }
